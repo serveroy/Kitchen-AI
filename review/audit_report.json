@@ -1,0 +1,127 @@
+{
+  "n": 7000,
+  "n_train": 4917,
+  "n_test": 2083,
+  "distribution": {
+    "yes": {
+      "target": 0.6,
+      "actual": 0.5996,
+      "ok": true
+    },
+    "no": {
+      "target": 0.28,
+      "actual": 0.2804,
+      "ok": true
+    },
+    "invalid": {
+      "target": 0.12,
+      "actual": 0.12,
+      "ok": true
+    },
+    "specific_yes": {
+      "target": 0.33,
+      "actual": 0.3297,
+      "ok": true
+    },
+    "open_yes": {
+      "target": 0.27,
+      "actual": 0.2699,
+      "ok": true
+    },
+    "specific_no_missing": {
+      "target": 0.0784,
+      "actual": 0.0784,
+      "ok": true
+    },
+    "specific_no_insufficient": {
+      "target": 0.0784,
+      "actual": 0.0784,
+      "ok": true
+    },
+    "specific_no_constraint": {
+      "target": 0.0728,
+      "actual": 0.0731,
+      "ok": true
+    },
+    "open_no": {
+      "target": 0.0504,
+      "actual": 0.0504,
+      "ok": true
+    },
+    "invalid_off_topic": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_no_ingredients": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_missing_quantities": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_unrealistic_quantity": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_non_food_items": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_non_food_request": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_non_english": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    },
+    "invalid_gibberish": {
+      "target": 0.015,
+      "actual": 0.015,
+      "ok": true
+    }
+  },
+  "test_share": 0.2976,
+  "test_share_by_category": {
+    "invalid_gibberish": 0.305,
+    "invalid_missing_quantities": 0.305,
+    "invalid_no_ingredients": 0.305,
+    "invalid_non_english": 0.305,
+    "invalid_non_food_items": 0.305,
+    "invalid_non_food_request": 0.305,
+    "invalid_off_topic": 0.305,
+    "invalid_unrealistic_quantity": 0.305,
+    "open_no": 0.295,
+    "open_yes": 0.299,
+    "specific_no_constraint": 0.264,
+    "specific_no_insufficient": 0.304,
+    "specific_no_missing": 0.308,
+    "specific_yes": 0.298
+  },
+  "leakage": {
+    "exact_duplicates": 0,
+    "groups_in_both_splits": 0,
+    "heldout_templates_in_train": 0,
+    "near_duplicates": 1,
+    "near_duplicate_rate": 0.0005,
+    "near_duplicate_examples": [
+      {
+        "test_id": "ex_00275",
+        "jaccard": 1.0,
+        "category": "invalid_gibberish"
+      }
+    ],
+    "test_with_heldout_template": 0.501
+  },
+  "invariants": {},
+  "review_sheet_rows": 150,
+  "hard_criteria_failed": []
+}

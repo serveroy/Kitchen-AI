@@ -1,0 +1,839 @@
+id,category,tags,input,gold_label,dish,explanation,recipe,label_ok,explanation_ok,recipe_ok,notes
+ex_02002,invalid_gibberish,,"374,2,.616509106;2022 097",invalid,,The input is empty or not understandable.,,,,,
+ex_04207,invalid_gibberish,,vyilexwjwayx,invalid,,I couldn't understand the input.,,,,,
+ex_02475,invalid_gibberish,,slk okaisnqnltqazajmjkpxmgajcimw,invalid,,The input is empty or not understandable.,,,,,
+ex_05139,invalid_missing_quantities,,"1. a few butter
+2. quinoa
+3. limes
+4. gouda
+Any recipe ideas?",invalid,,Some ingredients have no quantity; please give an amount for each one.,,,,,
+ex_02205,invalid_missing_quantities,,"1. a lot of red cabbage
+2. 0.5 cups of vanilla extract
+3. 50 g paprika
+4. 400 g of kale
+I'm hungry, what can I make?",invalid,,Some ingredients have no quantity; please give an amount for each one.,,,,,
+ex_01008,invalid_missing_quantities,,"Quick check: pan-seared steak? Stuff at home: a bit of cauliflower florets, breadcrumbs 150g.",invalid,,Some ingredients have no quantity; please give an amount for each one.,,,,,
+ex_00471,invalid_no_ingredients,,Give me a recipe for peanut butter cookies.,invalid,,No ingredients were listed; please list what you have with quantities.,,,,,
+ex_01004,invalid_no_ingredients,,What can I bake this weekend?,invalid,,You didn't tell me what ingredients you have.,,,,,
+ex_06341,invalid_no_ingredients,,Do you think I could make scrambled eggs on toast?,invalid,,You didn't tell me what ingredients you have.,,,,,
+ex_06946,invalid_non_english,,Ich habe 5 Bananen und 100 g Haferflocken. Kann ich Pfannkuchen machen?,invalid,,Only English input is supported.,,,,,
+ex_05940,invalid_non_english,,Έχω 4 αυγά και 200 γραμμάρια αλεύρι. Τι μπορώ να μαγειρέψω;,invalid,,Only English input is supported.,,,,,
+ex_05872,invalid_non_english,,मेरे पास 3 अंडे और 200 ग्राम आटा है। मैं क्या बना सकता हूँ?,invalid,,Please write your request in English.,,,,,
+ex_04343,invalid_non_food_items,,"What I have:
+- 4 pencils
+- coconut milk: 0.5 cups
+- 2.75 cups of blueberries
+- raw shrimp - 750 g
+- 1 candles
+I'm hungry, what can I make?",invalid,,Some of the listed items are not food.,,,,,
+ex_05339,invalid_non_food_items,,"Pantry list:
+- 2 toothpastes
+- balsamic vinegar - 0.75 cups
+- 2 sunscreens
+I'd like to make egg salad sandwich. Do I have everything?",invalid,,The list contains items that are not food.,,,,,
+ex_00743,invalid_non_food_items,,2 coins; feta cheese (2.5 cups); 4 hand creams Would I be able to cook peanut butter cookies?,invalid,,Some of the listed items are not food.,,,,,
+ex_04346,invalid_non_food_request,,"Can I cook a website?
+Ingredients:
+* whole milk: 1 cup
+* 100 g beef steaks
+* 1 frozen banana
+* raisins 400g
+* 200 ml white vinegar
+* lime: 1",invalid,,The requested item is not a food dish.,,,,,
+ex_05408,invalid_non_food_request,,"1. semi-skimmed milk, 1.5 l
+2. sugar, 0.5 cups
+3. dried garbanzo beans (200 g)
+4. pasta (750 g)
+5. gouda cheese, 1 kg
+6. mangos 5
+Is it possible to make a robot from these?",invalid,,The requested item is not a food dish.,,,,,
+ex_04739,invalid_non_food_request,,"Inventory:
+* cilantro (80 g)
+* gouda (200 g)
+Could I craft a robot?",invalid,,The requested item is not a food dish.,,,,,
+ex_02411,invalid_off_topic,,Who invented the sandwich? Thank you.,invalid,,This question is not about what you can cook from your ingredients.,,,,,
+ex_05405,invalid_off_topic,,Quick question: What is the speed of light? Cheers.,invalid,,This question is not about what you can cook from your ingredients.,,,,,
+ex_06144,invalid_off_topic,,Quick question: Write a haiku about autumn.,invalid,,The request is not about cooking with your ingredients.,,,,,
+ex_04744,invalid_unrealistic_quantity,negative,"Let me know if quinoa salad is possible.
+Inventory:
+- green beans (-500 g)
+- baking soda, 1 tbsp
+- fresh parsley, 80 g",invalid,,One of the quantities is not realistic for a home kitchen.,,,,,
+ex_04409,invalid_unrealistic_quantity,,"What can I make?
+Pantry list:
+* 100 g raspberry jam
+* 50 g of gouda cheese
+* almonds 0.5kg
+* sesame paste 969370g",invalid,,At least one quantity is negative or unrealistic for a home kitchen.,,,,,
+ex_05069,invalid_unrealistic_quantity,,"Am I able to make classic pancakes? Fridge: soy sauce: 3 cups, canned tuna: 1058570 g, 400 g couscous, 300 g frozen peas.",invalid,,One of the quantities is not realistic for a home kitchen.,,,,,
+ex_00843,open_no,open_no_diet,I follow a vegan diet. 20g active dry yeast; chicken thigh 150g; sesame oil - 250 ml; 500g cheddar cheese; cottage cheese - 250 g Is there anything I can make for 4 people?,no,,"No. All of your main ingredients contain animal products, so nothing vegan can be made; without them only seasonings are left, which is not enough for a dish.",,,,,
+ex_05921,open_no,"open_no_allergy,paraphrase",i'm allergic to gluten. not big on mushrooms. bread slices x9; 8 pitas; 100 g yellow mustard; couscous: 250 g; brown sugar: 1 tbsp give me one recipe i can make.,no,,"No. Everything substantial you have contains gluten, which you are allergic to; without those items only seasonings are left, which is not enough for a dish.",,,,,
+ex_04054,open_no,open_no_diet,"About me: dairy-free.
+Any recipe ideas (4 servings)?
+In my kitchen:
+- 80 g ketchup
+- vanilla extract 2 tbsp
+- pesto 200g
+- milk - 2 cups
+- ground turmeric - 80 g
+- 1.5 cups gouda
+- 3.25 cups feta cheese",no,,"No. All of your main ingredients contain dairy, so nothing dairy-free can be made; without them only seasonings are left, which is not enough for a dish.",,,,,
+ex_02526,open_no,"open_no_diet,paraphrase","Stuff at home:
+* mozzarella 2.25 cups
+* dried oregano: 20 g
+* 250g white fish fillets
+* 1000 g of ham
+* slices of bacon - 2
+* balsamic vinegar: 15 ml
+* mustard 5g
+* 200 g beef steak
+Any recipe ideas for one?
+It has to be vegan.",no,,"No. All of your main ingredients contain animal products, so nothing vegan can be made; without them only seasonings are left, which is not enough for a dish.",,,,,
+ex_06480,open_no,"open_no_diet,profile","Not big on chili peppers.
+Needs to be GF.
+1. 50 g of ap flour
+2. pitas x3
+3. 150 g ginger
+4. 150 g dry yeast
+5. 750 ml vanilla extract
+Any idea what I can prepare?",no,,"No. All of your main ingredients contain gluten, so nothing gluten-free can be made; without them only seasonings are left, which is not enough for a dish.",,,,,
+ex_06575,open_no,open_no_no_cook,"Ideas for a meal for 4?
+Ingredients:
+* 100 ml balsamic vinegar
+* beef steak: 150 g
+* 2 cups hot sauce
+* white fish fillets 100g
+No cooking at all please, I have no kitchen.",no,,"No. Your main ingredients all need cooking, and you can't cook; the rest are seasonings, which are not enough for a dish.",,,,,
+ex_04373,open_no,open_no_diet,"Surprise me with a dish for a group of 2.
+Inventory:
+- brown sugar (30 g)
+- pasta (400 g)
+- breadcrumbs (0.5 kg)
+Nothing with wheat or gluten.",no,,"No. All of your main ingredients contain gluten, so nothing gluten-free can be made; without them only seasonings are left, which is not enough for a dish.",,,,,
+ex_04556,open_no,"open_no_allergy,paraphrase","Allergic to gluten.
+What dish can I put together?
+1. 7oz sesame seeds
+2. flour tortillas: 7
+3. 50 g whole wheat flour
+4. 12 bread slices",no,,"No. Everything substantial you have contains gluten, which you are allergic to; without those items only seasonings are left, which is not enough for a dish.",,,,,
+ex_00084,open_yes,two_recipes,"Pantry list:
+* vegetable oil - 1 tbsp
+* ap flour - 290 g
+* 35 g of breadcrumbs
+* 15 g of parmesan
+* 1 can of canned tomatoes
+* mozzarella: 60 g
+* medium eggs - 3
+* beef mince: 230 g
+* apples: 9
+* 95 g of ham
+* 25 g of salted butter
+* soy milk - 0.5 cups
+* cloves of garlic: 1
+No nuts, please (peanuts included). Time limit: 55 min.
+Can I make anything (1 serving)?",yes,Scrambled Eggs,Yes - scrambled eggs is a good fit. Other options: plain omelette and meatballs in tomato sauce. Leave out the milk; it is optional.,"{""title"": ""Scrambled Eggs"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""medium eggs"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""salted butter"", ""quantity"": 10, ""unit"": ""g""}], ""steps"": [""Beat the medium eggs with salt and pepper."", ""Melt the salted butter in a pan over low heat."", ""Add the medium eggs and stir slowly until softly set."", ""Serve immediately.""]}",,,,
+ex_00307,open_yes,paraphrase,"It has to be on the table in 25 minutes. My oven is broken.
+Here's my list:
+- 80 g of baking powder
+- 4 garlic cloves
+- carrots: 7
+- 50 g cod fillets
+- 40 g of butter
+- 320 g raw shrimp
+What's something I could make for 2 people please with these?",yes,Garlic Butter Shrimp,"Yes, I suggest garlic butter shrimp. Skip the optional chili flakes, lemons and parsley.","{""title"": ""Garlic Butter Shrimp"", ""servings"": 2, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""raw shrimp"", ""quantity"": 300, ""unit"": ""g""}, {""name"": ""garlic cloves"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""butter"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Melt the butter in a pan over medium heat."", ""Add the sliced garlic cloves and cook for 1 minute."", ""Add the raw shrimp and cook for 2 minutes per side until pink.""]}",,,,
+ex_00707,open_yes,two_recipes,"6 bread slices; 400 g tuna in water; 1 tbsp of olive oil; 50g blueberries; 3 oz of mayonnaise; 4 tomatoes; lettuce: 4; 3 limes Any idea what I can prepare? I have no stove or oven, so nothing that needs cooking. I don't eat blueberries.",yes,Tuna Mayo Sandwich,"Yes, I suggest tuna mayo sandwich.","{""title"": ""Tuna Mayo Sandwich"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""tuna in water"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 30, ""unit"": ""g""}, {""name"": ""lettuce"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Drain the tuna in water."", ""Mix the tuna in water with the mayonnaise, salt and pepper."", ""Lay a few lettuce leaves on one slice."", ""Spread the tuna in water between the bread slices and cut in half.""]}",,,,
+ex_05683,open_yes,paraphrase,"Savory please. Don't use any tofu. Inventory: ginger (30 g), curry powder (60 g), potatoes 5, vegetable oil (40 ml), garlic cloves 14, cauliflower, 1.2 kg, firm tofu, 500 g, canned tomatoes, 570 g, 4 cans of canned chickpeas. Recommend something to cook for a group of 4.",yes,Vegetable Curry,"Yes, I suggest vegetable curry. Other options: chickpea curry and roasted chickpeas. Use the canned tomatoes you have in place of coconut milk. Leave out the onions, rice and frozen peas; they are optional.","{""title"": ""Vegetable Curry"", ""servings"": 4, ""time_minutes"": 40, ""active_minutes"": 15, ""ingredients"": [{""name"": ""potatoes"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""curry powder"", ""quantity"": 13, ""unit"": ""g""}, {""name"": ""vegetable oil"", ""quantity"": 27, ""unit"": ""ml""}, {""name"": ""canned tomatoes"", ""quantity"": 535, ""unit"": ""g""}, {""name"": ""garlic cloves"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""ginger"", ""quantity"": 13, ""unit"": ""g""}, {""name"": ""cauliflower"", ""quantity"": 400, ""unit"": ""g""}], ""steps"": [""Heat the vegetable oil in a pot."", ""Add the garlic cloves."", ""Add the grated ginger."", ""Stir in the curry powder for 1 minute."", ""Add the diced potatoes."", ""Add the cauliflower florets."", ""Pour in the canned tomatoes and simmer for 20 minutes until the potatoes are tender.""]}",,,,
+ex_01854,open_yes,"two_recipes,counterfactual","In my kitchen: 190 g walnuts, plain yoghurt 2260g, 0.5 kg strawberries, 340g crunchy peanut butter, honey 0.75 cups, jam: 200 g, bread slices: 13. Any idea what I can prepare for 4 servings? I'm craving something sweet. I have no stove or oven, so nothing that needs cooking. Profile: dislikes plain yogurt.",yes,Peanut Butter and Jelly Sandwich,Yes - peanut butter and jelly sandwich is a good fit. Other options: yogurt with honey and walnuts and berry yogurt parfait.,"{""title"": ""Peanut Butter and Jelly Sandwich"", ""servings"": 4, ""time_minutes"": 5, ""active_minutes"": 5, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 8, ""unit"": ""pcs""}, {""name"": ""crunchy peanut butter"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""jam"", ""quantity"": 100, ""unit"": ""g""}], ""steps"": [""Spread the crunchy peanut butter on the bread slices."", ""Spread the jam on the other slice."", ""Close the sandwich and cut in half.""]}",,,,
+ex_02314,open_yes,two_recipes,"i currently have 200 g green beans, 70 g of butter, 100 ml soy sauce, cheddar cheese 220g, 5 garlic cloves, almond milk: 6 cups, 4 eggs, 1.5 cups of cocoa powder, soy milk: 0.75 cups, 150g raisins, vegetable oil: 80 ml, 340 g wheat flour, 300 g of pasta, 1150 g broccoli florets, 390 g of ham and 3 carrots. it's for 4 people. make it without eggs. leave out the soy milk.",yes,Vegetable Stir-Fry,"Yes, you can make vegetable stir-fry. Leave out the cooked rice, bell peppers and mushrooms; they are optional.","{""title"": ""Vegetable Stir-Fry"", ""servings"": 4, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""soy sauce"", ""quantity"": 60, ""unit"": ""ml""}, {""name"": ""carrots"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""vegetable oil"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""broccoli florets"", ""quantity"": 400, ""unit"": ""g""}, {""name"": ""garlic cloves"", ""quantity"": 4, ""unit"": ""pcs""}], ""steps"": [""Heat the vegetable oil in a wok or large pan over high heat."", ""Stir-fry the broccoli florets and sliced carrots for 4 minutes."", ""Add the garlic cloves for the last minute."", ""Add the soy sauce and toss.""]}",,,,
+ex_01411,open_yes,two_recipes,pure maple syrup 55ml; gouda - 100 g; bread slices: 6; 2.8 l milk; 95 g chia seeds; 4 x romaine lettuce; 400 g of canned tuna; 95 g mayonnaise It's for 3 people. I have at most 255 minutes to cook.,yes,Tuna Mayo Sandwich,"Yes, I suggest tuna mayo sandwich. Other options: chia pudding.","{""title"": ""Tuna Mayo Sandwich"", ""servings"": 3, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 360, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 6, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 90, ""unit"": ""g""}, {""name"": ""romaine lettuce"", ""quantity"": 3, ""unit"": ""pcs""}], ""steps"": [""Drain the canned tuna."", ""Mix the canned tuna with the mayonnaise, salt and pepper."", ""Lay a few romaine lettuce leaves on one slice."", ""Spread the canned tuna between the bread slices and cut in half.""]}",,,,
+ex_03018,open_yes,two_recipes,"What would you cook with this for 6 of us? I have potatoes: 13, 200 g couscous, 6 cups of corn kernels, cherry tomatoes 1.2kg, 3 tbsp of garam masala, 1 cup extra-virgin olive oil, 0.5 cups butter, ripe tomatoes x6, cucumbers: 6, limes: 15, 1.5 cups milk, 0.6 kg quinoa, 2 garlic cloves and 13 x sausages. Severe nut allergy in the family.",yes,Sausages and Mash,"Yes, you can make sausages and mash. Other options: quinoa salad and mashed potatoes. Leave out the onions; it is optional.","{""title"": ""Sausages and Mash"", ""servings"": 6, ""time_minutes"": 35, ""active_minutes"": 20, ""ingredients"": [{""name"": ""sausages"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""potatoes"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""butter"", ""quantity"": 90, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 240, ""unit"": ""ml""}], ""steps"": [""Boil the peeled, chopped potatoes in salted water for 15 minutes until tender."", ""Meanwhile fry the sausages over medium heat for 15 minutes, turning, until cooked through."", ""Drain the potatoes and mash with the butter and milk."", ""Serve the sausages on the mash.""]}",,,,
+ex_01882,open_yes,"two_recipes,profile,paraphrase","What can I make for 4 people? We have 0.6 l of coconut milk, 1 avocado, 1500 g of strawberries, 930 g of chicken breasts, spring onions - 13, 6 x eggs, garam masala 20g, frozen bananas: 2, 7 potatoes, ginger - 35 g, soy sauce: 100 ml, 100 ml of cooking oil, 8 x onions, 2.3 kg of cooked rice, 470g rice, 10 x apples and 9 garlic cloves. No more than 25 minutes in total, please. Nothing sweet please, something savory. I eat dairy-free. I'd rather avoid feta cheese if possible.",yes,Chicken Fried Rice,"Yes, I suggest chicken fried rice. Other options: egg fried rice. Leave out the frozen peas; it is optional.","{""title"": ""Chicken Fried Rice"", ""servings"": 4, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""cooked rice"", ""quantity"": 900, ""unit"": ""g""}, {""name"": ""soy sauce"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""cooking oil"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""chicken breasts"", ""quantity"": 400, ""unit"": ""g""}, {""name"": ""spring onions"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""eggs"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Heat the cooking oil in a large pan or wok over high heat."", ""Stir-fry the diced chicken breasts for 6 minutes until cooked through."", ""Push to one side and scramble the eggs."", ""Add the cooked rice and stir-fry for 3 minutes, breaking up clumps."", ""Season with the soy sauce."", ""Scatter with sliced spring onions.""]}",,,,
+ex_03911,open_yes,two_recipes,3 tbsp sugar; whole wheat flour 2oz; 40ml soy sauce; salmon fillets x2; 3 garlic cloves; 2 lemons; 1 g ground cinnamon; pasta - 1000 g; 1 tbsp of honey; unsalted butter 20g; 30 g of tomato ketchup; 30g rolled oats; 1 apple; 9 ml olive oil It's for 1 person. No nuts or peanuts.,yes,Teriyaki Salmon,"Yes, I suggest teriyaki salmon. Other options: pan-seared salmon and baked salmon. Skip the optional cooked rice.","{""title"": ""Teriyaki Salmon"", ""servings"": 1, ""time_minutes"": 20, ""active_minutes"": 10, ""ingredients"": [{""name"": ""salmon fillets"", ""quantity"": 150, ""unit"": ""g""}, {""name"": ""soy sauce"", ""quantity"": 15, ""unit"": ""ml""}, {""name"": ""olive oil"", ""quantity"": 8, ""unit"": ""ml""}, {""name"": ""honey"", ""quantity"": 10, ""unit"": ""ml""}, {""name"": ""lemons"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Mix the soy sauce and honey."", ""Add the minced garlic cloves to the sauce."", ""Sear the salmon fillets in the olive oil for 4 minutes per side."", ""Pour in the sauce and let it bubble and glaze for 1 minute."", ""Serve with wedges of the lemons.""]}",,,,
+ex_06787,open_yes,"two_recipes,paraphrase","In my kitchen: 680 g steamed rice, chicken breast 0.8kg, 0.6 kg of plain yogurt, 5g baking powder, 1 x pear, 55 ml vegetable oil, 3.25 cups fresh blueberries, 3 sweet peppers, 1.75 cups of rolled oats, soy sauce - 60 ml, 0.25 cups honey. It's for 2 people. I'm allergic to honey. Something sweet would be nice.",yes,Berry Yogurt Parfait,Yes - berry yogurt parfait is a good fit. Use the fresh blueberries you have in place of mixed berries. Leave out the honey; it is optional.,"{""title"": ""Berry Yogurt Parfait"", ""servings"": 2, ""time_minutes"": 5, ""active_minutes"": 5, ""ingredients"": [{""name"": ""plain yogurt"", ""quantity"": 400, ""unit"": ""g""}, {""name"": ""fresh blueberries"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""rolled oats"", ""quantity"": 60, ""unit"": ""g""}], ""steps"": [""Spoon the plain yogurt into a bowl or glass."", ""Layer with the fresh blueberries."", ""Sprinkle with rolled oats.""]}",,,,
+ex_03375,open_yes,counterfactual,"Fridge:
+* fresh tomatoes: 2
+* spinach: 250 g
+* 170g feta cheese
+* 1 tbsp apple cider vinegar
+* 2 x cucumbers
+* 4 tbsp of extra-virgin olive oil
+* fusilli 210g
+* 2 tbsp dry yeast
+What could I prepare for 2 of us from this?
+Allergic to dairy.",yes,Pasta Salad,"Yes, you can make pasta salad. Use your fresh tomatoes instead of cherry tomatoes. Skip the optional feta cheese and bell peppers.","{""title"": ""Pasta Salad"", ""servings"": 2, ""time_minutes"": 25, ""active_minutes"": 15, ""ingredients"": [{""name"": ""fusilli"", ""quantity"": 135, ""unit"": ""g""}, {""name"": ""extra-virgin olive oil"", ""quantity"": 27, ""unit"": ""ml""}, {""name"": ""fresh tomatoes"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""apple cider vinegar"", ""quantity"": 10, ""unit"": ""ml""}, {""name"": ""cucumbers"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Boil the fusilli in salted water until al dente, then rinse under cold water."", ""Halve the fresh tomatoes."", ""Dice the cucumbers."", ""Whisk the extra-virgin olive oil with the apple cider vinegar, salt and pepper."", ""Toss everything together.""]}",,,,
+ex_05347,open_yes,counterfactual,"avocados: 4; 3 tbsp rapeseed oil; spring onions - 2; carrots x5; soy sauce: 4 tbsp; 230 g green peas; 2 bell peppers; 6 x cucumbers; leftover cooked rice: 1010 g I need a proper meal for lunch. Nothing sweet please, something savory. It's for 2 people. Profile: dislikes cooked rice.",yes,Vegetable Stir-Fry,"Yes, I suggest vegetable stir-fry. Other options: vegetable fried rice. Use the bell peppers you have in place of broccoli. Skip the optional garlic, cooked rice and bell peppers.","{""title"": ""Vegetable Stir-Fry"", ""servings"": 2, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""soy sauce"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""carrots"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""rapeseed oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""bell peppers"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Heat the rapeseed oil in a wok or large pan over high heat."", ""Stir-fry the bell peppers and sliced carrots for 4 minutes."", ""Add the soy sauce and toss.""]}",,,,
+ex_03392,open_yes,profile,"Big fan of salmon and eggs. I'd rather avoid onions and cilantro if possible. At home I have 4.75 cups milk, potatoes: 11, 1 kg lean ground beef, 1 tbsp honey, 1 stick of butter, 30 ml of vegetable stock and 3 cans of tinned black beans. What dish can I put together for 6 people please? Nut allergy here. Stovetop only, no oven.",yes,Mashed Potatoes,Yes - mashed potatoes is a good fit.,"{""title"": ""Mashed Potatoes"", ""servings"": 6, ""time_minutes"": 30, ""active_minutes"": 15, ""ingredients"": [{""name"": ""potatoes"", ""quantity"": 10, ""unit"": ""pcs""}, {""name"": ""butter"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 300, ""unit"": ""ml""}], ""steps"": [""Peel and chop the potatoes."", ""Boil in salted water until tender, about 15 minutes."", ""Drain and mash with the butter and warm milk; season.""]}",,,,
+ex_06494,open_yes,two_recipes,It's for dinner tonight. Gluten-free please. macaroni: 300 g; limes: 2; 3 onions; 1 tbsp coconut oil; 3 potatoes; 8 flour tortillas; walnuts - 250 g; 410 g ground beef; cottage cheese 400g; maple syrup 750ml; tomatoes - 5; fresh cilantro 10g; 3 eggs; oranges: 9 What can I cook with this for 2 people please?,yes,Potato Frittata,Yes - potato frittata is a good fit. Use the coconut oil you have in place of olive oil. Leave out the milk; it is optional.,"{""title"": ""Potato Frittata"", ""servings"": 2, ""time_minutes"": 45, ""active_minutes"": 15, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""potatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""coconut oil"", ""quantity"": 8, ""unit"": ""ml""}, {""name"": ""onions"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Preheat the oven to 190C."", ""Beat the eggs with salt and pepper."", ""Slice the potatoes thinly and fry gently in the pan for 12 minutes until tender."", ""Add the sliced onions."", ""Grease an ovenproof pan with the coconut oil and pour in the eggs."", ""Bake for 15-20 minutes until set.""]}",,,,
+ex_02649,open_yes,paraphrase,"In my kitchen:
+* 2 eggs
+* 380 g of whole wheat flour
+* 7oz jam
+* 7 sweet potatoes
+* 0.8 l maple syrup
+* 2 cups soy milk
+* cottage cheese 400g
+* brown sugar 80g
+* lemons: 2
+* granulated sugar: 30 g
+* 3 tbsp of olive oil
+Without sweet potatoes, please. I want something sweet.",yes,Sweet Crepes,"Yes, you can make sweet crepes. Use the whole wheat flour you have in place of flour. Use the soy milk you have in place of milk. Use the olive oil you have in place of butter.","{""title"": ""Sweet Crepes"", ""servings"": 2, ""time_minutes"": 25, ""active_minutes"": 25, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""whole wheat flour"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""soy milk"", ""quantity"": 250, ""unit"": ""ml""}, {""name"": ""olive oil"", ""quantity"": 17, ""unit"": ""ml""}, {""name"": ""granulated sugar"", ""quantity"": 20, ""unit"": ""g""}, {""name"": ""lemons"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Whisk the whole wheat flour, eggs, soy milk and a pinch of salt into a thin batter."", ""Heat a little olive oil in a frying pan."", ""Pour in a thin layer of batter, swirl and cook 1 minute per side."", ""Sprinkle with the granulated sugar."", ""Squeeze over the lemons."", ""Fold and serve.""]}",,,,
+ex_03154,open_yes,two_recipes,"Recommend something to cook. Available: quinoa, 750 g, ground turmeric, 80 g, cucumbers 3, capsicum (1), cherry tomatoes, 250 g, butter, 65 g, frozen peas (300 g), pasta, 0.5 kg, whole wheat flour, 50 g, grated cheddar, 460 g, olive oil (2 tbsp), corn tortillas 12, dried oregano (1 g), tofu, 50 g, milk (320 ml) and feta cheese (290 g). I need it ready within 60 minutes, start to finish.",yes,Greek Salad,"Yes, you can make greek salad. Other options: stovetop mac and cheese and baked mac and cheese. Use the cherry tomatoes you have in place of tomatoes. Skip the optional onions.","{""title"": ""Greek Salad"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""cucumbers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""feta cheese"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""olive oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""cherry tomatoes"", ""quantity"": 240, ""unit"": ""g""}, {""name"": ""capsicum"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""dried oregano"", ""quantity"": 1, ""unit"": ""g""}], ""steps"": [""Chop the cherry tomatoes and cucumbers into chunks."", ""Slice the capsicum."", ""Place in a bowl and top with the feta cheese."", ""Sprinkle with dried oregano."", ""Dress with the olive oil, salt and pepper.""]}",,,,
+ex_03682,open_yes,"two_recipes,counterfactual","Please don't use the parsley.
+Stuff at home:
+- garlic cloves: 12
+- chili flakes 1 tbsp
+- 1.5 kg of canned chickpeas
+- 2 tbsp of honey
+- 1 lime
+- salted butter: 30 g
+- 6 apples
+- cucumbers - 2
+- ricotta 200g
+- 840 g shrimp
+- 5 g of parsley
+What can I cook with this for 2 of us?
+I don't really like garlic.",yes,Baked Apples,"Yes, you can make baked apples. Other options: garlic butter shrimp. Leave out the ground cinnamon and walnuts; they are optional.","{""title"": ""Baked Apples"", ""servings"": 2, ""time_minutes"": 45, ""active_minutes"": 10, ""ingredients"": [{""name"": ""apples"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""honey"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""salted butter"", ""quantity"": 10, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 180C."", ""Core the apples and place them in a dish."", ""Fill with the honey."", ""Top each with a little salted butter."", ""Bake for 35 minutes until soft.""]}",,,,
+ex_05365,open_yes,two_recipes,"I only have 50 minutes. Without ham, please. baking powder - 4 tbsp; 10 slices of ham; milk: 1.75 cups; 2.5 cups of blueberries; caster sugar - 480 g; 750g all-purpose flour; 11 eggs; 0.75 cups canola oil Is there anything I can make for one?",yes,Blueberry Muffins,"Yes, you can make blueberry muffins. Other options: scrambled eggs and blueberry pancakes. It is made as a whole batch, which gives 12 servings.","{""title"": ""Blueberry Muffins"", ""servings"": 12, ""time_minutes"": 40, ""active_minutes"": 15, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""baking powder"", ""quantity"": 10, ""unit"": ""g""}, {""name"": ""all-purpose flour"", ""quantity"": 250, ""unit"": ""g""}, {""name"": ""caster sugar"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 200, ""unit"": ""ml""}, {""name"": ""canola oil"", ""quantity"": 80, ""unit"": ""ml""}, {""name"": ""blueberries"", ""quantity"": 150, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 190C and line a muffin tin."", ""Mix the all-purpose flour, caster sugar and baking powder."", ""Whisk the eggs, milk and canola oil and stir into the dry ingredients until just combined."", ""Fold in the blueberries."", ""Divide between the cases and bake for 20-22 minutes.""]}",,,,
+ex_02214,open_yes,two_recipes,"1. cucumber: 1
+2. onions - 2
+3. 2 tomatoes
+4. 0.7 kg canned tuna
+5. garlic cloves: 5
+6. cooked rice: 4.25 cups
+7. 6 slices of bacon
+8. olive oil 25ml
+9. salmon fillets: 5
+10. maple syrup 20ml
+11. lemon: 1
+12. 3 tbsp soy sauce
+It's for 1 person.",yes,Tuna Salad,Yes - tuna salad is a good fit. Other options: pan-seared salmon and baked salmon. Skip the optional lettuce.,"{""title"": ""Tuna Salad"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""olive oil"", ""quantity"": 10, ""unit"": ""ml""}, {""name"": ""tomatoes"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""lemon"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""cucumber"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""onions"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Drain the canned tuna."", ""Chop the tomatoes."", ""Chop the cucumber."", ""Finely slice the onions."", ""Combine everything with the canned tuna."", ""Dress with the olive oil, juice of the lemon, salt and pepper.""]}",,,,
+ex_05490,open_yes,,"1. 0.5 cups of olive oil
+2. 35 g of parmesan
+3. 140g breadcrumbs
+4. 2 eggs
+5. ground meat - 1770 g
+6. 2 red onions
+7. 820g canned tomatoes
+8. garlic cloves - 2
+9. 10g jam
+10. 50 g of beef steak
+Nut allergy here. I only have 45 minutes.",yes,Meatballs in Tomato Sauce,"Yes, you can make meatballs in tomato sauce. Other options: scrambled eggs.","{""title"": ""Meatballs in Tomato Sauce"", ""servings"": 4, ""time_minutes"": 45, ""active_minutes"": 25, ""ingredients"": [{""name"": ""ground meat"", ""quantity"": 500, ""unit"": ""g""}, {""name"": ""canned tomatoes"", ""quantity"": 800, ""unit"": ""g""}, {""name"": ""olive oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""breadcrumbs"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""eggs"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""red onions"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""parmesan"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Mix the ground meat with salt and pepper."", ""Mix in the breadcrumbs."", ""Mix in the beaten eggs."", ""Mix in the grated parmesan."", ""Shape into walnut-sized balls."", ""Brown the meatballs in the olive oil and set aside."", ""Soften the chopped red onions in the same pan."", ""Add the garlic cloves."", ""Add the canned tomatoes, return the meatballs and simmer for 20 minutes.""]}",,,,
+ex_03382,open_yes,,2 oz peanut butter; 1 eggplant; 25 ml of maple syrup; rice vermicelli 790g; 0.5 cups coconut oil; 5 tbsp of soy sauce; spring onions: 4; limes - 2; 2 cans of canned chickpeas What could I prepare from this? I want something savory. Got 50 minutes tops.,yes,Roasted Chickpeas,"Yes, you can make roasted chickpeas. Use the coconut oil you have in place of olive oil. Leave out the paprika and ground cumin; they are optional.","{""title"": ""Roasted Chickpeas"", ""servings"": 2, ""time_minutes"": 35, ""active_minutes"": 5, ""ingredients"": [{""name"": ""canned chickpeas"", ""quantity"": 240, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 15, ""unit"": ""ml""}], ""steps"": [""Preheat the oven to 200C."", ""Drain the canned chickpeas and pat them very dry."", ""Toss with the coconut oil and salt."", ""Roast for 25-30 minutes, shaking the tray halfway, until crunchy.""]}",,,,
+ex_03817,open_yes,,"My pantry:
+- 640 g pasta
+- flour tortillas: 2
+- 15 eggs
+- soya sauce: 500 ml
+- quinoa: 300 g
+- 0.5 kg of mushrooms
+- 50 g of sesame seed
+- 1.25 lb bacon
+- cheddar cheese: 230 g
+My oven is broken. It has to be on the table in 50 minutes.
+Any recipe ideas for 6 of us?",yes,Pasta Carbonara,"Yes, I suggest pasta carbonara. Use the cheddar cheese you have in place of parmesan.","{""title"": ""Pasta Carbonara"", ""servings"": 6, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""pasta"", ""quantity"": 600, ""unit"": ""g""}, {""name"": ""bacon"", ""quantity"": 360, ""unit"": ""g""}, {""name"": ""eggs"", ""quantity"": 6, ""unit"": ""pcs""}, {""name"": ""cheddar cheese"", ""quantity"": 180, ""unit"": ""g""}], ""steps"": [""Boil the pasta in salted water."", ""Fry the chopped bacon until crisp."", ""Whisk the eggs with the grated cheddar cheese and plenty of black pepper."", ""Off the heat, toss the drained pasta with the bacon and the egg mixture, adding a splash of the cooking water, until creamy.""]}",,,,
+ex_00712,open_yes,,"Pantry list: cilantro 12g, chicken breast 250g, garlic cloves x2, onions: 2, 4g ground cumin, vegetable oil - 250 ml, 2 tbsp vegetable stock, 3.75 cups of dried garbanzo beans. No oven please. It's for 2 people. I'm allergic to chicken breast.",yes,Falafel,Yes - falafel is a good fit. Use the cilantro you have in place of parsley. Plan ahead: it needs soak the dried chickpeas for 12 hours.,"{""title"": ""Falafel"", ""servings"": 2, ""time_minutes"": 760, ""active_minutes"": 40, ""ingredients"": [{""name"": ""dried garbanzo beans"", ""quantity"": 125, ""unit"": ""g""}, {""name"": ""onions"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""ground cumin"", ""quantity"": 2, ""unit"": ""g""}, {""name"": ""vegetable oil"", ""quantity"": 250, ""unit"": ""ml""}, {""name"": ""cilantro"", ""quantity"": 10, ""unit"": ""g""}, {""name"": ""garlic cloves"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Soak the dried garbanzo beans in plenty of cold water for 12 hours, then drain well (do not cook them)."", ""Blend the soaked dried garbanzo beans with the onions, cilantro, ground cumin and salt into a coarse paste."", ""Blend in the garlic cloves."", ""Shape into small balls."", ""Deep-fry in the vegetable oil at 175C for 3-4 minutes until deep golden.""]}",,,,
+ex_01624,open_yes,,"I'm allergic to pasta. I don't have an oven.
+What I have:
+- 4 bread slices
+- 1000 g pasta
+- 95 g of cheddar cheese
+- 30 g of butter
+- fresh tomatoes - 2
+- salmon: 1500 g
+Give me one recipe I can make.",yes,Tomato Grilled Cheese,Yes - tomato grilled cheese is a good fit. Other options: classic grilled cheese.,"{""title"": ""Tomato Grilled Cheese"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""cheddar cheese"", ""quantity"": 60, ""unit"": ""g""}, {""name"": ""butter"", ""quantity"": 15, ""unit"": ""g""}, {""name"": ""fresh tomatoes"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Spread the butter on the outside of the bread slices."", ""Put the cheddar cheese between the slices."", ""Add the sliced fresh tomatoes on top of the cheddar cheese."", ""Fry in a pan over medium heat for 3 minutes per side until golden and melted.""]}",,,,
+ex_04127,open_yes,,"1. 290 g chicken breast
+2. onions: 10
+3. 25ml vegetable oil
+4. 250 g of cheddar cheese
+5. corn tortillas x6
+I only have 25 minutes. Make it without eggs.
+Can I make anything?",yes,Chicken Quesadilla,"Yes, you can make chicken quesadilla. Other options: chicken wrap and cheese quesadilla. Use the corn tortillas you have in place of flour tortillas. Skip the optional bell peppers.","{""title"": ""Chicken Quesadilla"", ""servings"": 1, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""corn tortillas"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""cheddar cheese"", ""quantity"": 60, ""unit"": ""g""}, {""name"": ""chicken breast"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""vegetable oil"", ""quantity"": 10, ""unit"": ""ml""}], ""steps"": [""Slice the chicken breast and fry in the vegetable oil until cooked through."", ""Lay half of the corn tortillas in a dry pan and cover with the cheddar cheese."", ""Scatter the chicken breast over the cheddar cheese."", ""Top with the remaining corn tortillas."", ""Cook over medium heat for 2-3 minutes per side until crisp and melted, then cut into wedges.""]}",,,,
+ex_03532,open_yes,,"pantry list:
+- cheddar cheese: 55 g
+- coconut flakes: 100 g
+- 1.25 cups dark chocolate
+- 0.8 l of vinegar
+- mayonnaise: 170 g
+- 1 can of canned tuna
+- bread slices: 4
+- 35 ml vegetable oil
+what can i make for one?
+something small to snack on. it must be nut-free.",yes,Tuna Mayo Sandwich,Yes - tuna mayo sandwich is a good fit. Other options: tuna melt. Skip the optional lettuce.,"{""title"": ""Tuna Mayo Sandwich"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Drain the canned tuna."", ""Mix the canned tuna with the mayonnaise, salt and pepper."", ""Spread the canned tuna between the bread slices and cut in half.""]}",,,,
+ex_05224,open_yes,,"1. 1.1 kg pasta
+2. canned chopped tomatoes 1790g
+3. cilantro 15g
+4. 5 tbsp extra-virgin olive oil
+5. 1 tbsp chili flakes
+6. 6 cups kidney beans
+7. carrots x10
+8. ground beef: 1.7 kg
+9. 1 cup of vegetable broth
+What can I cook with this for 6 people please?
+Stovetop only, no oven. I only have 50 minutes.",yes,Spaghetti Bolognese,"Yes - spaghetti bolognese is a good fit. Other options: meatballs in tomato sauce. Skip the optional onions, garlic and tomato paste.","{""title"": ""Spaghetti Bolognese"", ""servings"": 6, ""time_minutes"": 50, ""active_minutes"": 20, ""ingredients"": [{""name"": ""pasta"", ""quantity"": 600, ""unit"": ""g""}, {""name"": ""canned chopped tomatoes"", ""quantity"": 600, ""unit"": ""g""}, {""name"": ""ground beef"", ""quantity"": 600, ""unit"": ""g""}, {""name"": ""extra-virgin olive oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""carrots"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Heat the extra-virgin olive oil in a large pan."", ""Add the grated carrots."", ""Add the ground beef and brown it, breaking it up."", ""Add the canned chopped tomatoes and simmer for 30 minutes."", ""Boil the pasta and serve with the sauce.""]}",,,,
+ex_03884,open_yes,,"Pantry list: tomatoes: 6, 9 limes, 9 flour tortillas, 7 yellow onions, salmon 1000g, avocados: 8, chili peppers: 11. It's for 3 people. Something savory, not a dessert. I have no stove or oven, so nothing that needs cooking.",yes,Guacamole,"Yes, I suggest guacamole. Skip the optional cilantro.","{""title"": ""Guacamole"", ""servings"": 3, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""avocados"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""limes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""yellow onions"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""tomatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""chili peppers"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Mash the avocados in a bowl."", ""Finely chop the yellow onions and add."", ""Dice the tomatoes and add."", ""Finely chop the chili peppers and add."", ""Season with the juice of the limes and salt.""]}",,,,
+ex_04921,open_yes,,"I want something sweet. Looking for a breakfast idea.
+1. bananas x2
+2. rice - 500 g
+3. 110 g rolled oats
+4. smooth peanut butter: 30 g
+5. cow milk 120ml
+6. 2 tbsp honey
+7. 0.5kg red lentils
+Is there anything I can make for one?",yes,Peanut Butter Overnight Oats,"Yes, you can make peanut butter overnight oats. Other options: classic overnight oats. Skip the optional plain yogurt. Plan ahead: it needs overnight in the fridge (at least 8 hours).","{""title"": ""Peanut Butter Overnight Oats"", ""servings"": 1, ""time_minutes"": 485, ""active_minutes"": 5, ""ingredients"": [{""name"": ""rolled oats"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""smooth peanut butter"", ""quantity"": 20, ""unit"": ""g""}, {""name"": ""cow milk"", ""quantity"": 120, ""unit"": ""ml""}, {""name"": ""honey"", ""quantity"": 15, ""unit"": ""ml""}, {""name"": ""bananas"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Mix the rolled oats, cow milk and honey in a jar."", ""Swirl in the smooth peanut butter."", ""Cover and refrigerate overnight."", ""Stir and serve cold."", ""Top with sliced bananas.""]}",,,,
+ex_03907,open_yes,,"Here's my list:
+* 100 g ground turmeric
+* 1 kg day-old rice
+* 2 tbsp extra-virgin olive oil
+* 5 potatoes
+* 2 kg of boneless chicken thighs
+* salmon - 250 g
+* garlic cloves: 3
+Can I make anything for 2 people?
+Something savory, not a dessert. It must take under 65 minutes.",yes,Roast Chicken and Potatoes,"Yes, I suggest roast chicken and potatoes. Other options: roast potatoes. Leave out the paprika; it is optional.","{""title"": ""Roast Chicken and Potatoes"", ""servings"": 2, ""time_minutes"": 60, ""active_minutes"": 15, ""ingredients"": [{""name"": ""potatoes"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""boneless chicken thighs"", ""quantity"": 500, ""unit"": ""g""}, {""name"": ""extra-virgin olive oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""garlic cloves"", ""quantity"": 3, ""unit"": ""pcs""}], ""steps"": [""Preheat the oven to 200C."", ""Cut the potatoes into wedges and spread on a tray."", ""Rub the boneless chicken thighs with the extra-virgin olive oil, salt and pepper."", ""Add the whole garlic cloves to the tray."", ""Roast for 40-45 minutes until the boneless chicken thighs are cooked through.""]}",,,,
+ex_06016,open_yes,,"Available ingredients:
+- potatoes 2
+- rapeseed oil (13 ml)
+- peanut butter, 200 g
+- ground nutmeg, 1.25 cups
+- 1 ball of mozzarella
+- ketchup (150 g)
+- cottage cheese, 200 g
+- eggs (4)
+- skim milk (2 tbsp)
+What should I cook to feed 2?
+Main course, please. Total time under 45 minutes.",yes,Potato Frittata,Yes - potato frittata is a good fit. Use your rapeseed oil instead of olive oil. Leave out the onions; it is optional.,"{""title"": ""Potato Frittata"", ""servings"": 2, ""time_minutes"": 45, ""active_minutes"": 15, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""potatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""rapeseed oil"", ""quantity"": 8, ""unit"": ""ml""}, {""name"": ""skim milk"", ""quantity"": 25, ""unit"": ""ml""}], ""steps"": [""Preheat the oven to 190C."", ""Beat the eggs with salt and pepper."", ""Whisk in the skim milk."", ""Slice the potatoes thinly and fry gently in the pan for 12 minutes until tender."", ""Grease an ovenproof pan with the rapeseed oil and pour in the eggs."", ""Bake for 15-20 minutes until set.""]}",,,,
+ex_05775,open_yes,,"Pantry list:
+- 6 oz tahini
+- zucchinis: 5
+- rolled oats: 170 g
+- 0.5 cups of runny honey
+- dark chocolate 60g
+Max 45 minutes.
+What can I cook with this for 6 persons?",yes,Peanut Butter Energy Balls,"Yes, you can make peanut butter energy balls. Use the tahini you have in place of peanut butter.","{""title"": ""Peanut Butter Energy Balls"", ""servings"": 6, ""time_minutes"": 25, ""active_minutes"": 15, ""ingredients"": [{""name"": ""rolled oats"", ""quantity"": 150, ""unit"": ""g""}, {""name"": ""tahini"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""runny honey"", ""quantity"": 60, ""unit"": ""ml""}, {""name"": ""dark chocolate"", ""quantity"": 60, ""unit"": ""g""}], ""steps"": [""Mix the rolled oats, tahini and runny honey."", ""Fold in the chopped dark chocolate."", ""Roll into small balls and chill for 10 minutes.""]}",,,,
+ex_04307,open_yes,,"What I have:
+- 5 pears
+- eggs x43
+- 0.75 cups cottage cheese
+- olive oil 260ml
+- kidney beans - 50 g
+- 440 g of cheddar cheese
+- 10 oranges
+- almond milk: 1.75 cups
+Can I make anything for 6 of us?
+Time limit: 20 min. Something savory, not a dessert.",yes,Cheese Omelette,Yes - cheese omelette is a good fit. Other options: scrambled eggs and plain omelette. Use the olive oil you have in place of butter.,"{""title"": ""Cheese Omelette"", ""servings"": 6, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 18, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 50, ""unit"": ""ml""}, {""name"": ""cheddar cheese"", ""quantity"": 180, ""unit"": ""g""}], ""steps"": [""Beat the eggs with a pinch of salt and pepper."", ""Heat the olive oil in a non-stick pan over medium heat."", ""Pour in the eggs and cook gently, pulling the edges in, until almost set."", ""Sprinkle the cheddar cheese over one half."", ""Fold the omelette in half and serve.""]}",,,,
+ex_06099,open_yes,,"i'm not in the mood for sweets. stovetop only, no oven. so i have tomato ketchup - 5 g, 1 lemon, 530 g of broccoli head, 55ml olive oil, 310g cooked rice, carrots: 2, 100 ml white vinegar, 200 g of mayonnaise, soy sauce - 0.5 cups and 3 garlic cloves. what dish can i put together?",yes,Vegetable Stir-Fry,"Yes, I suggest vegetable stir-fry. Use the olive oil you have in place of vegetable oil. Leave out the bell peppers and mushrooms; they are optional.","{""title"": ""Vegetable Stir-Fry"", ""servings"": 2, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""soy sauce"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""carrots"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""broccoli head"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""garlic cloves"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""cooked rice"", ""quantity"": 300, ""unit"": ""g""}], ""steps"": [""Heat the olive oil in a wok or large pan over high heat."", ""Stir-fry the broccoli head and sliced carrots for 4 minutes."", ""Add the garlic cloves for the last minute."", ""Add the soy sauce and toss."", ""Serve over the warmed cooked rice.""]}",,,,
+ex_04732,open_yes,,"tomatoes (8); kidney beans (50 g); fresh basil, 75 g; olive oil, 0.25 cups; chicken stock, 2 tbsp; 6 balls of mozzarella No kidney beans, please. Only a quick snack. Find me something to make for a group of 6.",yes,Caprese Salad,"Yes, I suggest caprese salad. Leave out the balsamic vinegar; it is optional.","{""title"": ""Caprese Salad"", ""servings"": 6, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""mozzarella"", ""quantity"": 375, ""unit"": ""g""}, {""name"": ""olive oil"", ""quantity"": 60, ""unit"": ""ml""}, {""name"": ""tomatoes"", ""quantity"": 6, ""unit"": ""pcs""}, {""name"": ""fresh basil"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Slice the tomatoes and mozzarella."", ""Alternate them on a plate."", ""Tuck the fresh basil leaves between them."", ""Drizzle with the olive oil and season.""]}",,,,
+ex_05401,open_yes,,"What I have: 410 g canned tomatoes, 30g cocoa powder, 1 x lettuce, aubergine x1, 150g tofu, 2 bell peppers, 40 ml of olive oil, chia seeds: 150 g, 2 zucchinis. Egg allergy, so nothing with eggs. It's for 4 people.",yes,Ratatouille,"Yes - ratatouille is a good fit. Skip the optional onions, garlic and basil.","{""title"": ""Ratatouille"", ""servings"": 4, ""time_minutes"": 60, ""active_minutes"": 25, ""ingredients"": [{""name"": ""aubergine"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""zucchinis"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""bell peppers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""canned tomatoes"", ""quantity"": 400, ""unit"": ""g""}], ""steps"": [""Dice the aubergine, zucchinis and bell peppers."", ""Heat the olive oil in a large pan."", ""Add the vegetables and cook for 10 minutes."", ""Add the canned tomatoes and simmer for 30 minutes.""]}",,,,
+ex_02157,open_yes,,"Help me use up these ingredients for 4 of us.
+1. 280 g of mayonnaise
+2. 28 bread slices
+3. soy sauce 200ml
+4. 50 ml of chicken stock
+5. 1 stick of butter
+6. 3lb canned tuna
+7. 270 g cheddar cheese
+I'm not in the mood for sweets. I need a main course for lunch.",yes,Tuna Melt,"Yes, you can make tuna melt. Other options: tuna mayo sandwich and classic grilled cheese.","{""title"": ""Tuna Melt"", ""servings"": 4, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 480, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 8, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""cheddar cheese"", ""quantity"": 160, ""unit"": ""g""}, {""name"": ""butter"", ""quantity"": 40, ""unit"": ""g""}], ""steps"": [""Drain the canned tuna and mix with the mayonnaise."", ""Spread the canned tuna on half of the bread slices, top with the cheddar cheese and close with the remaining bread slices."", ""Spread the butter on the outside."", ""Fry over medium heat for 3-4 minutes per side until melted and golden.""]}",,,,
+ex_03293,open_yes,,"Only a quick snack.
+1. onions 3
+2. cucumbers 5
+3. parsley, 5 g
+4. lemons (2)
+5. plum tomatoes (5)
+6. olive oil, 35 ml
+7. arborio rice (100 g)
+Surprise me with a dish to feed 2.",yes,Israeli Salad,"Yes, I suggest israeli salad.","{""title"": ""Israeli Salad"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""cucumbers"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""plum tomatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""lemons"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""onions"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""parsley"", ""quantity"": 5, ""unit"": ""g""}], ""steps"": [""Dice the plum tomatoes and cucumbers finely."", ""Finely chop the onions."", ""Chop the parsley."", ""Toss with the olive oil, juice of the lemons, salt and pepper.""]}",,,,
+ex_01263,open_yes,,grape tomatoes: 300 g; cabbage: 0.5 cups; flour tortillas: 4; 1 cup paprika; 2 x apples; cottage cheese: 100 g; bananas - 3; 2 x lemons; 8 oz of strawberry; 3 oranges Ideas for a meal? Just a snack. I want something sweet.,yes,Classic Fruit Salad,Yes - classic fruit salad is a good fit.,"{""title"": ""Classic Fruit Salad"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""apples"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""bananas"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""strawberry"", ""quantity"": 150, ""unit"": ""g""}, {""name"": ""oranges"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""lemons"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Chop the apples, bananas and strawberry."", ""Segment the oranges."", ""Toss with the juice of the lemons."", ""Serve chilled.""]}",,,,
+ex_01572,specific_no_constraint,profile,"No cheddar cheese, please. bread slices (9); macaroni (440 g); panko, 250 g; limes (6); garam masala (50 g); butter (40 g); all-purpose flour (35 g); cheddar cheese (330 g); milk, 400 ml Let me know if creamy mac and cheese for a group of 2 is possible. FYI I'm vegetarian. Note: dairy allergy. Please, no garlic and cilantro if you can avoid it.",no,Stovetop Mac and Cheese,"No, you can't make stovetop mac and cheese: it needs butter, which doesn't fit your dairy-free requirement, it needs cheddar cheese, which doesn't fit your dairy-free requirement and it needs milk, which doesn't fit your dairy-free requirement, and you have no allowed substitute (oat milk or soy milk or almond milk).",,,,,
+ex_02949,specific_no_constraint,counterfactual,Profile: allergic to dairy. 2.75 lb arborio rice; 2.5 l of vegetable stock; 1 tbsp of white vinegar; 2 lettuce; 340g parmigiano; 1490 g of mushrooms; 5 red onions; 2 sticks of butter; dry yeast: 2 tbsp Time limit: 40 min. It must be egg-free. Can these ingredients make mushroom risotto (6 servings),no,Mushroom Risotto,"No, you can't make mushroom risotto: it needs butter, which doesn't fit your dairy-free requirement, and you have no allowed substitute (vegetable oil or olive oil or coconut oil).",,,,,
+ex_04109,specific_no_constraint,"profile,counterfactual","About me: allergic to eggs; dislikes cilantro, feta cheese.
+1. 9 x eggs
+2. spinach: 250 g
+3. 0.25 cups of vegetable oil
+4. 400 g egg noodles
+5. 250 ml coconut oil
+Would these be enough for spinach omelet for 3 portions?
+No nuts, please (peanuts included). Leave out the egg noodles.",no,Spinach Omelette,"No, you can't make spinach omelette: it needs eggs, which doesn't fit your egg-free requirement.",,,,,
+ex_00586,specific_no_constraint,counterfactual,"1. dates - 100 g
+2. garlic cloves - 3
+3. 2 tbsp tomato paste
+4. cinnamon 50g
+5. olive oil 1 tbsp
+6. onions: 2
+7. canned tomatoes 1lb
+8. shredded coconut: 0.5 cups
+9. 0.5 cups vegetable stock
+10. 940g ground beef
+11. carrot x1
+12. dried pasta 1.5kg
+Please don't use the dates.
+Can pasta bolognese for 3 of us be made from this?
+I'm allergic to gluten.",no,Spaghetti Bolognese,"No, you can't make any kind of pasta bolognese with what you have. The closest option, spaghetti bolognese, fails because it needs dried pasta, which doesn't fit your gluten-free requirement.",,,,,
+ex_03562,specific_no_constraint,counterfactual,"I have an allergy to gluten. In my kitchen: 3 cups of honey, 4 tbsp of coconut oil, 90g cocoa powder, ginger: 1 tbsp, 100g ground turmeric, 95 ml of soy milk, dates: 100 g, 95 g white flour, chili sauce: 200 ml, zucchinis - 4, sugar 150g. I can't eat dates. I only have 10 minutes. Would these be enough for chocolate mug cake for 2 persons?",no,Chocolate Mug Cake,"No, you can't make chocolate mug cake: it needs white flour, which doesn't fit your gluten-free requirement.",,,,,
+ex_05515,specific_no_constraint,,"Could I prepare spinach shakshuka to feed 4 with this?
+Available ingredients:
+- sweetcorn (0.25 cups)
+- kale leaves (850 g)
+- eggs 18
+- curry powder, 1 tbsp
+- extra-virgin olive oil (45 ml)
+- garlic cloves (7)
+- white onions 2
+- zucchinis 8
+Nothing that needs heating.",no,Green Shakshuka,"No, you can't make green shakshuka: it has to be cooked, and you asked for a no-cook dish.",,,,,
+ex_05411,specific_no_constraint,counterfactual,"My profile: allergic to eggs.
+My pantry:
+- 4 tbsp baking powder
+- 5 x oranges
+- feta cheese - 1.5 cups
+- 14 eggs
+- 10 g of thyme
+- 30 g butter
+- 50 g of garam masala
+- spinach: 160 g
+- 3 onions
+Is there any way I can make frittata?
+It must be vegetarian.",no,Spinach and Feta Frittata,"No, you can't make any kind of frittata with what you have. The closest option, spinach and feta frittata, fails because it needs eggs, which doesn't fit your egg-free requirement.",,,,,
+ex_05284,specific_no_constraint,counterfactual,"User profile - allergic to dairy. Ingredients: milk - 340 ml, 120g rolled oats, ricotta - 50 g, plain yogurt: 0.25 cups, honey 16ml, mayonnaise: 30 g. I can't use any heat. I'm allergic to plain yogurt. Quick check: classic overnight oats just for me?",no,Classic Overnight Oats,"No, you can't make classic overnight oats: it needs milk, which doesn't fit your dairy-free requirement, and you have no allowed substitute (oat milk or soy milk or almond milk).",,,,,
+ex_04798,specific_no_constraint,,"1. 1.25 cups almond milk
+2. 2 cups soy sauce
+3. 400 g of bacon
+4. canned tuna 50g
+5. 1 tbsp dried oregano
+6. feta: 140 g
+7. 1 tbsp olive oil
+8. 250 g of basmati rice
+9. 5 pitas
+10. celery stalks x5
+11. plum tomatoes: 2
+12. 5 cucumbers
+Can greek salad just for me be made from this?
+I'm allergic to feta cheese.",no,Greek Salad,"No, you can't make greek salad: it needs feta, which you can't or won't eat.",,,,,
+ex_02403,specific_no_constraint,counterfactual,"Profile -> allergic to dairy. potatoes 9; soy milk, 55 ml; ap flour, 100 g; bell peppers 6; ground turmeric (0.75 cups); butter (17 g) Keep it meat-free (no fish either). Let me know if potatoes for myself is possible.",no,Mashed Potatoes,"No, you can't make any kind of potatoes with what you have. The closest option, mashed potatoes, fails because it needs butter, which doesn't fit your dairy-free requirement, and you have no allowed substitute (vegetable oil or olive oil or coconut oil).",,,,,
+ex_05889,specific_no_constraint,counterfactual,"Allergic to nuts. It has to be on the table in 10 minutes. I currently have 30 g garam masala, 0.5 cups sesame oil, 2 frozen bananas, bread slices: 8, 0.5 cups runny honey, dates: 200 g, bananas: 12, 5 g of ground turmeric, 30 g curry paste, 180g peanut butter and slices of ham: 10. Is it possible to cook peanut butter banana sandwich for 4?",no,Peanut Butter Banana Sandwich,"No, you can't make peanut butter banana sandwich: it needs peanut butter, which doesn't fit your nut-free requirement.",,,,,
+ex_01747,specific_no_insufficient,near_boundary,"Pantry list:
+- medium eggs: 10
+- 4 cans of tinned tuna
+- 3 cucumbers
+- 100 g of whole wheat flour
+- 0.25 cups of white sugar
+- salted butter 40g
+- 0.6 kg of white flour
+- milk: 1 cup
+- 0.5kg lentils
+- 0.8 kg blueberries
+- 15 ml of olive oil
+I'd like to make sweet crepes. Do I have everything?",no,Sweet Crepes,"No, you can't make sweet crepes: you need 250 ml of milk for 2 servings but only have 240 ml.",,,,,
+ex_00591,specific_no_insufficient,near_boundary,"1. 5 x medium eggs
+2. 0.5 cups of butter
+3. 3 cups of almond milk
+4. 120 g of white sugar
+5. 1 tbsp of baking powder
+6. chicken bouillon: 50 ml
+7. 3 x bananas
+8. 300 g of chia seeds
+9. 190 g of all-purpose flour
+10. chopped walnuts: 210 g
+11. limes x4
+Can these ingredients make banana bread for 3 persons?",no,Banana Bread,"No, you can't make banana bread: you need 200 g of all-purpose flour for 8 servings but only have 190 g.",,,,,
+ex_05315,specific_no_insufficient,servings_scaling,"In my kitchen:
+- 150 g pumpkin
+- 17 ml extra-virgin olive oil
+- 80g dried thyme
+- 150 g of chicken thighs
+- paprika 2g
+- 100g salmon fillets
+- 100g dry yeast
+- canned chickpeas - 260 g
+I was hoping to make roasted chickpeas for 4 of us. Can I?",no,Roasted Chickpeas,"No, you can't make roasted chickpeas: you need 480 g of canned chickpeas for 4 servings but only have 260 g and you need 30 ml of extra-virgin olive oil for 4 servings but only have 17 ml.",,,,,
+ex_04297,specific_no_insufficient,near_boundary,"Planning peanut noodles tonight, am I missing anything?
+1. ripe banana x1
+2. 4 tbsp of soy sauce
+3. carrots - 5
+4. mozzarella 1kg
+5. eggs - 12
+6. 2 spring onions
+7. balsamic 3 tbsp
+8. 180 g of rice noodles
+9. 1 tbsp honey
+10. 3 limes
+11. 320 g smooth peanut butter",no,Peanut Noodles,"No, you can't make peanut noodles: you need 200 g of rice noodles for 2 servings but only have 180 g.",,,,,
+ex_03898,specific_no_insufficient,servings_scaling,750 g of strawberries; skinless chicken breast 300g; 6 garlic cloves; beef steaks: 1500 g; 9 oz peas; lemon x1; 0.5kg egg noodles; olive oil - 3 tbsp; 50 ml oatmilk; 60 g of tahini; 2 cans of tinned chickpeas; sweet potatoes - 3 Want to cook classic hummus for 12. Possible?,no,Classic Hummus,"No, you can't make classic hummus: you need 1200 g of tinned chickpeas for 12 servings but only have 480 g, you need 180 g of tahini for 12 servings but only have 60 g and you need 3 lemons for 12 servings but only have 1.",,,,,
+ex_02232,specific_no_insufficient,servings_scaling,"1. 210 g of firm tofu
+2. turmeric 1 tbsp
+3. 250 g ham
+4. spring onions: 2
+5. 100 g of mushrooms
+6. 170 g baby spinach
+7. raisins 200g
+8. 3 eggplants
+9. 1 tbsp of olive oil
+10. garlic cloves: 11
+Can these ingredients make tofu scramble for 3 servings?",no,Tofu Scramble,"No, you can't make tofu scramble: you need 600 g of firm tofu for 3 servings but only have 210 g and you need 30 ml of olive oil for 3 servings but only have 15 ml.",,,,,
+ex_04264,specific_no_insufficient,,"Stuff at home: 4 garlic cloves, 80 g red lentils, carrots - 2, 1 tbsp of cumin, 3 cups of runny honey, 2 cucumbers, 200 g ginger, 1 onion, lemons x3, vegetable stock: 1.7 l, olive oil - 0.25 cups. Can these ingredients make lentil soup for 3 servings?",no,Lentil Soup,"No, you can't make lentil soup: you need 190 g of red lentils for 3 servings but only have 80 g.",,,,,
+ex_02635,specific_no_insufficient,,"Can guacamole for 4 of us be made from this?
+1. pesto - 300 g
+2. avocado x1
+3. chili peppers - 2
+4. 10 g of fresh coriander
+5. limes - 3
+6. tomatoes x2
+7. 150 g of jam
+8. bell peppers: 2",no,Guacamole,"No, you can't make guacamole: you need 4 avocados for 4 servings but only have 1.",,,,,
+ex_00889,specific_no_insufficient,,"Can I make coleslaw? My pantry has 50g kidney beans, 10 g sugar, 6 x carrots, 2 cans of white beans, 1 tbsp tomato paste, 200 g cabbage and 190 g mayo.",no,Coleslaw,"No, you can't make coleslaw: you need 400 g of cabbage for 4 servings but only have 200 g.",,,,,
+ex_01104,specific_no_insufficient,,"Inventory: ricotta (0.5 kg), rolled oats (270 g), bananas 3, ground cinnamon, 2 tbsp, celery sticks 6, white wine vinegar (30 ml), vegetable oil (3 tbsp), eggs 18. Could I prepare banana oat pancakes to feed 6 with this",no,Banana Oat Pancakes,"No, you can't make banana oat pancakes: you need 6 bananas for 6 servings but only have 3.",,,,,
+ex_03083,specific_no_insufficient,near_boundary,"My kids want veggie wrap for 4 portions, can I make it?
+Here's my list:
+- 15 flour tortillas
+- 5 cucumbers
+- plain yogurt: 420 g
+- 3 carrots
+- egg noodles - 1500 g
+- chia seeds - 150 g
+- ground turmeric: 2 tbsp
+- frozen peas - 1000 g",no,Hummus Veggie Wrap,"No, you can't make hummus veggie wrap: you need 4 carrots for 4 servings but only have 3.",,,,,
+ex_04800,specific_no_insufficient,servings_scaling,"In the kitchen I found ham slices: 250 g, chickpea 280g, cucumbers: 5, 2 tbsp olive oil, ripe tomatoes: 2, 1 lemon, onions - 3, coconut milk: 250 ml, 20 g of parsley, wheat tortillas: 8 and 3 x bread slices. Can I make chickpea salad for 4 persons?",no,Chickpea Salad,"No, you can't make chickpea salad: you need 480 g of chickpea for 4 servings but only have 280 g, you need 50 ml of olive oil for 4 servings but only have 30 ml and you need 4 ripe tomatoes for 4 servings but only have 2.",,,,,
+ex_05880,specific_no_missing,"profile,paraphrase","User profile - dislikes garlic, spinach.
+Fridge:
+* 2 x bananas
+* bell peppers - 7
+* 0.75 cups hot sauce
+* mangoes: 2
+No cooking at all please, I have no kitchen.
+Can I make mango smoothie for 2 servings?",no,Mango Smoothie,"No, you can't make mango smoothie: you don't have any milk (or a substitute such as oat milk or soy milk or almond milk).",,,,,
+ex_05399,specific_no_missing,zero_quantity,"Let me know if tomato bruschetta is possible. Available ingredients: tomatoes (0), white mushrooms, 5.5 cups, bread slices 12, lemons 2, garlic cloves (5), olive oil, 40 ml, basil, 5 g.",no,Tomato Bruschetta,"No, you can't make tomato bruschetta: you don't have any tomatoes (or a substitute such as cherry tomatoes).",,,,,
+ex_05282,specific_no_missing,profile,"Is it possible to cook mixed fruit salad for 2 people? What I have: 750g all-purpose flour, 100 g tahini, strawberries: 0.9 kg, 1000 g cherry tomatoes, lemons: 3, 2 tbsp red curry paste, 200g tomato paste, ripe bananas x2. I can't eat lemons. User profile - likes chicken breast; dislikes garlic, spinach.",no,Classic Fruit Salad,"No, you can't make classic fruit salad: your list has no apples.",,,,,
+ex_02530,specific_no_missing,profile,"Enough for potato soup for 4 people? So I have baking soda 150g, chili peppers: 6, veggie stock 1.7l, 3.25 cups of milk, 50g beef steak, 400 g of red lentils, 750 g cauliflower, cod fillets: 5, 2 spring onions and 15 potatoes. Please don't use the beef steak. Profile: likes mushrooms, feta cheese.",no,Potato Soup,"No, you can't make potato soup: it needs butter, which you don't have (or a substitute such as vegetable oil or olive oil or coconut oil).",,,,,
+ex_04382,specific_no_missing,zero_quantity,"Is it possible to cook chicken tacos for 6 persons?
+Fridge:
+* limes - 3
+* 8 lettuce
+* dark chocolate - 0.8 kg
+* 4 tomatoes
+* corn tortillas: 0
+* 0.5 cups of vegetable oil
+* chicken thighs: 1.4 kg
+* cashew nuts 150g
+* 20 g cilantro
+* onions: 7
+* 200g mozzarella
+I can't eat mozzarella.",no,Chicken Tacos,"No, you can't make chicken tacos: your list has no corn tortillas (or a substitute such as flour tortillas).",,,,,
+ex_02548,specific_no_missing,zero_quantity,"No nuts or peanuts.
+What I have:
+- 1 kg plain yogurt
+- lemons x2
+- 0 cooked rice
+- eggs: 8
+- flour tortillas: 10
+- bell peppers - 8
+- 1070 g canned tomatoes
+- cheddar 270g
+- black beans: 1.1 kg
+Could I whip up stuffed peppers for 3 servings?",no,Stuffed Peppers,"No, you can't make stuffed peppers: you don't have any cooked rice.",,,,,
+ex_02519,specific_no_missing,,"Avoid eggs. granulated garlic, 200 g; butter (30 g); zucchinis 2; bread slices (2); feta cheese, 250 g; cheddar cheese (1 cup) Let me know if ham and cheese toastie for myself is possible.",no,Ham and Cheese Toastie,"No, you can't make ham and cheese toastie: it needs ham, which you don't have.",,,,,
+ex_05633,specific_no_missing,,"I have 300g cream cheese, 2 limes, mixed berries 750g, cucumber - 1, plain yogurt: 0.25 cups, chicken stock - 2 tbsp, 1 kg salmon, 1 x carrot, 55 g of spinach and 200 ml of balsamic vinegar. Can you check if I can make wraps? No cooking at all please, I have no kitchen.",no,Hummus Veggie Wrap,"No, you can't make any kind of wraps with what you have. The closest option, hummus veggie wrap, fails because it needs flour tortillas, which you don't have (or a substitute such as corn tortillas).",,,,,
+ex_06450,specific_no_missing,,"I'm allergic to salmon.
+What I have:
+* 45 g of parsley
+* eggs: 43
+* neutral oil 0.75 cups
+* pasta 750g
+* 65 g of butter
+* 2 salmon fillets
+* yeast 150g
+Enough for tomato herb omelette for 6 persons?",no,Tomato Herb Omelette,"No, you can't make tomato herb omelette: it needs tomatoes, which you don't have (or a substitute such as cherry tomatoes).",,,,,
+ex_01886,specific_no_missing,,"Is oatmeal raisin cookies to feed 2 doable with what I have? Inventory: fresh parsley (30 g), quick oats, 2.25 cups, baking powder (2 tbsp), raisins (170 g), butter, 250 g, sugar (260 g), lemon 1, flour, 430 g. Don't use any lemons.",no,Oatmeal Raisin Cookies,"No, you can't make oatmeal raisin cookies: you don't have any eggs.",,,,,
+ex_03592,specific_no_missing,,"1. 3 tbsp of ground nutmeg
+2. semi-skimmed milk - 1 l
+3. 1 tbsp of honey
+4. 0.5 cups of coconut milk
+5. balsamic vinegar - 500 ml
+6. 30g cocoa powder
+7. potato: 1
+8. 65 g rolled oats
+9. greek yoghurt: 1.6 kg
+Can these ingredients make parfait for 2 persons?",no,Berry Yogurt Parfait,"No, you can't make any kind of parfait with what you have. The closest option, berry yogurt parfait, fails because your list has no mixed berries (or a substitute such as strawberries or blueberries).",,,,,
+ex_03160,specific_no_missing,,"In my kitchen: 1 ball of mozzarella, 3 x mangos, olive oil - 4 tbsp, 200 g of raisins, 2 oz of mint, cucumbers x4, 12 bread slices, zucchinis: 4, 150 g of feta cheese. Can you check if I can make insalata caprese?",no,Caprese Salad,"No, you can't make caprese salad: your list has no tomatoes (or a substitute such as cherry tomatoes).",,,,,
+ex_00286,specific_yes,paraphrase,"I currently have 210 g of butter, lemons - 3, 300 g of rolled oats, 290g raisins, whole wheat flour - 440 g, baking soda 1 tbsp, 250 g of panko, 3 eggs, 150 g blueberries, 150 g dates and sugar 470g. No meat, I'm veggie. Keep the breadcrumbs out of it. Is it possible to cook oatmeal raisin cookies for 4 people please?",yes,Oatmeal Raisin Cookies,"Yes - you have everything for oatmeal raisin cookies (12 servings). It is made as a whole batch, which gives 12 servings. Use your whole wheat flour instead of flour. Skip the optional ground cinnamon.","{""title"": ""Oatmeal Raisin Cookies"", ""servings"": 12, ""time_minutes"": 35, ""active_minutes"": 20, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""rolled oats"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""raisins"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""whole wheat flour"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""butter"", ""quantity"": 115, ""unit"": ""g""}, {""name"": ""sugar"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""baking soda"", ""quantity"": 3, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 180C and line two trays."", ""Beat the softened butter with the sugar until creamy, then beat in the eggs."", ""Mix in the whole wheat flour and baking soda."", ""Fold in the rolled oats and raisins."", ""Drop spoonfuls on the trays and bake for 10-12 minutes.""]}",,,,
+ex_02889,specific_yes,profile,"I'm dairy-free. I'm not a fan of tofu and bell peppers.
+Ingredients:
+- basil 2 tbsp
+- bell peppers x3
+- 0.8 kg roasted peanuts
+- eggplants: 2
+- 10 ml evoo
+- 250 g of cheddar cheese
+- 9 eggs
+- 2 ripe avocados
+- 50 g chia
+- mint 20g
+- 50 g of cooked ham
+- 190 g of canned tomatoes
+- 3 x zucchinis
+Could I whip up ratatouille for 1 person?
+No meat, I'm veggie. Leave out the basil.",yes,Ratatouille,"Yes, you can make ratatouille for 1. Skip the optional onions, garlic and basil. Note that it contains bell peppers, which you prefer to avoid.","{""title"": ""Ratatouille"", ""servings"": 1, ""time_minutes"": 60, ""active_minutes"": 25, ""ingredients"": [{""name"": ""eggplants"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""zucchinis"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""bell peppers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""evoo"", ""quantity"": 10, ""unit"": ""ml""}, {""name"": ""canned tomatoes"", ""quantity"": 100, ""unit"": ""g""}], ""steps"": [""Dice the eggplants, zucchinis and bell peppers."", ""Heat the evoo in a large pan."", ""Add the vegetables and cook for 10 minutes."", ""Add the canned tomatoes and simmer for 30 minutes.""]}",,,,
+ex_02769,specific_yes,profile,"Not big on chili peppers and raisins. In the kitchen I found 10 g paprika, spring onions x15, 3.3 kg extra-firm tofu, cottage cheese 400g, 4 tbsp olive oil, 1 lb black beans, 200g breadcrumbs, 9g ground turmeric, 1.75 lb of chicken thighs, sweetcorn 9oz and rolled oats 1000g. Can tofu scramble for 6 portions be made from this?",yes,Tofu Scramble,"Yes, you can make tofu scramble for 6. Skip the optional spinach.","{""title"": ""Tofu Scramble"", ""servings"": 6, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""extra-firm tofu"", ""quantity"": 1200, ""unit"": ""g""}, {""name"": ""ground turmeric"", ""quantity"": 6, ""unit"": ""g""}, {""name"": ""olive oil"", ""quantity"": 60, ""unit"": ""ml""}, {""name"": ""spring onions"", ""quantity"": 6, ""unit"": ""pcs""}], ""steps"": [""Crumble the extra-firm tofu with your hands."", ""Heat the olive oil in a pan over medium heat."", ""Add the extra-firm tofu and ground turmeric and fry for 5 minutes, stirring."", ""Top with sliced spring onions."", ""Season with salt and pepper and serve.""]}",,,,
+ex_03669,specific_yes,profile,"dry yeast, 2 tbsp; chia seeds (300 g); onion 1; celery stalks 4; jam (3 tbsp); baking potatoes 2; vegetable stock, 3.4 l; canola oil, 45 ml; carrots 2; courgettes (3) Can't use the oven today. Keep it meat-free (no fish either). Could I prepare vegetable soup with this? FYI I'm dairy-free. Please, no kale and spinach if you can avoid it.",yes,Vegetable Soup,Yes - you have everything for vegetable soup (4 servings). Use the canola oil you have in place of olive oil. Leave out the green beans and tomatoes; they are optional.,"{""title"": ""Vegetable Soup"", ""servings"": 4, ""time_minutes"": 40, ""active_minutes"": 15, ""ingredients"": [{""name"": ""onion"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""carrots"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""baking potatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""vegetable stock"", ""quantity"": 1200, ""unit"": ""ml""}, {""name"": ""canola oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""celery stalks"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""courgettes"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Heat the canola oil in a large pot and soften the chopped onion."", ""Add the diced carrots and baking potatoes."", ""Add the diced celery stalks."", ""Pour in the vegetable stock."", ""Simmer for 15 minutes."", ""Add the diced courgettes."", ""Simmer 10 minutes more and season.""]}",,,,
+ex_01024,specific_yes,profile,"can you check if i can make muffins? 20 g brown sugar; bread slices: 10; 400 g of cheddar cheese; 1 kg of whole wheat flour; 140ml vegetable oil; 12 g baking powder; white sugar - 190 g; eggs x3; 950ml semi-skimmed milk; 11 oz of cream cheese; 1 orange; ricotta: 100 g; bananas: 4; spring onions x8 please don't use the bread. i only have 45 minutes. about me: dislikes garlic, cabbage.",yes,Banana Muffins,Yes - you have everything for banana muffins (12 servings). Use your whole wheat flour instead of flour.,"{""title"": ""Banana Muffins"", ""servings"": 12, ""time_minutes"": 40, ""active_minutes"": 15, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""baking powder"", ""quantity"": 10, ""unit"": ""g""}, {""name"": ""bananas"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""whole wheat flour"", ""quantity"": 250, ""unit"": ""g""}, {""name"": ""white sugar"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""semi-skimmed milk"", ""quantity"": 200, ""unit"": ""ml""}, {""name"": ""vegetable oil"", ""quantity"": 80, ""unit"": ""ml""}], ""steps"": [""Preheat the oven to 190C and line a muffin tin."", ""Mix the whole wheat flour, white sugar and baking powder."", ""Whisk the eggs, semi-skimmed milk and vegetable oil and stir into the dry ingredients until just combined."", ""Fold in the mashed bananas."", ""Divide between the cases and bake for 20-22 minutes.""]}",,,,
+ex_03219,specific_yes,paraphrase,30g mayonnaise; garlic cloves: 2; 6 cucumbers; 9 pitas; sour cream - 50 g; 4 spring onions; eggs: 17; 5 tbsp soy sauce; 100 g of cream cheese; 2 x tomatoes; 1670 g of cooked rice; 0.5 cups of extra-virgin olive oil I'd like to make fried rice for 3 of us. Do I have everything?,yes,Egg Fried Rice,"Yes, egg fried rice works with what you have. Use the extra-virgin olive oil you have in place of vegetable oil. Leave out the frozen peas and carrots; they are optional.","{""title"": ""Egg Fried Rice"", ""servings"": 3, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""cooked rice"", ""quantity"": 675, ""unit"": ""g""}, {""name"": ""soy sauce"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""eggs"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""extra-virgin olive oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""spring onions"", ""quantity"": 3, ""unit"": ""pcs""}], ""steps"": [""Heat the extra-virgin olive oil in a large pan or wok over high heat."", ""Push to one side and scramble the eggs."", ""Add the cooked rice and stir-fry for 3 minutes, breaking up clumps."", ""Season with the soy sauce."", ""Scatter with sliced spring onions.""]}",,,,
+ex_00847,specific_yes,profile,"Available ingredients:
+- mixed berries, 1 kg
+- apples 2
+- dried thyme (3.25 cups)
+- carrots (10)
+- active dry yeast (15 g)
+- dried oregano (20 g)
+- cream cheese, 250 g
+- curly kale (230 g)
+- bananas (3)
+- milk (0.8 l)
+Would I be able to cook spinach smoothie for a group of 2?
+I need it ready within 15 minutes, start to finish. Nothing that needs heating.
+Profile -> dislikes coconut milk.",yes,Green Smoothie,"Yes, you can make green smoothie for 2. Use your curly kale instead of spinach.","{""title"": ""Green Smoothie"", ""servings"": 2, ""time_minutes"": 5, ""active_minutes"": 5, ""ingredients"": [{""name"": ""bananas"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""curly kale"", ""quantity"": 80, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 400, ""unit"": ""ml""}, {""name"": ""apples"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Peel and slice the bananas."", ""Add the curly kale and milk to the blender with the bananas."", ""Add the chopped apples."", ""Blend until smooth and serve immediately.""]}",,,,
+ex_00433,specific_yes,paraphrase,"My pantry:
+* 3 tbsp of ginger
+* flour - 3.5 cups
+* rolled oats - 230 g
+* 180g sugar
+* 200 g baking powder
+* 100 g of peanuts
+* 3 g baking soda
+* 3 eggs
+* raisins: 150 g
+* 1 tbsp of vanilla extract
+* 150 g butter
+Am I able to make oatmeal raisin cookies for 2 persons?
+No nuts, please (peanuts included). Max 55 minutes.",yes,Oatmeal Raisin Cookies,"Yes - you have everything for oatmeal raisin cookies (12 servings). It is made as a whole batch, which gives 12 servings. Skip the optional ground cinnamon.","{""title"": ""Oatmeal Raisin Cookies"", ""servings"": 12, ""time_minutes"": 35, ""active_minutes"": 20, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""rolled oats"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""raisins"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""flour"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""butter"", ""quantity"": 115, ""unit"": ""g""}, {""name"": ""sugar"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""baking soda"", ""quantity"": 3, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 180C and line two trays."", ""Beat the softened butter with the sugar until creamy, then beat in the eggs."", ""Mix in the flour and baking soda."", ""Fold in the rolled oats and raisins."", ""Drop spoonfuls on the trays and bake for 10-12 minutes.""]}",,,,
+ex_06818,specific_yes,profile,"150 g of rolled oats; sweet potatoes x7; green beans - 100 g; 220 g of ham; 4 tbsp of coconut oil; bread slices x17; cheddar cheese 0.7kg Without rolled oats, please. Enough for cheese toastie for 4 servings? My profile: likes broccoli.",yes,Ham and Cheese Toastie,Yes - you have everything for ham and cheese toastie (4 servings). Use your coconut oil instead of butter.,"{""title"": ""Ham and Cheese Toastie"", ""servings"": 4, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 8, ""unit"": ""pcs""}, {""name"": ""ham"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""cheddar cheese"", ""quantity"": 240, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 50, ""unit"": ""ml""}], ""steps"": [""Spread the coconut oil on the outside of the bread slices."", ""Put the cheddar cheese between the slices."", ""Add the ham on top of the cheddar cheese."", ""Fry in a pan over medium heat for 3 minutes per side until golden and melted.""]}",,,,
+ex_02577,specific_yes,profile,"1. cherry tomatoes, 50 g
+2. sesame oil, 15 ml
+3. flat-leaf parsley (20 g)
+4. unsalted butter, 0.5 cups
+5. large eggs (43)
+6. strawberries (0.5 kg)
+7. oranges 10
+Would I be able to cook simple omelette to feed 3?
+Profile -> likes pasta, eggs; dislikes garlic.",yes,Plain Omelette,"Yes, plain omelette works with what you have.","{""title"": ""Plain Omelette"", ""servings"": 3, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""large eggs"", ""quantity"": 9, ""unit"": ""pcs""}, {""name"": ""unsalted butter"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Beat the large eggs with a pinch of salt and pepper."", ""Heat the unsalted butter in a non-stick pan over medium heat."", ""Pour in the large eggs and cook gently, pulling the edges in, until almost set."", ""Fold the omelette in half and serve.""]}",,,,
+ex_06650,specific_yes,paraphrase,5 lb cooked rice; 1 x red pepper; flour tortillas x6; 3 tbsp olive oil; 1000 g egg noodles; cucumbers - 4; 3 celery sticks; soya sauce - 45 ml; 1 x carrot; scallions: 4; sesame seed 3 tbsp; 1 cup frozen peas Got 45 minutes tops. Vegetarian dish please. Can vegetable fried rice (2 servings) be made from this?,yes,Vegetable Fried Rice,"Yes, vegetable fried rice works with what you have. Use the olive oil you have in place of vegetable oil.","{""title"": ""Vegetable Fried Rice"", ""servings"": 2, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""cooked rice"", ""quantity"": 450, ""unit"": ""g""}, {""name"": ""soya sauce"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""carrot"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""frozen peas"", ""quantity"": 80, ""unit"": ""g""}, {""name"": ""scallions"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""red pepper"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Heat the olive oil in a large pan or wok over high heat."", ""Fry the diced carrot for 3 minutes."", ""Add the diced red pepper."", ""Add the frozen peas."", ""Add the cooked rice and stir-fry for 3 minutes, breaking up clumps."", ""Season with the soya sauce."", ""Scatter with sliced scallions.""]}",,,,
+ex_01568,specific_yes,paraphrase,"In my kitchen:
+* 30 g of peanut butter
+* 4 x frozen bananas
+* 3 green apples
+* 1500g chicken thighs
+Is there any way I can make banana nice cream for 1 person?",yes,Banana Nice Cream,"Yes, banana nice cream works with what you have. Skip the optional cocoa powder.","{""title"": ""Banana Nice Cream"", ""servings"": 1, ""time_minutes"": 5, ""active_minutes"": 5, ""ingredients"": [{""name"": ""frozen bananas"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""peanut butter"", ""quantity"": 10, ""unit"": ""g""}], ""steps"": [""Slice the frozen bananas and let them soften for 5 minutes."", ""Add the peanut butter."", ""Blend until smooth like soft-serve and serve immediately.""]}",,,,
+ex_01901,specific_yes,profile,"I'm not a fan of spinach. I'm craving avocado tomato toast. Can I make it for 2 people? I currently have 4 x avocados, lemons - 3, 1000 g blueberries, 2.5 cups of dried thyme, 17 x bread slices, 1.75 cups of raisins, tomatoes x4, 2 tbsp of baking powder and 150 g kale. It must take under 15 minutes.",yes,Avocado Tomato Toast,"Yes, you can make avocado tomato toast for 2. Leave out the chili flakes; it is optional.","{""title"": ""Avocado Tomato Toast"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""avocados"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""tomatoes"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""lemons"", ""quantity"": 2, ""unit"": ""pcs""}], ""steps"": [""Toast the bread slices."", ""Mash the avocados with salt and pepper."", ""Squeeze in a little juice from the lemons."", ""Spread the avocados on the toast."", ""Top with the sliced tomatoes.""]}",,,,
+ex_01097,specific_yes,profile,"Planning teriyaki salmon tonight, am I missing anything? maple syrup 55ml; 2 lemons; 500 g of raisins; 750 g of whole wheat flour; 4 salmon fillets; 2 tbsp olive oil; 2 lb of leftover rice; 100g basil; soy sauce 30ml I can't eat cooked rice. Max 25 minutes. Big fan of dark chocolate. I don't really like kale and sweetcorn.",yes,Teriyaki Salmon,Yes - you have everything for teriyaki salmon (2 servings). Use the maple syrup you have in place of honey. Leave out the garlic and cooked rice; they are optional.,"{""title"": ""Teriyaki Salmon"", ""servings"": 2, ""time_minutes"": 20, ""active_minutes"": 10, ""ingredients"": [{""name"": ""salmon fillets"", ""quantity"": 300, ""unit"": ""g""}, {""name"": ""soy sauce"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""olive oil"", ""quantity"": 15, ""unit"": ""ml""}, {""name"": ""maple syrup"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""lemons"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Mix the soy sauce and maple syrup."", ""Sear the salmon fillets in the olive oil for 4 minutes per side."", ""Pour in the sauce and let it bubble and glaze for 1 minute."", ""Serve with wedges of the lemons.""]}",,,,
+ex_02808,specific_yes,profile,"My profile: likes mushrooms, zucchini.
+I'd like to make ham and cheese omelette. Do I have everything?
+Fridge:
+- 200g almonds
+- gouda cheese - 40 g
+- 5 oz pesto
+- frozen banana x1
+- 30 g butter
+- slices of ham: 5
+- 1 head of lettuce
+- 18 eggs",yes,Ham and Cheese Omelette,"Yes, ham and cheese omelette works with what you have. Use the gouda cheese you have in place of cheddar cheese.","{""title"": ""Ham and Cheese Omelette"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""slices of ham"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""butter"", ""quantity"": 10, ""unit"": ""g""}, {""name"": ""gouda cheese"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Beat the eggs with a pinch of salt and pepper."", ""Heat the butter in a non-stick pan over medium heat."", ""Pour in the eggs and cook gently, pulling the edges in, until almost set."", ""Scatter the slices of ham, chopped, and the gouda cheese over one half."", ""Fold the omelette in half and serve.""]}",,,,
+ex_06476,specific_yes,profile,"Without rolled oats, please. No meat, I'm veggie.
+1. 150 g of pasta
+2. 5 tbsp evoo
+3. 250 g rolled oats
+4. 50 g almonds
+5. cherry tomatoes: 5 oz
+6. 70 g feta cheese
+7. 15ml coconut oil
+8. balsamic vinegar 3 tbsp
+Can I make pasta salad for 2 servings?
+I don't really like feta cheese.",yes,Pasta Salad,"Yes - you have everything for pasta salad (2 servings). Use your balsamic vinegar instead of white vinegar. Leave out the cucumbers, feta cheese and bell peppers; they are optional.","{""title"": ""Pasta Salad"", ""servings"": 2, ""time_minutes"": 25, ""active_minutes"": 15, ""ingredients"": [{""name"": ""pasta"", ""quantity"": 135, ""unit"": ""g""}, {""name"": ""evoo"", ""quantity"": 27, ""unit"": ""ml""}, {""name"": ""cherry tomatoes"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""balsamic vinegar"", ""quantity"": 10, ""unit"": ""ml""}], ""steps"": [""Boil the pasta in salted water until al dente, then rinse under cold water."", ""Halve the cherry tomatoes."", ""Whisk the evoo with the balsamic vinegar, salt and pepper."", ""Toss everything together.""]}",,,,
+ex_04375,specific_yes,profile,i'd rather avoid eggplant and onions if possible. cumin 1 tbsp; celery - 1; 2 tbsp extra-virgin olive oil; 2 tbsp ginger; eggs - 6; 2 x bell peppers; 300 g couscous; 2 garlic cloves; 3 cans of canned tomatoes please don't use the celery. can shakshuka for 2 persons be made from this?,yes,Classic Shakshuka,Yes - you have everything for classic shakshuka (2 servings). Skip the optional onions and paprika.,"{""title"": ""Classic Shakshuka"", ""servings"": 2, ""time_minutes"": 30, ""active_minutes"": 15, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""canned tomatoes"", ""quantity"": 400, ""unit"": ""g""}, {""name"": ""extra-virgin olive oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""bell peppers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""cumin"", ""quantity"": 2, ""unit"": ""g""}], ""steps"": [""Heat the extra-virgin olive oil in a deep frying pan."", ""Add the sliced bell peppers and cook 5 minutes more."", ""Stir in the garlic cloves."", ""Add the cumin."", ""Pour in the canned tomatoes and simmer for 10 minutes."", ""Make wells in the sauce and crack in the eggs."", ""Cover and cook for 6-8 minutes until the whites are set.""]}",,,,
+ex_01295,specific_yes,paraphrase,Quick check: tomato herb omelette for 4 of us? tomatoes x9; 40 g of butter; 1 oz of parsley; bread slices x2; 0.8 kg of quinoa; 69 x eggs Quinoa is off limits for me.,yes,Tomato Herb Omelette,"Yes, you can make tomato herb omelette for 4.","{""title"": ""Tomato Herb Omelette"", ""servings"": 4, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""butter"", ""quantity"": 40, ""unit"": ""g""}, {""name"": ""tomatoes"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""parsley"", ""quantity"": 20, ""unit"": ""g""}], ""steps"": [""Beat the eggs with a pinch of salt and pepper."", ""Dice the tomatoes and chop the parsley."", ""Heat the butter in a non-stick pan over medium heat."", ""Pour in the eggs and cook gently, pulling the edges in, until almost set."", ""Scatter the tomatoes and herbs over one half."", ""Fold the omelette in half and serve.""]}",,,,
+ex_01087,specific_yes,profile,"Fridge:
+* ground cumin 1 tbsp
+* garlic cloves x7
+* 3 tbsp vanilla extract
+* smoked paprika: 10 g
+* 360 g of canned tomatoes
+* 200g white fish fillets
+* pumpkin - 150 g
+* 220 g of red lentils
+* salmon 1kg
+* 1 tbsp ground turmeric
+* 110ml vegetable oil
+* 3 tbsp ginger
+* milk: 3 cups
+I don't eat ginger. I'm lactose intolerant, so no dairy at all.
+Am I able to make lentil curry?
+My profile: gluten-free; allergic to dairy.",yes,Red Lentil Dal,"Yes, red lentil dal works with what you have. Skip the optional onions and ginger.","{""title"": ""Red Lentil Dal"", ""servings"": 3, ""time_minutes"": 35, ""active_minutes"": 10, ""ingredients"": [{""name"": ""red lentils"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""ground turmeric"", ""quantity"": 2, ""unit"": ""g""}, {""name"": ""vegetable oil"", ""quantity"": 20, ""unit"": ""ml""}, {""name"": ""garlic cloves"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""ground cumin"", ""quantity"": 2, ""unit"": ""g""}, {""name"": ""canned tomatoes"", ""quantity"": 200, ""unit"": ""g""}], ""steps"": [""Rinse the red lentils."", ""Heat the vegetable oil in a pot."", ""Add the garlic cloves."", ""Stir in the ground turmeric."", ""Stir in the ground cumin."", ""Add the red lentils and about three times their volume of water."", ""Add the canned tomatoes."", ""Simmer for 25 minutes, stirring, until thick; season with salt.""]}",,,,
+ex_00437,specific_yes,profile,"I'd like to make tofu vegetable stir-fry for 4 portions. Do I have everything?
+1. bananas x6
+2. mayo 4 tbsp
+3. bell peppers: 5
+4. 0.5l chicken stock
+5. penne 1kg
+6. 1750 g leftover rice
+7. coconut oil: 80 ml
+8. tofu 540g
+9. garlic cloves: 9
+10. 65 ml soy sauce
+11. apples: 5
+12. tomato concentrate: 100 g
+No meat or fish please.
+I'm vegan, by the way. I'd rather avoid coconut milk if possible.",yes,Tofu Vegetable Stir-Fry,"Yes, tofu vegetable stir-fry works with what you have. Use the coconut oil you have in place of vegetable oil. Leave out the zucchini; it is optional.","{""title"": ""Tofu Vegetable Stir-Fry"", ""servings"": 4, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""soy sauce"", ""quantity"": 60, ""unit"": ""ml""}, {""name"": ""tofu"", ""quantity"": 500, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""bell peppers"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""leftover rice"", ""quantity"": 600, ""unit"": ""g""}], ""steps"": [""Heat the coconut oil in a wok or large pan over high heat."", ""Fry the cubed tofu until golden."", ""Add the sliced bell peppers and stir-fry for 3 minutes."", ""Add the garlic cloves for the last minute."", ""Add the soy sauce and toss."", ""Serve over the warmed leftover rice.""]}",,,,
+ex_01551,specific_yes,paraphrase,"Stuff at home: 12 free-range eggs, corn tortillas: 9, maple syrup: 0.5 l, 37 bread slices, chickpeas - 750 g, extra virgin olive oil - 70 ml, 1 tbsp of ground nutmeg, 1 can of white beans, 7 g of chili flakes, 25 avocados, garam masala 30g. My kids want avocado toast (6 servings), can I make it? No nuts or peanuts. I can't eat chili flakes.",yes,Classic Avocado Toast,"Yes, classic avocado toast works with what you have. Skip the optional lemons and chili flakes.","{""title"": ""Classic Avocado Toast"", ""servings"": 6, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""avocados"", ""quantity"": 6, ""unit"": ""pcs""}], ""steps"": [""Toast the bread slices."", ""Mash the avocados with salt and pepper."", ""Spread the avocados on the toast.""]}",,,,
+ex_03648,specific_yes,,"Got 90 minutes tops. I can't eat flour.
+Here's my list:
+* 4 cans of kidney beans
+* cocoa powder: 100 g
+* 1500 g of all-purpose flour
+* 300 g of crushed tomatoes
+* 10 oz tinned black beans
+* coconut oil: 25 ml
+* 1 tbsp of chili flakes
+Do I have what I need for chili for 2?",yes,Vegetarian Bean Chili,"Yes, you can make vegetarian bean chili for 2. Use your coconut oil instead of vegetable oil. Leave out the onions, garlic and ground cumin; they are optional.","{""title"": ""Vegetarian Bean Chili"", ""servings"": 2, ""time_minutes"": 60, ""active_minutes"": 20, ""ingredients"": [{""name"": ""crushed tomatoes"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""kidney beans"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""chili flakes"", ""quantity"": 1, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 10, ""unit"": ""ml""}, {""name"": ""tinned black beans"", ""quantity"": 200, ""unit"": ""g""}], ""steps"": [""Heat the coconut oil in a large pot."", ""Add the drained tinned black beans."", ""Stir in the chili flakes."", ""Add the crushed tomatoes and drained kidney beans."", ""Simmer for 40 minutes, stirring now and then.""]}",,,,
+ex_04565,specific_yes,,400 g fresh blueberries; paprika: 9 g; 2 cans of canned tomatoes; 19 x free-range eggs; coconut oil: 0.25 cups; 3 onions; 200 g ground nutmeg; bell peppers - 4 I'm craving classic shakshuka. Can I make it (4 servings)? I don't have an oven. It must take under 30 minutes.,yes,Classic Shakshuka,"Yes, you can make classic shakshuka for 4. Use your coconut oil instead of olive oil. Leave out the garlic and ground cumin; they are optional.","{""title"": ""Classic Shakshuka"", ""servings"": 4, ""time_minutes"": 30, ""active_minutes"": 15, ""ingredients"": [{""name"": ""free-range eggs"", ""quantity"": 8, ""unit"": ""pcs""}, {""name"": ""canned tomatoes"", ""quantity"": 800, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 40, ""unit"": ""ml""}, {""name"": ""onions"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""bell peppers"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""paprika"", ""quantity"": 6, ""unit"": ""g""}], ""steps"": [""Heat the coconut oil in a deep frying pan."", ""Soften the chopped onions for 5 minutes."", ""Add the sliced bell peppers and cook 5 minutes more."", ""Add the paprika."", ""Pour in the canned tomatoes and simmer for 10 minutes."", ""Make wells in the sauce and crack in the free-range eggs."", ""Cover and cook for 6-8 minutes until the whites are set.""]}",,,,
+ex_06756,specific_yes,,"Help me figure out if I can make roast vegetables.
+Available ingredients:
+* cherry tomato, 50 g
+* onion (1)
+* olive oil (0.25 cups)
+* zucchini 1
+* carrots (5)
+* bell peppers 2
+* breadcrumbs, 200 g
+* sesame oil, 1 cup",yes,Roasted Vegetables,"Yes, roasted vegetables works with what you have.","{""title"": ""Roasted Vegetables"", ""servings"": 2, ""time_minutes"": 40, ""active_minutes"": 10, ""ingredients"": [{""name"": ""olive oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""zucchini"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""bell peppers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""carrots"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""onion"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Preheat the oven to 210C."", ""Chop the zucchini and bell peppers into chunks."", ""Chop the carrots."", ""Cut the onion into wedges."", ""Toss with the olive oil, salt and pepper."", ""Roast for 30 minutes, turning once.""]}",,,,
+ex_00975,specific_yes,,"1. 1070 g gouda
+2. 5 g of dried thyme
+3. 200 g mayonnaise
+4. vegetable stock - 0.5 cups
+5. walnuts - 500 g
+6. 15 g of basil
+7. canned tuna 1450g
+8. soy sauce - 100 ml
+9. 43 bread slices
+10. 60 g unsalted butter
+11. 0.5 kg plain yogurt
+I'm allergic to plain yogurt.
+Can you check if I can make tuna melt sandwich for 6?",yes,Tuna Melt,"Yes, you can make tuna melt for 6. Use the gouda you have in place of cheddar cheese.","{""title"": ""Tuna Melt"", ""servings"": 6, ""time_minutes"": 15, ""active_minutes"": 15, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 720, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 180, ""unit"": ""g""}, {""name"": ""gouda"", ""quantity"": 240, ""unit"": ""g""}, {""name"": ""unsalted butter"", ""quantity"": 60, ""unit"": ""g""}], ""steps"": [""Drain the canned tuna and mix with the mayonnaise."", ""Spread the canned tuna on half of the bread slices, top with the gouda and close with the remaining bread slices."", ""Spread the unsalted butter on the outside."", ""Fry over medium heat for 3-4 minutes per side until melted and golden.""]}",,,,
+ex_03847,specific_yes,,"Stuff at home:
+- 2.5 cups of milk
+- 4 g ground cinnamon
+- 3 tbsp brown sugar
+- 1000 g of cheddar cheese
+- 200g cottage cheese
+- 1 x apple
+- 280g rolled oats
+- eggplants x3
+Stovetop only, no oven. Keep the cheddar cheese out of it.
+Is it possible to cook apple cinnamon porridge?",yes,Apple Cinnamon Oatmeal,"Yes, you can make apple cinnamon oatmeal for 1.","{""title"": ""Apple Cinnamon Oatmeal"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""rolled oats"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""apple"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""ground cinnamon"", ""quantity"": 2, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 250, ""unit"": ""ml""}, {""name"": ""brown sugar"", ""quantity"": 10, ""unit"": ""g""}], ""steps"": [""Put the rolled oats and milk in a small pan."", ""Bring to a simmer and cook for 5 minutes, stirring, until creamy."", ""Stir in the grated apple and ground cinnamon and cook 2 minutes more."", ""Sprinkle with brown sugar.""]}",,,,
+ex_01193,specific_yes,,"My fridge and cupboards have canned tuna: 520 g, 2.5 cups mayonnaise, 50 g whole wheat flour, lemons: 6, 10 x chillies, bread slices x23, 2 heads of broccoli and romaine x14. Without broccoli, please. I have no stove or oven, so nothing that needs cooking. Enough for tuna mayo sandwich for 4 persons?",yes,Tuna Mayo Sandwich,"Yes, tuna mayo sandwich works with what you have.","{""title"": ""Tuna Mayo Sandwich"", ""servings"": 4, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""canned tuna"", ""quantity"": 480, ""unit"": ""g""}, {""name"": ""bread slices"", ""quantity"": 8, ""unit"": ""pcs""}, {""name"": ""mayonnaise"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""romaine"", ""quantity"": 4, ""unit"": ""pcs""}], ""steps"": [""Drain the canned tuna."", ""Mix the canned tuna with the mayonnaise, salt and pepper."", ""Lay a few romaine leaves on one slice."", ""Spread the canned tuna between the bread slices and cut in half.""]}",,,,
+ex_00771,specific_yes,,"Here's my list:
+- egg noodles: 0.5 kg
+- lean ground beef: 250 g
+- 5 g of granulated sugar
+- bread slices: 6
+- 1 tbsp of white wine vinegar
+- 300 g whole wheat flour
+- chicken thighs - 4
+- garlic cloves x8
+- coconut oil 75ml
+- blueberries 50g
+- 11 bell peppers
+- soy sauce 0.5 cups
+Can chicken stir-fry for 3 be made from this?
+I have at most 20 minutes to cook.",yes,Chicken Stir-Fry,Yes - you have everything for chicken stir-fry (3 servings). Use your coconut oil instead of vegetable oil. Use the chicken thighs you have in place of chicken breast. Leave out the cooked rice and carrots; they are optional.,"{""title"": ""Chicken Stir-Fry"", ""servings"": 3, ""time_minutes"": 20, ""active_minutes"": 20, ""ingredients"": [{""name"": ""soy sauce"", ""quantity"": 45, ""unit"": ""ml""}, {""name"": ""coconut oil"", ""quantity"": 30, ""unit"": ""ml""}, {""name"": ""chicken thighs"", ""quantity"": 450, ""unit"": ""g""}, {""name"": ""bell peppers"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 3, ""unit"": ""pcs""}], ""steps"": [""Heat the coconut oil in a wok or large pan over high heat."", ""Stir-fry the sliced chicken thighs for 6 minutes until cooked through."", ""Add the sliced bell peppers and stir-fry for 3 minutes."", ""Add the garlic cloves for the last minute."", ""Add the soy sauce and toss.""]}",,,,
+ex_03693,specific_yes,,I have at most 10 minutes to cook. I don't eat any animal products. 5 pears; tomatoes x9; 50 g canned tuna; 7 oranges; 13 x bread slices; 50 g brown sugar; 150 g of dried oregano; 7 lemons; avocados - 16; cornstarch: 30 g Can I make avocado tomato toast for 6,yes,Avocado Tomato Toast,"Yes, you can make avocado tomato toast for 6. Skip the optional chili flakes.","{""title"": ""Avocado Tomato Toast"", ""servings"": 6, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 12, ""unit"": ""pcs""}, {""name"": ""avocados"", ""quantity"": 6, ""unit"": ""pcs""}, {""name"": ""tomatoes"", ""quantity"": 6, ""unit"": ""pcs""}, {""name"": ""lemons"", ""quantity"": 6, ""unit"": ""pcs""}], ""steps"": [""Toast the bread slices."", ""Mash the avocados with salt and pepper."", ""Squeeze in a little juice from the lemons."", ""Spread the avocados on the toast."", ""Top with the sliced tomatoes.""]}",,,,
+ex_02322,specific_yes,,"Available ingredients: butter, 2 oz, arborio rice (1.75 cups), kale, 400 g, canned tuna, 400 g, mushrooms (740 g), chicken stock (2.3 l), bell peppers 4, curry powder (200 g). Is risotto for a group of 2 doable with what I have?",yes,Mushroom Risotto,Yes - you have everything for mushroom risotto (2 servings). Use the chicken stock you have in place of vegetable stock. Skip the optional onions and parmesan.,"{""title"": ""Mushroom Risotto"", ""servings"": 2, ""time_minutes"": 40, ""active_minutes"": 35, ""ingredients"": [{""name"": ""arborio rice"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""mushrooms"", ""quantity"": 250, ""unit"": ""g""}, {""name"": ""chicken stock"", ""quantity"": 800, ""unit"": ""ml""}, {""name"": ""butter"", ""quantity"": 30, ""unit"": ""g""}], ""steps"": [""Melt the butter in a wide pan."", ""Add the sliced mushrooms and cook until golden."", ""Add the arborio rice and stir for 1 minute."", ""Add the hot chicken stock a ladle at a time, stirring, for about 20 minutes until creamy.""]}",,,,
+ex_06859,specific_yes,,"I can't eat ham. My oven is broken. Ingredients: 1 can of tinned black beans, 170 g of cheddar cheese, lemons x6, 200 g of ham, 80g sesame seeds, 200g jam, flour tortillas - 4, 200 g pesto, 1 tbsp cumin powder, chilli x1. I'd like to make quesadilla for 2. Do I have everything?",yes,Black Bean Quesadilla,"Yes, black bean quesadilla works with what you have. Skip the optional sweetcorn.","{""title"": ""Black Bean Quesadilla"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""flour tortillas"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""cheddar cheese"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""tinned black beans"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""cumin powder"", ""quantity"": 2, ""unit"": ""g""}], ""steps"": [""Roughly mash the tinned black beans."", ""Season with cumin powder."", ""Lay half of the flour tortillas in a dry pan and cover with the cheddar cheese."", ""Spread the tinned black beans over the cheddar cheese."", ""Top with the remaining flour tortillas."", ""Cook over medium heat for 2-3 minutes per side until crisp and melted, then cut into wedges.""]}",,,,
+ex_03422,specific_yes,,"Is there any way I can make butternut squash soup for 1 person?
+My pantry:
+- 35 ml coconut milk
+- 1 tbsp of olive oil
+- white onions - 3
+- 100 g of dark brown sugar
+- pumpkin 220g
+- pesto - 150 g
+- 1 tbsp of ground nutmeg
+- vegetable stock 2.5 cups
+Leave out the onions. Egg allergy, so nothing with eggs.",yes,Pumpkin Soup,Yes - you have everything for pumpkin soup (1 serving). Skip the optional onions.,"{""title"": ""Pumpkin Soup"", ""servings"": 1, ""time_minutes"": 40, ""active_minutes"": 15, ""ingredients"": [{""name"": ""pumpkin"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""vegetable stock"", ""quantity"": 200, ""unit"": ""ml""}, {""name"": ""olive oil"", ""quantity"": 5, ""unit"": ""ml""}, {""name"": ""coconut milk"", ""quantity"": 25, ""unit"": ""ml""}, {""name"": ""ground nutmeg"", ""quantity"": 0.2, ""unit"": ""g""}], ""steps"": [""Heat the olive oil in a pot."", ""Add the cubed pumpkin and vegetable stock."", ""Simmer for 20 minutes until soft, then blend until smooth."", ""Stir in the coconut milk."", ""Season with ground nutmeg.""]}",,,,
+ex_00229,specific_yes,,"No more than 50 minutes in total, please. 400 g of ground beef; pumpkin - 1500 g; 6 limes; corn tortillas - 10; rice noodles - 600 g; 0.5 cups toasted sesame oil; 1.75 cups sour cream; light soy sauce 200ml; oregano 7oz; peanut butter: 1 lb; 0.25 cups of maple syrup Can noodles for 6 portions be made from this?",yes,Peanut Noodles,Yes - you have everything for peanut noodles (6 servings). Use your maple syrup instead of honey. Leave out the spring onions; it is optional.,"{""title"": ""Peanut Noodles"", ""servings"": 6, ""time_minutes"": 20, ""active_minutes"": 15, ""ingredients"": [{""name"": ""peanut butter"", ""quantity"": 180, ""unit"": ""g""}, {""name"": ""light soy sauce"", ""quantity"": 90, ""unit"": ""ml""}, {""name"": ""rice noodles"", ""quantity"": 600, ""unit"": ""g""}, {""name"": ""maple syrup"", ""quantity"": 34, ""unit"": ""ml""}, {""name"": ""limes"", ""quantity"": 3, ""unit"": ""pcs""}], ""steps"": [""Cook the rice noodles according to the packet and drain."", ""Whisk the peanut butter, light soy sauce, maple syrup and a splash of hot water into a smooth sauce."", ""Toss the noodles in the sauce."", ""Squeeze over the limes.""]}",,,,
+ex_03308,specific_yes,,"ingredients:
+* bananas: 2
+* 20 g of peanut butter
+* 2 bread slices
+* 1500 g of black beans
+* rolled oats 250g
+* 340 ml of skim milk
+* 300 g white fish fillets
+* honey: 0.25 cups
+max 490 minutes. it has to be no-cook.
+can these ingredients make peanut butter overnight oats?",yes,Peanut Butter Overnight Oats,"Yes, peanut butter overnight oats works with what you have. Skip the optional plain yogurt. Plan ahead: it needs overnight in the fridge (at least 8 hours).","{""title"": ""Peanut Butter Overnight Oats"", ""servings"": 1, ""time_minutes"": 485, ""active_minutes"": 5, ""ingredients"": [{""name"": ""rolled oats"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""peanut butter"", ""quantity"": 20, ""unit"": ""g""}, {""name"": ""skim milk"", ""quantity"": 120, ""unit"": ""ml""}, {""name"": ""honey"", ""quantity"": 15, ""unit"": ""ml""}, {""name"": ""bananas"", ""quantity"": 1, ""unit"": ""pcs""}], ""steps"": [""Mix the rolled oats, skim milk and honey in a jar."", ""Swirl in the peanut butter."", ""Cover and refrigerate overnight."", ""Stir and serve cold."", ""Top with sliced bananas.""]}",,,,
+ex_06762,specific_yes,,"Available: feta cheese (150 g), tahini (50 g), mixed berries, 1010 g, bananas 2, milk (390 ml), flour tortillas 10 and tinned tuna, 1000 g. Help me figure out if I can make berry smoothie to feed 2. Nothing that needs heating.",yes,Berry Smoothie,Yes - you have everything for berry smoothie (2 servings). Skip the optional plain yogurt.,"{""title"": ""Berry Smoothie"", ""servings"": 2, ""time_minutes"": 5, ""active_minutes"": 5, ""ingredients"": [{""name"": ""bananas"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""mixed berries"", ""quantity"": 300, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 300, ""unit"": ""ml""}], ""steps"": [""Peel and slice the bananas."", ""Add the mixed berries and milk to the blender with the bananas."", ""Blend until smooth and serve immediately.""]}",,,,
+ex_06978,specific_yes,,"Stuff at home:
+* dried thyme 80g
+* 20g ketchup
+* pasta 2oz
+* 60 g of mozzarella
+* 3 x bread slices
+* tomato paste 150g
+* 80g red pepper flakes
+* roasted peanuts 300g
+* coconut oil - 2 tbsp
+I'm craving toastie. Can I make it?",yes,Classic Grilled Cheese,Yes - you have everything for classic grilled cheese (1 serving). Use the mozzarella you have in place of cheddar cheese. Use your coconut oil instead of butter.,"{""title"": ""Classic Grilled Cheese"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""bread slices"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""mozzarella"", ""quantity"": 60, ""unit"": ""g""}, {""name"": ""coconut oil"", ""quantity"": 13, ""unit"": ""ml""}], ""steps"": [""Spread the coconut oil on the outside of the bread slices."", ""Put the mozzarella between the slices."", ""Fry in a pan over medium heat for 3 minutes per side until golden and melted.""]}",,,,
+ex_02568,specific_yes,,"Ingredients: cinnamon 1 tbsp, ground cumin 1.75 cups, 3 avocados, 90g caster sugar, 1.75 cups of milk, 50 g red lentils, 50g arborio rice, gouda 150g, 4.25 cups oat milk, vanilla extract - 5 ml. Can these ingredients make rice pudding (2 servings)? Please don't use the ground cinnamon. Time limit: 55 min.",yes,Rice Pudding,"Yes, you can make rice pudding for 2. Leave out the ground cinnamon; it is optional.","{""title"": ""Rice Pudding"", ""servings"": 2, ""time_minutes"": 45, ""active_minutes"": 10, ""ingredients"": [{""name"": ""arborio rice"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""milk"", ""quantity"": 400, ""unit"": ""ml""}, {""name"": ""caster sugar"", ""quantity"": 30, ""unit"": ""g""}, {""name"": ""vanilla extract"", ""quantity"": 2.5, ""unit"": ""ml""}], ""steps"": [""Put the arborio rice, milk and caster sugar in a pan."", ""Add the vanilla extract."", ""Simmer gently for 35 minutes, stirring often, until thick and creamy.""]}",,,,
+ex_01109,specific_yes,,"1. frozen peas 100g
+2. parsley 3oz
+3. 1 tbsp of ground turmeric
+4. 2 tbsp ginger
+5. 150 g rice noodles
+6. 250g peanut butter
+7. 0.5 kg of canned tomatoes
+8. 80ml canola oil
+9. 0.75 cups sugar
+10. 3 garlic cloves
+11. 1 l of heavy cream
+12. lentils: 480 g
+13. onions x5
+I don't eat heavy cream.
+Is it possible to cook daal for 4 of us?",yes,Red Lentil Dal,"Yes, you can make red lentil dal for 4. Skip the optional ground cumin.","{""title"": ""Red Lentil Dal"", ""servings"": 4, ""time_minutes"": 35, ""active_minutes"": 10, ""ingredients"": [{""name"": ""lentils"", ""quantity"": 265, ""unit"": ""g""}, {""name"": ""ground turmeric"", ""quantity"": 2.5, ""unit"": ""g""}, {""name"": ""canola oil"", ""quantity"": 27, ""unit"": ""ml""}, {""name"": ""onions"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""garlic cloves"", ""quantity"": 3, ""unit"": ""pcs""}, {""name"": ""ginger"", ""quantity"": 13, ""unit"": ""g""}, {""name"": ""canned tomatoes"", ""quantity"": 265, ""unit"": ""g""}], ""steps"": [""Rinse the lentils."", ""Heat the canola oil in a pot."", ""Soften the chopped onions."", ""Add the garlic cloves."", ""Add the grated ginger."", ""Stir in the ground turmeric."", ""Add the lentils and about three times their volume of water."", ""Add the canned tomatoes."", ""Simmer for 25 minutes, stirring, until thick; season with salt.""]}",,,,
+ex_00432,specific_yes,,"Total time under 55 minutes. Keep it nut-free.
+1. baking soda, 1 tbsp
+2. salted butter, 5 oz
+3. rolled oats, 230 g
+4. all-purpose flour (440 g)
+5. eggs 3
+6. peanuts (100 g)
+7. vanilla essence (1 tbsp)
+8. baking powder (200 g)
+9. ginger (3 tbsp)
+10. white sugar, 180 g
+11. raisins (150 g)
+Could I prepare oatmeal raisin cookies to feed 2 with this?",yes,Oatmeal Raisin Cookies,"Yes, you can make oatmeal raisin cookies for 12. It is made as a whole batch, which gives 12 servings. Skip the optional ground cinnamon.","{""title"": ""Oatmeal Raisin Cookies"", ""servings"": 12, ""time_minutes"": 35, ""active_minutes"": 20, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""rolled oats"", ""quantity"": 120, ""unit"": ""g""}, {""name"": ""raisins"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""all-purpose flour"", ""quantity"": 200, ""unit"": ""g""}, {""name"": ""salted butter"", ""quantity"": 115, ""unit"": ""g""}, {""name"": ""white sugar"", ""quantity"": 100, ""unit"": ""g""}, {""name"": ""baking soda"", ""quantity"": 3, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 180C and line two trays."", ""Beat the softened salted butter with the white sugar until creamy, then beat in the eggs."", ""Mix in the all-purpose flour and baking soda."", ""Fold in the rolled oats and raisins."", ""Drop spoonfuls on the trays and bake for 10-12 minutes.""]}",,,,
+ex_02388,specific_yes,,"Would these be enough for cucumber yogurt dip for 2?
+What I have:
+- 4 cucumbers
+- ketchup - 1 tbsp
+- 250 g of all-purpose flour
+- garlic cloves - 5
+- tomato paste - 2 tbsp
+- 440 g plain yogurt
+- mustard 100g
+- bread slices: 12
+- 400 g of kale
+- wholemeal flour 100g
+- olive oil - 14 ml
+Garlic is off limits for me. It must be gluten-free.",yes,Tzatziki,"Yes, you can make tzatziki for 2. Leave out the garlic, mint and lemons; they are optional.","{""title"": ""Tzatziki"", ""servings"": 2, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""plain yogurt"", ""quantity"": 150, ""unit"": ""g""}, {""name"": ""cucumbers"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""olive oil"", ""quantity"": 5, ""unit"": ""ml""}], ""steps"": [""Grate the cucumbers and squeeze out the liquid."", ""Mix with the plain yogurt and a pinch of salt."", ""Drizzle with olive oil.""]}",,,,
+ex_05422,specific_yes,,"What I have: 4 onions, canned chopped tomatoes - 0.5 kg, butter 10g, beef steak - 100 g, bread slices - 4, eggs x6, 1 tbsp thai curry paste. I'm craving scrambled eggs. Can I make it?",yes,Scrambled Eggs on Toast,"Yes, scrambled eggs on toast works with what you have. Skip the optional milk.","{""title"": ""Scrambled Eggs on Toast"", ""servings"": 1, ""time_minutes"": 10, ""active_minutes"": 10, ""ingredients"": [{""name"": ""eggs"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""bread slices"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""butter"", ""quantity"": 10, ""unit"": ""g""}], ""steps"": [""Toast the bread slices."", ""Beat the eggs with salt and pepper."", ""Melt the butter in a pan over low heat."", ""Add the eggs and stir slowly until softly set."", ""Pile the eggs onto the toast.""]}",,,,
+ex_04330,specific_yes,,i'm vegetarian. 100 g of baking powder; 90 g all-purpose flour; 85 g of sugar; 25g rolled oats; 4 apples; 1 stick of butter; 150 g of black beans; 8 g of cinnamon; 500 g mozzarella can apple crumble for 2 of us be made from this?,yes,Apple Crumble,Yes - you have everything for apple crumble (2 servings).,"{""title"": ""Apple Crumble"", ""servings"": 2, ""time_minutes"": 50, ""active_minutes"": 15, ""ingredients"": [{""name"": ""butter"", ""quantity"": 40, ""unit"": ""g""}, {""name"": ""apples"", ""quantity"": 2, ""unit"": ""pcs""}, {""name"": ""all-purpose flour"", ""quantity"": 50, ""unit"": ""g""}, {""name"": ""sugar"", ""quantity"": 40, ""unit"": ""g""}, {""name"": ""rolled oats"", ""quantity"": 25, ""unit"": ""g""}, {""name"": ""cinnamon"", ""quantity"": 1.5, ""unit"": ""g""}], ""steps"": [""Preheat the oven to 190C."", ""Slice the apples, toss with half the sugar and place in a dish."", ""Toss in the cinnamon."", ""Rub the all-purpose flour, butter and remaining sugar into crumbs."", ""Stir in the rolled oats."", ""Scatter over the fruit and bake for 35 minutes until golden.""]}",,,,
+ex_01612,specific_yes,,"Avoid eggs.
+Inventory:
+- tomatoes 2
+- onions (2)
+- sweet corn (50 g)
+- limes 2
+- corn tortillas 11
+- vegetable oil, 2 tbsp
+- hot sauce (0.5 cups)
+- chicken thigh fillets, 950 g
+- paprika (1 tbsp)
+- cilantro, 5 g
+- frozen banana (1)
+Help me figure out if I can make chicken tacos.",yes,Chicken Tacos,Yes - you have everything for chicken tacos (2 servings). Skip the optional lettuce.,"{""title"": ""Chicken Tacos"", ""servings"": 2, ""time_minutes"": 25, ""active_minutes"": 20, ""ingredients"": [{""name"": ""corn tortillas"", ""quantity"": 4, ""unit"": ""pcs""}, {""name"": ""chicken thigh fillets"", ""quantity"": 300, ""unit"": ""g""}, {""name"": ""vegetable oil"", ""quantity"": 15, ""unit"": ""ml""}, {""name"": ""onions"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""tomatoes"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""limes"", ""quantity"": 1, ""unit"": ""pcs""}, {""name"": ""cilantro"", ""quantity"": 5, ""unit"": ""g""}, {""name"": ""paprika"", ""quantity"": 3, ""unit"": ""g""}], ""steps"": [""Slice the chicken thigh fillets and fry in the vegetable oil for 10 minutes until cooked through."", ""Season with the paprika."", ""Warm the corn tortillas in a dry pan."", ""Fill the corn tortillas."", ""Top with finely chopped raw onions."", ""Top with diced tomatoes."", ""Top with chopped cilantro."", ""Serve with wedges of the limes.""]}",,,,
