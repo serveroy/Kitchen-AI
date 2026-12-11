@@ -23,6 +23,10 @@ def generate(model: str, conversations: Sequence[list[dict]], adapter: str | Non
 
 def _generate_vllm(model, conversations, adapter, max_new_tokens, tp, gpu_mem, max_len, enable_thinking,
                    lora_rank, dtype):
+    import os
+    # FlashInfer's sampler is JIT-compiled with nvcc on first use and fails on machines whose CUDA toolkit does
+    # not match torch's build. Greedy decoding does not need it, so use vLLM's own PyTorch sampler.
+    os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
     from vllm import LLM, SamplingParams
 
     kw = {}
@@ -31,8 +35,20 @@ def _generate_vllm(model, conversations, adapter, max_new_tokens, tp, gpu_mem, m
         from vllm.lora.request import LoRARequest
         kw = {"enable_lora": True, "max_lora_rank": lora_rank}
         lora_req = LoRARequest("kitchen_ai", 1, adapter)
-    llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
-              dtype=dtype, seed=0, **kw)
+    # KITCHEN_ATTENTION_BACKEND (e.g. TRITON_ATTN or FLASH_ATTN) forces vLLM's attention backend. Used for the judge:
+    # for Gemma-3 vLLM may pick FlashInfer, whose kernels are JIT-compiled with nvcc and fail when nvcc is too old.
+    attn = os.environ.get("KITCHEN_ATTENTION_BACKEND")
+    if attn:
+        try:
+            llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
+                      dtype=dtype, seed=0, attention_backend=attn, **kw)
+        except TypeError:  # older vLLM: no attention_backend argument, it reads the environment instead
+            os.environ["VLLM_ATTENTION_BACKEND"] = attn
+            llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
+                      dtype=dtype, seed=0, **kw)
+    else:
+        llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
+                  dtype=dtype, seed=0, **kw)
     sp = SamplingParams(temperature=0.0, max_tokens=max_new_tokens)
     outs = llm.chat(list(conversations), sp, lora_request=lora_req, use_tqdm=True,
                     chat_template_kwargs={"enable_thinking": enable_thinking})

@@ -167,6 +167,8 @@ def main():
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="outputs/audit")
     ap.add_argument("--review_n", type=int, default=150)
+    ap.add_argument("--dist_tol", type=float, default=0.02,
+                    help="allowed gap between target and actual shares (0.02 = 2 points; the smoke test's tiny dataset uses 0.06)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     data = read_jsonl(os.path.join(a.data, "all.jsonl"))
@@ -182,7 +184,7 @@ def main():
     dist = {}
     for k, share in t.items():
         have = (lab[k] if k in lab or k in ("yes", "no", "invalid") else cat[k]) / len(data)
-        dist[k] = {"target": round(share, 4), "actual": round(have, 4), "ok": abs(have - share) <= 0.02}
+        dist[k] = {"target": round(share, 4), "actual": round(have, 4), "ok": abs(have - share) <= a.dist_tol}
         if not dist[k]["ok"]:
             fails.append(f"distribution {k}")
     rep["distribution"] = dist

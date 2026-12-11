@@ -39,7 +39,12 @@ def main():
     verifs = [verify(e, o) for e, o in zip(exs, outs)]
     m = aggregate(exs, outs, verifs, bertscore=a.bertscore)
 
+    # save the verifier results first, so a failure in the (optional) judge does not lose them
+    write_json(os.path.join(a.run, "metrics_verifier.json"), m)
+
     if a.judge_model:
+        # Triton attention needs no nvcc (FlashInfer, which vLLM may pick for Gemma-3, JIT-compiles with nvcc)
+        os.environ.setdefault("KITCHEN_ATTENTION_BACKEND", "TRITON_ATTN")
         from kitchen_ai.inference import generate
         from kitchen_ai.judge import build_judge_messages, parse_judge, summarize_judgements
         idx = [i for i, (e, v) in enumerate(zip(exs, verifs)) if e["input_valid"] and v["pred_label"] in ("yes", "no")]

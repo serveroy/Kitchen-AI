@@ -1,0 +1,15 @@
+.venv
+checkpoints
+data
+
+# Kitchen AI: large or generated files
+.venv/
+__pycache__/
+data/
+outputs/*
+!outputs/comparison.md
+!outputs/comparison.png
+checkpoints/
+smoke/
+logs/
+*.zip

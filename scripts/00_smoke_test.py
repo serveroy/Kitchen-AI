@@ -52,7 +52,8 @@ def main():
     run("dataset", ["scripts/01_build_dataset.py", "--n", "200", "--out", f"{d}/data"], [f"{d}/data/sft_train.jsonl"])
     run("meta-eval", ["scripts/07_meta_eval.py", "--data", f"{d}/data/test.jsonl", "--out", f"{d}/meta.json"],
         [f"{d}/meta.json"])
-    run("audit", ["scripts/08_audit_dataset.py", "--data", f"{d}/data", "--out", f"{d}/audit", "--review_n", "30"],
+    run("audit", ["scripts/08_audit_dataset.py", "--data", f"{d}/data", "--out", f"{d}/audit", "--review_n", "30",
+                   "--dist_tol", "0.06"],  # 200 examples: paraphrase / counterfactual siblings shift shares a few points
         [f"{d}/audit/audit_report.json"])
     run("baseline generation", ["scripts/02_generate.py", "--model", a.model, "--data", f"{d}/data/test.jsonl",
                                 "--out", f"{d}/baseline"] + gen, [f"{d}/baseline/predictions.jsonl"])
