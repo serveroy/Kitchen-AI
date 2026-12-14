@@ -13,3 +13,4 @@ checkpoints/
 smoke/
 logs/
 *.zip
+*_v4/
