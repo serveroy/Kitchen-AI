@@ -16,7 +16,8 @@
     "dessert"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -119,7 +120,8 @@
     "breakfast"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -184,7 +186,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -339,6 +342,41 @@
      "FILL_1": "Dice the {tomatoes} and chop the {parsley}.",
      "FILL_2": "Scatter the {tomatoes} and herbs over one half."
     }
+   },
+   {
+    "name": "Masala Omelette",
+    "aliases": [
+     "indian omelette",
+     "spicy omelette"
+    ],
+    "cuisine": "indian",
+    "extra": [
+     [
+      "chili peppers",
+      1,
+      "sub",
+      "chili"
+     ],
+     [
+      "ground turmeric",
+      1,
+      "req"
+     ],
+     [
+      "cilantro",
+      5,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL_1": "Finely chop the {chili peppers} and beat them into the {eggs} with the {ground turmeric}.",
+     "FILL_2": [
+      [
+       "Scatter the chopped {cilantro} over one half.",
+       "cilantro"
+      ]
+     ]
+    }
    }
   ]
  },
@@ -357,7 +395,8 @@
     "breakfast"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -435,7 +474,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -597,6 +637,23 @@
       "feta cheese"
      ]
     ]
+   },
+   {
+    "name": "Spicy Shakshuka",
+    "aliases": [
+     "hot shakshuka"
+    ],
+    "extra": [
+     [
+      "chili peppers",
+      2,
+      "sub",
+      "chili"
+     ]
+    ],
+    "fill": {
+     "FILL": "Stir in the chopped {chili peppers}."
+    }
    }
   ]
  },
@@ -615,7 +672,8 @@
     "breakfast"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -720,7 +778,8 @@
     "breakfast"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -841,7 +900,8 @@
     "breakfast"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -942,7 +1002,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1001,7 +1062,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1184,7 +1246,8 @@
     "dessert"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1278,7 +1341,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1381,7 +1445,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -1459,7 +1524,8 @@
     "snack"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "international"
   },
   "base": [
    [

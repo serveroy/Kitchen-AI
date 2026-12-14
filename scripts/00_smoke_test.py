@@ -50,6 +50,11 @@ def main():
 
 
     run("dataset", ["scripts/01_build_dataset.py", "--n", "200", "--out", f"{d}/data"], [f"{d}/data/sft_train.jsonl"])
+    # LLM rewording on a small share, with the small model as writer (the real run uses Qwen3-30B-A3B)
+    run("LLM rewording (1b)", ["scripts/01b_llm_augment.py", "--data", f"{d}/data", "--model", a.model,
+                               "--backend", a.backend, "--p_input", "0.15", "--p_output", "0.15"] + (
+        ["--gpu_memory_utilization", a.gpu_memory_utilization] if a.gpu_memory_utilization else []),
+        [f"{d}/data/augment_report.json"])
     run("meta-eval", ["scripts/07_meta_eval.py", "--data", f"{d}/data/test.jsonl", "--out", f"{d}/meta.json"],
         [f"{d}/meta.json"])
     run("audit", ["scripts/08_audit_dataset.py", "--data", f"{d}/data", "--out", f"{d}/audit", "--review_n", "30",

@@ -13,7 +13,8 @@ Ingredient fields
   unit         base unit: "g" (mass), "ml" (volume) or "pcs" (count)
   aliases      surface forms used for matching AND for rendering inputs
   generic      surface forms used ONLY for matching (too vague to render: "cheese", "stock")
-  flags        meat fish dairy egg gluten nuts honey -> diet constraints (DIET_RULES)
+  flags        meat fish dairy egg gluten nuts honey soy sesame shellfish pork alcohol -> diet constraints
+               (DIET_RULES); "hot" marks a chili ingredient (spice constraints)
   ambiguous    diets for which the product's status is uncertain (e.g. dark chocolate may
                contain milk). Examples whose label would depend on it are never generated.
   g_per_ml / g_per_piece   conversions between units (approximate kitchen values)
@@ -119,15 +120,45 @@ NON_FOOD_REQUESTS = [
 DIET_RULES: dict[str, set[str]] = {
     "vegan": {"meat", "fish", "dairy", "egg", "honey"},
     "vegetarian": {"meat", "fish"},
+    "pescatarian": {"meat"},
     "gluten-free": {"gluten"},
     "dairy-free": {"dairy"},
     "nut-free": {"nuts"},
     "egg-free": {"egg"},
+    "soy-free": {"soy"},
+    "sesame-free": {"sesame"},
+    "shellfish-free": {"shellfish"},
+    "halal": {"pork", "alcohol"},
+    "kosher": {"pork", "shellfish"},  # + never meat together with dairy (solver.KosherState)
+    "low-carb": {"carb"},  # no grains, flour, sugar, potatoes, honey/syrup (legumes, sweet fruit: ambiguous)
 }
+DIETS = ["vegan", "vegetarian", "pescatarian", "gluten-free", "dairy-free", "halal", "kosher", "low-carb"]  # lifestyle diets
+ALLERGIES = ["nut-free", "egg-free", "dairy-free", "gluten-free", "soy-free", "sesame-free", "shellfish-free"]
 TASTES = ["sweet", "savory"]
+SPICE = ["spicy", "mild"]          # spicy = a chili ingredient is required; mild = no hot ingredient at all
+CUISINES = ["italian", "mexican", "asian", "indian", "middle_eastern", "american", "mediterranean", "japanese", "korean",
+            "thai", "chinese", "vietnamese", "greek", "spanish", "french", "british", "african", "caribbean"]  # requestable
+# a Japanese dish is also Asian; a Greek dish is also Mediterranean
+CUISINE_PARENT = {"japanese": "asian", "korean": "asian", "thai": "asian", "chinese": "asian", "vietnamese": "asian",
+                  "greek": "mediterranean", "spanish": "mediterranean"}
+
+
+def cuisine_ok(recipe_cuisine: str, want: str) -> bool:
+    return recipe_cuisine == want or CUISINE_PARENT.get(recipe_cuisine) == want
 MEALS = ["breakfast", "main", "dessert", "snack"]  # "main" is rendered as lunch/dinner; "side" also exists
-METHODS = ["stovetop", "oven", "no_cook", "microwave"]
-METHOD_CONSTRAINTS = ["no_oven", "no_cook"]
+METHODS = ["stovetop", "oven", "no_cook", "microwave", "grill", "air_fryer", "slow_cooker", "pressure_cooker"]
+# Appliances a home cook may lack: a recipe whose method is one of these needs it ("no_air_fryer" blocks it).
+def method_list(cons: dict) -> list:
+    """Equipment constraints of a request: 'method' plus an optional second one, 'method2'."""
+    return [m for m in (cons.get("method"), cons.get("method2")) if m]
+
+
+APPLIANCES = {"no_grill": "grill", "no_air_fryer": "air_fryer", "no_slow_cooker": "slow_cooker",
+              "no_pressure_cooker": "pressure_cooker"}
+APPLIANCE_NAME = {"grill": "a grill", "air_fryer": "an air fryer", "slow_cooker": "a slow cooker",
+                  "pressure_cooker": "a pressure cooker"}
+METHOD_CONSTRAINTS = ["no_oven", "no_cook", "no_blender", "microwave_only", *APPLIANCES]  # equipment constraints
+BLENDER_RE = re.compile(r"\b(blend\w*|food processor|pur[eé]e\w*)\b", re.I)
 
 # --------------------------------------------------------------------------------------
 # Substitution groups
@@ -165,6 +196,21 @@ class Recipe:
     items: tuple[RecipeItem, ...]
     steps: tuple[tuple[str, str | None], ...]   # (text, condition item or None)
     aliases: tuple[str, ...] = field(default_factory=tuple)
+    cuisine: str = "international"
+
+    @property
+    def spicy(self) -> bool:
+        """A dish is spicy iff a REQUIRED item is hot (a chili ingredient). Optional chili does not count:
+        it can be left out for a mild version."""
+        for it in self.required_items():
+            members = SUB_GROUPS[it.group] if it.role == "sub" else [it.item]
+            if all("hot" in INGREDIENTS[m].flags for m in members):
+                return True
+        return False
+
+    @property
+    def needs_blender(self) -> bool:
+        return bool(BLENDER_RE.search(" ".join(t for t, _ in self.steps)))
 
     # --- backwards-compatible views ---
     @property
@@ -242,6 +288,7 @@ def _load_recipes() -> tuple[dict[str, Recipe], dict[str, Family]]:
                            active_time=get("active"), total_time=get("total"), passive=get("passive"),
                            taste=get("taste"), meals=tuple(get("meals")), method=get("method"),
                            scalable=get("scalable"), items=tuple(items), steps=tuple(steps),
+                           cuisine=get("cuisine") or "international",
                            aliases=tuple(dict.fromkeys([v["name"].lower()] + [a.lower() for a in v.get("aliases", [])])))
                 assert r.name not in recipes, f"duplicate recipe {r.name}"
                 recipes[r.name] = r

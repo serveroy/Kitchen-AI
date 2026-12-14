@@ -1,0 +1,86 @@
+# Human-written test set. Read HOW_TO_WRITE.md first.
+# The first entries are WORKED EXAMPLES (example: true): they are skipped when the set is built.
+# Add your own entries below them, with example removed.
+
+- id: ex1
+  example: true
+  author: example
+  text: |
+    hey so i got 3 eggs, like 200g of flour and half a cup of milk. pancakes for 2 of us?
+  label: valid
+  pantry:
+    eggs: 3
+    flour: 200 g
+    milk: 0.5 cup
+  dish: pancakes
+  servings: 2
+
+- id: ex2
+  example: true
+  author: example
+  text: |
+    vegan here. what can I cook tonight? got a can of chickpeas, 2 onions, a 400g tin of tomatoes,
+    rice (500 g), curry powder and some oil (like 100 ml). no oven in this place
+  label: valid
+  pantry:
+    canned chickpeas: 1
+    onions: 2
+    canned tomatoes: 400 g
+    rice: 500 g
+    curry powder: 30 g
+    vegetable oil: 100 ml
+  constraints:
+    diet: [vegan]
+    method: no_oven
+  # "curry powder" with no amount in the text would make this INVALID (missing quantity): only write an amount
+  # here if the person wrote one. In this example the writer forgot -> see ex3.
+
+- id: ex3
+  example: true
+  author: example
+  text: |
+    i have chicken, rice and some soy sauce, what should i make
+  label: invalid
+  invalid_type: missing_quantities
+
+- id: ex4
+  example: true
+  author: example
+  text: |
+    Profile: allergic to nuts. Can I make banana bread? I have 3 ripe bananas, 250g flour, 100g butter,
+    150g sugar, 2 eggs and a tsp of baking soda.
+  label: valid
+  pantry:
+    bananas: 3
+    all-purpose flour: 250 g
+    butter: 100 g
+    sugar: 150 g
+    eggs: 2
+    baking soda: 1 tsp
+  dish: banana bread
+  profile:
+    allergies: [nut-free]
+
+- id: ex5
+  example: true
+  author: example
+  text: |
+    can i make an omelette with this: peanut butter 200g, 4 slices of bread, an apple. 15 minutes max
+  label: valid
+  pantry:
+    peanut butter: 200 g
+    bread: 4
+    apples: 1
+  dish: omelette
+  constraints:
+    max_time: 15
+
+- id: ex6
+  example: true
+  author: example
+  text: |
+    whats the capital of france
+  label: invalid
+  invalid_type: off_topic
+
+# ---- your entries start here ----

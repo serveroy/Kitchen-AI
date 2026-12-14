@@ -19,11 +19,14 @@ Inputs
 ------
 pantry       dict canonical_ingredient -> amount in base unit
 constraints  dict with optional keys:
-               diet: list[str]      (keys of DIET_RULES; includes diets from the user profile)
+               diet: list[str]      (keys of DIET_RULES; includes diets and allergies from the user profile)
+                                    kosher also forbids meat and dairy in the same dish
                exclude: list[str]   (canonical ingredients the user cannot / will not eat: hard)
                max_time: int        (minutes, compared with the TOTAL time incl. waiting)
-               method: str          ("no_oven" | "no_cook")
+               method: str          ("no_oven" | "no_cook" | "no_blender" | "microwave_only" | "no_grill" | ...)
                taste: str           ("sweet" | "savory")
+               spice: str           ("spicy": a chili ingredient is required | "mild": nothing hot)
+               cuisine: str         (one of CUISINES)
                meal: str            (one of MEALS)
                dislikes: list[str]  (SOFT: avoided when possible, never makes a dish infeasible)
                likes: list[str]     (SOFT: preferred when choosing a dish for an open request)
@@ -34,7 +37,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from .knowledge_base import DIET_RULES, FAMILIES, INGREDIENTS, RECIPES, SUB_GROUPS, Recipe, RecipeItem
+from .knowledge_base import APPLIANCES, DIET_RULES, cuisine_ok, method_list, FAMILIES, INGREDIENTS, RECIPES, SUB_GROUPS, Recipe, RecipeItem
 from .units import from_grams, to_grams
 
 EPS = 1e-6
@@ -92,26 +95,72 @@ def convert_qty(ref: str, member: str, qty_ref: float, group: str) -> float | No
     return from_grams(mi, g * factor)
 
 
-def violation(item: str, constraints: dict) -> str | None:
-    """The first hard constraint that `item` violates (diet name or 'exclude'), else None."""
+class KosherState:
+    """Kosher never mixes meat and dairy. A dish whose REQUIRED part is meat forbids every dairy item
+    (butter -> oil, cheese garnish dropped); a dish whose required part is dairy forbids every meat item;
+    otherwise the first meat or dairy item used decides."""
+
+    def __init__(self, recipe: Recipe):
+        def req_kind(flag):
+            for it in recipe.required_items():
+                members = SUB_GROUPS[it.group] if it.role == "sub" else [it.item]
+                if all(flag in INGREDIENTS[m].flags for m in members):
+                    return True
+            return False
+        self.meat = req_kind("meat")
+        self.dairy = (not self.meat) and req_kind("dairy")
+
+    def forbids(self, item: str) -> bool:
+        f = INGREDIENTS[item].flags
+        return ("dairy" in f and self.meat) or ("meat" in f and self.dairy)
+
+    def use(self, item: str) -> None:
+        f = INGREDIENTS[item].flags
+        if not (self.meat or self.dairy):
+            self.meat, self.dairy = "meat" in f, "dairy" in f and "meat" not in f
+
+
+def violation(item: str, constraints: dict, kosher: KosherState | None = None) -> str | None:
+    """The first hard constraint that `item` violates (diet name, 'mild' or 'exclude'), else None."""
     flags = INGREDIENTS[item].flags
     for d in constraints.get("diet", []) or []:
         if flags & DIET_RULES[d]:
             return d
+    if kosher is not None and kosher.forbids(item):
+        return "kosher"
+    if constraints.get("spice") == "mild" and "hot" in flags:
+        return "mild"
     if item in (constraints.get("exclude") or []):
         return "exclude"
     return None
+
+
+def _method_blockers(method: str, recipe: Recipe) -> list[dict]:
+    out = []
+    if method == "no_oven" and recipe.method == "oven":
+        out.append({"type": "constraint_conflict", "constraint": "no_oven", "item": "oven"})
+    if method == "no_cook" and recipe.method != "no_cook":
+        out.append({"type": "constraint_conflict", "constraint": "no_cook", "item": recipe.method})
+    if method == "no_blender" and recipe.needs_blender:
+        out.append({"type": "constraint_conflict", "constraint": "no_blender", "item": "blender"})
+    if method == "microwave_only" and recipe.method not in ("microwave", "no_cook"):
+        out.append({"type": "constraint_conflict", "constraint": "microwave_only", "item": recipe.method})
+    if method in APPLIANCES and recipe.method == APPLIANCES[method]:
+        out.append({"type": "constraint_conflict", "constraint": method, "item": recipe.method})
+    return out
 
 
 def recipe_level_blockers(recipe: Recipe, constraints: dict) -> list[dict]:
     out = []
     if constraints.get("max_time") and recipe.total_time > constraints["max_time"]:
         out.append({"type": "constraint_conflict", "constraint": "max_time", "item": recipe.total_time})
-    method = constraints.get("method")
-    if method == "no_oven" and recipe.method == "oven":
-        out.append({"type": "constraint_conflict", "constraint": "no_oven", "item": "oven"})
-    if method == "no_cook" and recipe.method != "no_cook":
-        out.append({"type": "constraint_conflict", "constraint": "no_cook", "item": recipe.method})
+    for method in method_list(constraints):
+        out += _method_blockers(method, recipe)
+    if constraints.get("spice") == "spicy" and not recipe.spicy:
+        out.append({"type": "constraint_conflict", "constraint": "spicy", "item": "not spicy"})
+    if constraints.get("cuisine") and not cuisine_ok(recipe.cuisine, constraints["cuisine"]):
+        out.append({"type": "constraint_conflict", "constraint": "cuisine", "item": recipe.cuisine,
+                    "want": constraints["cuisine"]})
     if constraints.get("taste") and recipe.taste != constraints["taste"]:
         out.append({"type": "constraint_conflict", "constraint": constraints["taste"], "item": recipe.taste})
     if constraints.get("meal") and constraints["meal"] not in recipe.meals:
@@ -131,16 +180,19 @@ def resolve(recipe: Recipe | str, pantry: dict[str, float], constraints: dict | 
     factor, out_srv = scale_info(recipe, servings)
     remaining = dict(pantry)
     plan = Plan(recipe.name, out_srv, False)
+    kosher = KosherState(recipe) if "kosher" in (constraints.get("diet") or []) else None
 
     def take(item, q):
         remaining[item] = remaining.get(item, 0.0) - q
+        if kosher is not None:
+            kosher.use(item)
 
     order = ([it for it in recipe.items if it.role == "req"] + [it for it in recipe.items if it.role == "sub"] +
              [it for it in recipe.items if it.role == "opt"])
     for it in order:
         need = round_need(it.item, it.qty * factor)
         if it.role == "req":
-            v = violation(it.item, constraints)
+            v = violation(it.item, constraints, kosher)
             if v:
                 plan.blockers.append({"type": "constraint_conflict", "constraint": v, "item": it.item})
                 continue
@@ -155,9 +207,9 @@ def resolve(recipe: Recipe | str, pantry: dict[str, float], constraints: dict | 
                 if it.item in dislikes:
                     plan.pref_conflicts.append(it.item)
         elif it.role == "sub":
-            _resolve_sub(it, factor, remaining, constraints, dislikes, plan, take)
+            _resolve_sub(it, factor, remaining, constraints, dislikes, plan, take, kosher)
         else:  # optional
-            v = violation(it.item, constraints)
+            v = violation(it.item, constraints, kosher)
             have = remaining.get(it.item, 0.0)
             if v:
                 plan.dropped.append({"item": it.item, "reason": v})
@@ -175,13 +227,13 @@ def resolve(recipe: Recipe | str, pantry: dict[str, float], constraints: dict | 
     return plan
 
 
-def _resolve_sub(it: RecipeItem, factor, remaining, constraints, dislikes, plan: Plan, take):
+def _resolve_sub(it: RecipeItem, factor, remaining, constraints, dislikes, plan: Plan, take, kosher=None):
     ref = it.item
     members = list(SUB_GROUPS[it.group])
     cands = [ref] + [m for m in members if m != ref]
-    allowed = [c for c in cands if not violation(c, constraints)]
+    allowed = [c for c in cands if not violation(c, constraints, kosher)]
     if not allowed:
-        plan.blockers.append({"type": "constraint_conflict", "constraint": violation(ref, constraints), "item": ref})
+        plan.blockers.append({"type": "constraint_conflict", "constraint": violation(ref, constraints, kosher), "item": ref})
         return
     # prefer: not disliked, then the reference item, then group order
     allowed.sort(key=lambda c: (c in dislikes, cands.index(c)))
@@ -208,7 +260,8 @@ def _resolve_sub(it: RecipeItem, factor, remaining, constraints, dislikes, plan:
         # if the reference item itself is forbidden, report the slot as missing an allowed option
         plan.blockers.append({"type": "missing_ingredient", "item": ref, "need": need_ref, "have": 0.0,
                               "slot": ref, "alternatives": alts,
-                              **({"forbidden": violation(ref, constraints)} if violation(ref, constraints) else {})})
+                              **({"forbidden": violation(ref, constraints, kosher)}
+                                 if violation(ref, constraints, kosher) else {})})
 
 
 def plan_score(p: Plan, likes: set[str], meal_given: bool = False) -> tuple:

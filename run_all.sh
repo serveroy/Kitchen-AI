@@ -8,6 +8,8 @@
 #   GPUS=0,1,2,3 JUDGE=1 DPO=1 bash run_all.sh
 #   GPUS=0 PROFILE=16 bash run_all.sh      # force a memory profile (80 / 40 / 24 / 16 / 12)
 #   SKIP_DATA=1 ...                        # reuse an existing data/ folder
+#   N=20000 (default) ...                  # number of dataset inputs
+#   AUGMENT=0 ...                          # skip the LLM rewording stage (1b); WRITER_MODEL=... picks the writer
 #   BACKEND=hf ...                         # no vLLM installed: use Hugging Face generation
 #   Re-running resumes: a stage whose output already exists is skipped (FRESH=1 redoes everything;
 #   delete outputs/<run>/metrics.json to re-evaluate one run).
@@ -34,7 +36,12 @@ fi
 
 if [ "${SKIP_DATA:-0}" != "1" ]; then
   echo "== 1. dataset + checks (CPU) =="
-  python scripts/01_build_dataset.py --n 7000
+  python scripts/01_build_dataset.py --n ${N:-20000}
+  if [ "${AUGMENT:-1}" = "1" ]; then   # GPU: LLM rewording of inputs and answers, every rewrite checked (see the script)
+    if [ "${BACKEND:-}" = "hf" ]; then AUG_BACKEND=hf; else AUG_BACKEND=vllm; fi
+    CUDA_VISIBLE_DEVICES=$GEN_GPU python scripts/01b_llm_augment.py --data data --backend $AUG_BACKEND \
+      --model "${WRITER_MODEL:-Qwen/Qwen3-30B-A3B-Instruct-2507}" 2>&1 | tee logs/augment.log
+  fi
   python scripts/07_meta_eval.py --data data/all.jsonl --out outputs/meta_eval.json   # must be 1.0 / 1.0
   python scripts/08_audit_dataset.py                                                  # exits 1 on failure
   python scripts/09_kb_report.py
@@ -89,7 +96,7 @@ if [ "${DPO:-0}" = "1" ]; then
   DPO_FLAGS=$(echo "$TRAIN_FLAGS" | sed -E 's/--batch_size [0-9]+/--batch_size 1/; s/--grad_accum [0-9]+/--grad_accum 16/; s/--max_length [0-9]+//')
   done_ checkpoints/dpo/adapter_config.json || \
   CUDA_VISIBLE_DEVICES=${TRAIN_GPUS%%,*} python scripts/05_train_dpo.py --model "$MODEL" --sft_adapter checkpoints/sft \
-    --out checkpoints/dpo --max_pairs 3000 --valid_only $DPO_FLAGS 2>&1 | tee logs/train_dpo.log
+    --out checkpoints/dpo --max_pairs 3000 $DPO_FLAGS 2>&1 | tee logs/train_dpo.log
   done_ outputs/dpo/predictions.jsonl || \
   CUDA_VISIBLE_DEVICES=$GEN_GPU python scripts/02_generate.py --model checkpoints/dpo/merged_sft --adapter checkpoints/dpo \
     --out outputs/dpo $GEN_FLAGS 2>&1 | tee logs/dpo_generate.log
@@ -100,4 +107,20 @@ fi
 
 echo "== 5. comparison =="
 python scripts/06_compare.py --runs $RUNS
+
+# optional: the human-written test set (human_testset/annotations.yaml, see human_testset/HOW_TO_WRITE.md)
+if python scripts/11_human_testset.py && [ -s data/human_test.jsonl ]; then
+  echo "== 6. human-written test set =="
+  HRUNS=""
+  for R in baseline sft; do
+    AD=""; [ "$R" = "sft" ] && AD="--adapter checkpoints/sft"
+    done_ outputs/human_$R/predictions.jsonl || \
+    CUDA_VISIBLE_DEVICES=$GEN_GPU python scripts/02_generate.py --model "$MODEL" $AD --data data/human_test.jsonl \
+      --out outputs/human_$R $GEN_FLAGS 2>&1 | tee logs/human_${R}_generate.log
+    done_ outputs/human_$R/metrics.json || \
+    python scripts/03_evaluate.py --run outputs/human_$R --data data/human_test.jsonl 2>&1 | tee logs/human_eval_$R.log
+    HRUNS="$HRUNS $R=outputs/human_$R"
+  done
+  python scripts/06_compare.py --runs $HRUNS --out outputs/human
+fi
 echo "done -> outputs/comparison.md, outputs/comparison.png (logs in logs/)"

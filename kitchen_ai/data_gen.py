@@ -27,6 +27,8 @@ Invalid categories: see INVALID_CATEGORIES (label "invalid").
 """
 from __future__ import annotations
 
+import bisect
+import itertools
 import json
 import math
 import random
@@ -34,8 +36,8 @@ import re
 from collections import Counter
 
 from . import phrasing as P
-from .knowledge_base import (DIET_RULES, FAMILIES, INGREDIENTS, NON_FOOD_ITEMS, NON_FOOD_REQUESTS, RECIPES,
-                             SUB_GROUPS, Ingredient, Recipe, dish_aliases)
+from .knowledge_base import (ALLERGIES, CUISINE_PARENT, method_list, APPLIANCE_NAME, APPLIANCES, CUISINES, DIET_RULES, DIETS, FAMILIES, INGREDIENTS, NON_FOOD_ITEMS,
+                             NON_FOOD_REQUESTS, RECIPES, SUB_GROUPS, Ingredient, Recipe, dish_aliases)
 from .solver import Plan, choose_open_dish, resolve, resolve_request, scale_info
 from .units import fmt_qty, to_base
 
@@ -45,7 +47,7 @@ NO_CATEGORIES = {"specific_no_missing": 0.28, "specific_no_insufficient": 0.28, 
                  "open_no": 0.18}
 VALID_CATEGORIES = list(YES_CATEGORIES) + list(NO_CATEGORIES)
 INVALID_CATEGORIES = ["off_topic", "no_ingredients", "missing_quantities", "unrealistic_quantity",
-                      "non_food_items", "non_food_request", "non_english", "gibberish"]
+                      "non_food_items", "non_food_request", "non_english", "gibberish", "multiple_requests"]
 P_PARAPHRASE = 0.12        # share of groups that get a second, differently phrased input
 P_PROFILE = 0.22           # share of valid inputs with a user profile
 P_COUNTERFACTUAL = 0.30    # share of valid groups that TRY to get a profile-only counterfactual twin
@@ -96,6 +98,8 @@ def render_amount(ing: Ingredient, base: float, rng: random.Random) -> tuple[str
             opts.append(("cups", _round_to(base / ing.g_per_ml / 240, 0.25), None))
         if ing.g_per_ml and base / ing.g_per_ml <= 60 and ing.seasoning:
             opts.append(("tbsp", _round_to(base / ing.g_per_ml / 15, 1), None))
+        if ing.g_per_ml and base / ing.g_per_ml <= 25 and ing.seasoning:
+            opts.append(("tsp", _round_to(base / ing.g_per_ml / 5, 0.5), None))
     else:  # ml
         opts.append(("ml", _round_to(base, step), None))
         if base >= 500:
@@ -104,10 +108,13 @@ def render_amount(ing: Ingredient, base: float, rng: random.Random) -> tuple[str
             opts.append(("cups", _round_to(base / 240, 0.25), None))
         if base < 90:
             opts.append(("tbsp", _round_to(base / 15, 1), None))
+        if base <= 25:
+            opts.append(("tsp", _round_to(base / 5, 0.5), None))
     if ing.g_per_piece and ing.name in COUNT_WORD | PIECE_NOUN:
         n = base / ing.g_per_piece if ing.unit == "g" else base * (ing.g_per_ml or 1) / ing.g_per_piece
         if 0.8 <= n <= 12 and abs(n - round(n)) < 0.25:
             opts += [("count", float(max(1, round(n))), None)] * 2
+    opts = [o for o in opts if o[1] > 0] or opts[:1]
     unit, q, _ = rng.choice(opts)
     if unit == "count":
         k = int(q)
@@ -119,7 +126,35 @@ def render_amount(ing: Ingredient, base: float, rng: random.Random) -> tuple[str
     parsed = to_base(ing, q, unit)
     if q == 1 and unit == "cups":
         unit = "cup"
-    return fmt_qty(q), unit, float(parsed), None
+    qt, unit = written_amount(q, unit, rng)
+    return qt, unit, float(parsed), None
+
+
+FRACTIONS = {0.25: ("1/4", "¼"), 0.5: ("1/2", "½"), 0.75: ("3/4", "¾")}
+SPELLED_UNIT = {"g": ["grams", "gr"], "kg": ["kilos", "kilograms"], "ml": ["milliliters", "mls"], "l": ["liters", "litres"],
+                "oz": ["ounces"], "lb": ["pounds", "lbs"], "tbsp": ["tablespoons", "tbs", "Tbsp"],
+                "tsp": ["teaspoons", "tsps"]}
+
+
+def written_amount(q: float, unit: str, rng) -> tuple[str, str]:
+    """How a person writes the same amount: '1/2 cup', '1 ½ cups', 'half a cup', '200 grams', '2 teaspoons'.
+    The number is unchanged, so the label is unchanged."""
+    whole, frac = int(q), round(q - int(q), 2)
+    if frac in FRACTIONS and unit in ("cup", "cups", "tbsp", "tsp", "lb", "kg", "l") and rng.random() < 0.6:
+        if whole == 0 and frac == 0.5 and unit in ("cups", "lb", "kg", "l", "tbsp", "tsp") and rng.random() < 0.35:
+            single = {"cups": "cup", "lb": "pound", "kg": "kilo", "l": "liter", "tbsp": "tablespoon", "tsp": "teaspoon"}
+            return "half a", single[unit]
+        f = FRACTIONS[frac][rng.random() < 0.3]
+        qt = (f"{whole} {f}" if f in ("1/4", "1/2", "3/4") else f"{whole}{f}") if whole else f
+        if unit == "cups" and whole == 0:
+            unit = "cup"
+        return qt, unit
+    if unit in SPELLED_UNIT and rng.random() < 0.25:
+        w = rng.choice(SPELLED_UNIT[unit])
+        if q == 1 and w.endswith("s") and w not in ("lbs", "tbs", "Tbsp"):
+            w = w[:-1]
+        return fmt_qty(q), w
+    return fmt_qty(q), unit
 
 
 def fmt_item(q: str, unit: str, name: str, pk: P.Picker) -> str:
@@ -162,12 +197,17 @@ def render_constraints(c: dict, pk: P.Picker) -> list[str]:
     out = [pk.pick(f"diet_{d}", P.DIET[d]) for d in c.get("diet_text", [])]
     if c.get("taste"):
         out.append(pk.pick(f"taste_{c['taste']}", P.TASTE[c["taste"]]))
+    if c.get("spice"):
+        out.append(pk.pick(f"spice_{c['spice']}", P.SPICE[c["spice"]]))
+    if c.get("cuisine"):
+        cn = P.CUISINE_NAME[c["cuisine"]]
+        out.append(pk.pick("cuisine", P.CUISINE).format(c=cn, C=cn))
     if c.get("meal"):
         out.append(pk.pick(f"meal_{c['meal']}", P.MEAL[c["meal"]]))
     if c.get("max_time"):
         out.append(pk.pick("time", P.TIME).format(t=c["max_time"]))
-    if c.get("method"):
-        out.append(pk.pick(f"method_{c['method']}", P.METHOD[c["method"]]))
+    for m in method_list(c):
+        out.append(pk.pick(f"method_{m}", P.METHOD[m]))
     for x in c.get("exclude_text", []):
         nm = exclusion_name(x)
         out.append(pk.pick("exclude", P.EXCLUDE).format(x=nm, X=P.cap(nm)))
@@ -344,6 +384,7 @@ def blocker_sentence(b: dict, recipe: Recipe, names: dict, plan: Plan, rng: rand
         alts = [exclusion_name(a) for a in b.get("alternatives", [])][:3]
         if b.get("forbidden"):
             return (f"it needs {it}, which doesn't fit your {b['forbidden']} requirement" if b["forbidden"] in DIET_RULES else
+                    f"it needs {it}, which is spicy, and you asked for something mild" if b["forbidden"] == "mild" else
                     f"it needs {it}, which you can't eat") + (
                        f", and you have no allowed substitute ({' or '.join(alts)})" if alts else "")
         base = rng.choice([f"you don't have any {it}", f"your list has no {it}", f"it needs {it}, which you don't have"])
@@ -361,8 +402,23 @@ def blocker_sentence(b: dict, recipe: Recipe, names: dict, plan: Plan, rng: rand
                     f"but only have {fmt_qty(round(b['have'], 1))}")
         return f"you need {fmt_qty(b['need'])} {u} of {it} for {n} {s} but only have {fmt_qty(round(b['have'], 1))} {u}"
     c = b["constraint"]
+    if c == "kosher" and not INGREDIENTS[b["item"]].flags & DIET_RULES["kosher"]:
+        other = "meat" if "dairy" in INGREDIENTS[b["item"]].flags else "dairy"
+        return f"it combines {_nm(b['item'], names)} with {other}, which isn't kosher"
     if c in DIET_RULES:
         return f"it needs {_nm(b['item'], names)}, which doesn't fit your {c} requirement"
+    if c == "mild":
+        return f"it needs {_nm(b['item'], names)}, which is spicy, and you asked for something mild"
+    if c == "spicy":
+        return "it is not a spicy dish"
+    if c == "cuisine":
+        return f"it is not {P.CUISINE_NAME.get(b.get('want', ''), 'that cuisine')} food"
+    if c == "no_blender":
+        return "it needs a blender, and you don't have one"
+    if c == "microwave_only":
+        return "it needs a stove or an oven, and you only have a microwave"
+    if c in APPLIANCES:
+        return f"it is made in {APPLIANCE_NAME[APPLIANCES[c]]}, and you don't have one"
     if c == "exclude":
         return f"it needs {_nm(b['item'], names)}, which you can't or won't eat"
     if c == "max_time":
@@ -434,6 +490,9 @@ def make_gold_output(ex: dict, rng: random.Random) -> dict:
                     f"{recipe.name.lower()}, fails because " + _join(reasons) + ".")
         else:
             expl = f"No, you can't make {recipe.name.lower()}: " + _join(reasons) + "."
+        if ex.get("decoy"):
+            need, have = ex["decoy"]
+            expl += f" Your {names.get(have, have)} can't replace {need}."
         return {"status": "ok", "request_type": "specific", "can_cook": "no", "dish": recipe.name,
                 "explanation": expl, "recipe": None}
     if g["label"] == "yes":
@@ -467,6 +526,8 @@ INVALID_REASONS = {
     "non_food_request": ["The requested item is not a food dish.", "What you want to make is not food."],
     "non_english": ["Only English input is supported.", "Please write your request in English."],
     "gibberish": ["The input is empty or not understandable.", "I couldn't understand the input."],
+    "multiple_requests": ["Please ask about one dish at a time.",
+                          "The message asks about several dishes at once; ask about one dish at a time."],
 }
 
 
@@ -515,9 +576,16 @@ def pantry_for_recipe(r: Recipe, srv, rng, n_distract=(2, 7), exclude=frozenset(
     return pantry
 
 
+P_BIG_PANTRY = 0.15
+P_TWO_METHODS = 0.3
+
+
 def add_distractors(pantry, rng, n_range, exclude=frozenset()):
     others = [i for i in INGREDIENTS if i not in pantry and i not in exclude]
-    for ing in rng.sample(others, rng.randint(*n_range)):
+    k = rng.randint(*n_range)
+    if n_range[1] > 0 and rng.random() < P_BIG_PANTRY:  # a well-stocked kitchen: long lists, up to ~25 items
+        k = rng.randint(9, 17)
+    for ing in rng.sample(others, k):
         pantry[ing] = random_amount(INGREDIENTS[ing], rng)
 
 
@@ -528,19 +596,23 @@ def substantial(item: str) -> bool:
 # ======================================================================================
 # profile
 # ======================================================================================
-ALLERGY_CHOICES = ["nut-free", "egg-free", "dairy-free", "gluten-free"]
+ALLERGY_CHOICES = list(ALLERGIES)
+PROFILE_DIETS = ["vegetarian", "vegan", "pescatarian", "gluten-free", "dairy-free", "halal", "kosher", "low-carb"]
 LIKE_CHOICES = ["mushrooms", "spinach", "avocados", "salmon", "chicken breast", "tofu", "bananas", "strawberries",
                 "feta cheese", "garlic", "bell peppers", "cheddar cheese", "canned chickpeas", "eggs", "pasta",
-                "potatoes", "tomatoes", "dark chocolate", "rolled oats", "shrimp", "broccoli", "zucchini"]
+                "potatoes", "tomatoes", "dark chocolate", "rolled oats", "shrimp", "broccoli", "zucchini",
+                "paneer", "halloumi", "rice noodles", "sweetcorn", "mangoes", "black beans", "cauliflower", "peanuts",
+                "chili peppers", "coconut milk", "ginger", "eggplant", "red lentils", "pork chops"]
 DISLIKE_CHOICES = ["cilantro", "mushrooms", "onions", "bell peppers", "eggplant", "spinach", "tofu", "zucchini",
                    "canned tuna", "feta cheese", "broccoli", "cabbage", "kale", "raisins", "garlic", "celery",
-                   "mint", "sweetcorn", "chili peppers", "coconut milk"]
+                   "mint", "sweetcorn", "chili peppers", "coconut milk", "kimchi", "cauliflower", "ginger",
+                   "fish sauce", "peanuts", "cucumbers", "avocados", "frozen peas", "sour cream", "parsley"]
 
 
 def random_profile(rng: random.Random) -> dict:
     p: dict = {}
     if rng.random() < 0.35:
-        p["diet"] = rng.choice(["vegetarian", "vegan", "gluten-free", "dairy-free"])
+        p["diet"] = rng.choice(PROFILE_DIETS)
     if rng.random() < 0.35:
         p["allergies"] = rng.sample(ALLERGY_CHOICES, 1)
     if rng.random() < 0.5:
@@ -563,11 +635,86 @@ def ambiguous_for(pantry: dict, cons: dict) -> bool:
     return any(INGREDIENTS[i].ambiguous & diets for i in pantry)
 
 
+
+# --------------------------------------------------------------------------------------
+# Surface noise that never changes the label
+# --------------------------------------------------------------------------------------
+# Items outside the KB (condiments, drinks, spices): they cannot make a dish on their own and are not a
+# substitute for any KB item, so the label is unchanged. They are listed in ex["extra_items"]; the verifier
+# counts them as grounded when a model uses them (their amounts cannot be checked).
+UNKNOWN_EXTRAS = [  # (name, unit, quantities)
+    ("rice vinegar", "ml", [150, 250, 500]), ("apple juice", "ml", [500, 1000]), ("orange juice", "ml", [250, 1000]),
+    ("coconut water", "ml", [330, 500]), ("rose water", "ml", [100, 250]), ("sparkling water", "bottle", [1, 2, 6]),
+    ("bbq sauce", "ml", [250, 500]), ("liquid smoke", "ml", [50, 100]), ("tonic water", "bottle", [1, 4]),
+    ("cola", "can", [1, 2, 6]), ("capers", "jar", [1, 2]), ("green olives", "jar", [1, 2]), ("black olives", "jar", [1]),
+    ("pickles", "jar", [1, 2]), ("cream of tartar", "g", [50, 100]), ("almond extract", "ml", [30, 60]),
+    ("celery salt", "g", [50, 100]), ("garlic salt", "g", [100, 200]), ("onion powder", "g", [50, 100]),
+    ("star anise", "g", [20, 50]), ("cardamom pods", "g", [20, 50]), ("saffron", "g", [1, 2]), ("smoked salt", "g", [100, 250]),
+    ("sumac", "g", [50, 100]), ("fennel seeds", "g", [50, 100]), ("allspice", "g", [30, 50]), ("dried dill", "g", [20, 30]),
+    ("poppy seeds", "g", [50, 100]), ("food coloring", "ml", [10, 30]), ("sprinkles", "g", [50, 100]),
+    ("ground coffee", "g", [250, 500]), ("instant coffee", "g", [100, 200]), ("green tea bags", "box", [1, 2]),
+    ("black tea bags", "box", [1, 2]), ("horseradish", "g", [100, 200]), ("maraschino cherries", "jar", [1]),
+    ("sauerkraut", "g", [300, 500]), ("relish", "jar", [1]), ("pomegranate molasses", "ml", [100, 250]),
+    ("chutney", "jar", [1, 2]), ("ice cubes", "bag", [1, 2]),
+]
+NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine",
+             10: "ten", 11: "eleven", 12: "twelve"}
+HEDGES = ["about ", "around ", "roughly ", "approx. ", "~", "maybe "]
+
+
+def render_extra(name: str, unit: str, qty: float, pk) -> str:
+    q = fmt_qty(qty)
+    if unit in ("g", "ml"):
+        return fmt_item(q, unit, name, pk)
+    u = unit + ("s" if qty > 1 and unit != "box" else "es" if qty > 1 else "")
+    return f"{q} {u} of {name}"
+
+
+def number_words(item_text: str, rng) -> str:
+    """'2 eggs' -> 'two eggs' / 'a couple of eggs'; '12 eggs' -> 'a dozen eggs'; sometimes 'about 200 g ...'.
+    The amount means the same number, so the label does not change."""
+    m = re.match(r"^(\d+) (?=[a-z])", item_text)
+    if m and rng.random() < 0.25:
+        k = int(m.group(1))
+        rest = item_text[m.end():]
+        if k == 12 and rng.random() < 0.6:
+            return "a dozen " + rest
+        if k in NUM_WORDS:
+            return NUM_WORDS[k] + " " + rest
+    if re.match(r"^\d", item_text) and rng.random() < 0.06:
+        return rng.choice(HEDGES) + item_text
+    return item_text
+
+
+def typo(word: str, rng) -> str:
+    """One realistic slip: a dropped, doubled or swapped letter (only inside the INPUT text)."""
+    if len(word) < 5 or not word.isalpha():
+        return word
+    i = rng.randrange(1, len(word) - 1)
+    op = rng.randrange(3)
+    if op == 0:
+        return word[:i] + word[i + 1:]
+    if op == 1:
+        return word[:i] + word[i] + word[i:]
+    return word[:i - 1] + word[i] + word[i - 1] + word[i + 1:]
+
+
+def typo_name(name: str, rng) -> str:
+    words = name.split(" ")
+    j = max(range(len(words)), key=lambda k: len(words[k]))
+    words[j] = typo(words[j], rng)
+    return " ".join(words)
+
+
+P_EXTRAS = 0.3      # share of valid inputs that also list 1-3 items outside the KB
+P_TYPO_ITEM = 0.04  # per pantry item: a typo in its name
+
+
 def build_example(spec: dict, rng: random.Random, split: str) -> dict | None:
     """spec: category, request_type, kind/name/dish_text (specific), pantry, cons (message constraints),
     profile, servings, zero_items (rendered as quantity 0), open_no_reason."""
     pk = P.Picker(rng, split)
-    names, items, parsed = {}, [], {}
+    names, items, parsed, typos = {}, [], {}, []
     order = list(spec["pantry"])
     rng.shuffle(order)
     for ing_name in order:
@@ -576,9 +723,17 @@ def build_example(spec: dict, rng: random.Random, split: str) -> dict | None:
         disp = noun or display_name(ing, float(q) if unit == "" else 2, rng)
         names[ing_name] = disp
         parsed[ing_name] = base
-        items.append(fmt_item(q, unit, disp, pk))
+        shown = typo_name(disp, rng) if rng.random() < P_TYPO_ITEM else disp
+        if shown != disp:
+            typos.append(shown)
+        items.append(number_words(fmt_item(q, unit, shown, pk), rng))
     for z in spec.get("zero_items", []):
         items.insert(rng.randrange(len(items) + 1), fmt_item("0", "", display_name(INGREDIENTS[z], 2, rng), pk))
+    extras = []
+    if rng.random() < P_EXTRAS:
+        for name, unit, qs in rng.sample(UNKNOWN_EXTRAS, rng.choice([1, 1, 2, 3])):
+            extras.append(name)
+            items.insert(rng.randrange(len(items) + 1), render_extra(name, unit, rng.choice(qs), pk))
     cons_text = render_constraints(spec["cons"], pk)
     profile = spec.get("profile")
     no_request = spec["request_type"] == "open" and rng.random() < 0.08
@@ -612,7 +767,8 @@ def build_example(spec: dict, rng: random.Random, split: str) -> dict | None:
             "requested_dish": spec.get("name"), "requested_dish_text": spec.get("dish_text"),
             "servings": srv, "pantry": {k: round(v, 2) for k, v in parsed.items()}, "pantry_names": names,
             "constraints": cons, "message_constraints": {k: v for k, v in spec["cons"].items() if v},
-            "profile": profile, "gold": gold, "template_ids": pk.ids, "tags": list(spec.get("tags", []))}
+            "profile": profile, "gold": gold, "template_ids": pk.ids, "extra_items": extras, "decoy": spec.get("decoy"),
+            "tags": list(spec.get("tags", [])) + (["unknown_items"] if extras else []) + (["typo"] if typos else [])}
 
 
 def blocker_kind(b: dict) -> str:
@@ -642,18 +798,74 @@ def accept(ex: dict | None, category: str) -> bool:
 # ======================================================================================
 # category samplers -> spec
 # ======================================================================================
+# --------------------------------------------------------------------------------------
+# Balanced dish sampling. The KB has more vegetarian and stovetop dishes than a real home menu, so
+# dishes are drawn with weights that bring the share of examples per main protein, cooking method, taste
+# and breakfast close to the targets below (raking over the four margins, weights capped to [0.25, 4]).
+# --------------------------------------------------------------------------------------
+PROTEIN_TARGET = {"meat": 0.32, "fish": 0.14, "eggs_dairy": 0.30, "plant": 0.24}
+TASTE_TARGET = {"sweet": 0.25, "savory": 0.75}
+BREAKFAST_TARGET = {True: 0.18, False: 0.82}
+# cuisine REGIONS (a Japanese dish counts for Asian): fewer generic "international" dishes, more world cuisines
+CUISINE_TARGET = {"international": 0.26, "american": 0.16, "asian": 0.16, "mexican": 0.08, "italian": 0.07,
+                  "mediterranean": 0.06, "middle_eastern": 0.06, "indian": 0.06, "french": 0.03, "british": 0.03,
+                  "african": 0.015, "caribbean": 0.015}
+METHOD_TARGET = {"stovetop": 0.42, "oven": 0.20, "no_cook": 0.12, "microwave": 0.05, "grill": 0.08,
+                 "air_fryer": 0.06, "slow_cooker": 0.04, "pressure_cooker": 0.03}
+
+
+def protein_class(r: Recipe) -> str:
+    """Main protein of a dish, from its required / substitutable non-seasoning items."""
+    flags = set()
+    for it in r.items:
+        if it.role != "opt" and not INGREDIENTS[it.item].seasoning:
+            flags |= INGREDIENTS[it.item].flags
+    if "meat" in flags:
+        return "meat"
+    if "fish" in flags:
+        return "fish"
+    return "eggs_dairy" if flags & {"egg", "dairy"} else "plant"
+
+
+def _balanced_weights() -> dict[str, float]:
+    rs = sorted(RECIPES.values(), key=lambda r: r.name)
+    w = {r.name: 1.0 for r in rs}
+    for _ in range(50):
+        for key, target in ((protein_class, PROTEIN_TARGET), (lambda r: r.method, METHOD_TARGET),
+                            (lambda r: r.taste, TASTE_TARGET), (lambda r: "breakfast" in r.meals, BREAKFAST_TARGET),
+                            (lambda r: CUISINE_PARENT.get(r.cuisine, r.cuisine), CUISINE_TARGET)):
+            tot = sum(w.values())
+            share = {}
+            for r in rs:
+                share[key(r)] = share.get(key(r), 0.0) + w[r.name] / tot
+            for r in rs:
+                w[r.name] *= target.get(key(r), share[key(r)]) / share[key(r)]
+        for n in w:
+            w[n] = min(4.0, max(0.25, w[n]))
+    return w
+
+
+RECIPE_WEIGHT = _balanced_weights()
+_RECIPE_LIST = sorted(RECIPES.values(), key=lambda r: r.name)
+_RECIPE_CUM = list(itertools.accumulate(RECIPE_WEIGHT[r.name] for r in _RECIPE_LIST))
+
+
+def pick_recipe(rng) -> Recipe:
+    return _RECIPE_LIST[bisect.bisect_left(_RECIPE_CUM, rng.random() * _RECIPE_CUM[-1])]
+
+
 def _servings(rng) -> int | None:
+    if rng.random() < 0.07:  # cooking for a party
+        return rng.choice([8, 10, 12])
     return rng.choice([None, None, None, 1, 2, 2, 3, 4, 4, 6])
 
 
 def _pick_request(rng, p_family=0.3) -> tuple[str, str, str, Recipe]:
     """(kind, name, dish_text, a variant recipe of it)."""
-    multi = [f for f in FAMILIES.values() if len(f.variants) > 1]
-    if rng.random() < p_family:
-        fam = rng.choice(multi)
-        return "family", fam.name, rng.choice(fam.aliases), RECIPES[rng.choice(fam.variants)]
-    r = rng.choice(list(RECIPES.values()))
+    r = pick_recipe(rng)
     fam = FAMILIES[r.family]
+    if rng.random() < p_family and len(fam.variants) > 1:
+        return "family", fam.name, rng.choice(fam.aliases), RECIPES[rng.choice(fam.variants)]
     kind = "variant"
     text = rng.choice(r.aliases) if rng.random() < 0.4 else r.name.lower()
     if len(fam.variants) == 1 and rng.random() < 0.4:
@@ -661,28 +873,52 @@ def _pick_request(rng, p_family=0.3) -> tuple[str, str, str, Recipe]:
     return kind, r.name, text, r
 
 
+# common lifestyle diets are asked far more often than rare allergies: weight them up when several fit
+DIET_WEIGHT = {"vegan": 4.0, "vegetarian": 4.0, "low-carb": 5.0, "gluten-free": 2.0, "dairy-free": 1.5}
+
+
+def _pick_diet(options: list[str], rng) -> str:
+    return rng.choices(options, weights=[DIET_WEIGHT.get(d, 1.0) for d in options])[0]
+
+
 def satisfied_constraints(r: Recipe, pantry: dict, rng, k_max=2, open_req=False) -> dict:
     pool = []
     diets = sorted(d for d in DIET_RULES if not any(INGREDIENTS[i].flags & DIET_RULES[d]
                                                      for i in r.ingredients if i in pantry))
     if diets:
-        pool.append(("diet_text", [rng.choice(diets)]))
+        pool.append(("diet_text", [_pick_diet(diets, rng)]))
     if open_req:
         pool.append(("taste", r.taste))
         meals = [m for m in r.meals if m in ("breakfast", "main", "dessert", "snack")]
         if meals:
             pool.append(("meal", rng.choice(meals)))
+        if r.cuisine in CUISINES:
+            c = CUISINE_PARENT[r.cuisine] if r.cuisine in CUISINE_PARENT and rng.random() < 0.4 else r.cuisine
+            pool += [("cuisine", c)] * 2
+    if r.spicy:
+        pool.append(("spice", "spicy"))
+    elif r.taste == "savory" and rng.random() < 0.5:
+        pool.append(("spice", "mild"))
     pool.append(("max_time", int(_round_to(r.total_time + rng.choice([0, 5, 10, 20, 30]), 5))))
-    if r.method == "no_cook":
-        pool.append(("method", "no_cook"))
-    elif r.method != "oven":
-        pool.append(("method", "no_oven"))
+    methods = (["no_cook"] if r.method == "no_cook" else []) + (["no_oven"] if r.method != "oven" else []) + \
+              (["no_blender"] if not r.needs_blender and rng.random() < 0.35 else []) + \
+              (["microwave_only"] if r.method in ("microwave", "no_cook") else []) + \
+              ([rng.choice([a for a, m in APPLIANCES.items() if m != r.method])] if rng.random() < 0.3 else [])
+    if methods:
+        # rarer equipment constraints get more weight, so they are seen often enough
+        pick = rng.choice(methods + [m for m in methods if m in ("microwave_only", "no_cook")])
+        pool.append(("method", pick))
     excl = [i for i in pantry if i not in r.ingredients and substantial(i)]
     excl_opt = [it.item for it in r.optional_items() if it.item in pantry]
     if excl or excl_opt:
         pool.append(("exclude_text", [rng.choice(excl_opt if (excl_opt and rng.random() < 0.4) else (excl or excl_opt))]))
     k = rng.choice([0, 1, 1, 2, 2, 3])
-    return dict(rng.sample(pool, min(k, len(pool), k_max)))
+    out = dict(rng.sample(pool, min(k, len(pool), k_max)))
+    if out.get("method") and rng.random() < P_TWO_METHODS:  # a second equipment limit, also met by the dish
+        more = [m for m in methods if m != out["method"] and {m, out["method"]} != {"no_cook", "microwave_only"}]
+        if more:
+            out["method2"] = rng.choice(more)
+    return out
 
 
 def spec_specific_yes(rng):
@@ -698,20 +934,50 @@ def _substantial_slots(r: Recipe):
     return [it for it in r.required_items() if substantial(it.item)]
 
 
+def _n_blockers(rng) -> int:
+    """How many things are wrong at once in a "no" example: real pantries often miss several items."""
+    x = rng.random()
+    return 3 if x < 0.10 else 2 if x < 0.32 else 1
+
+
+# Look-alikes that are NOT substitutes (similar name or role): the pantry has the decoy, the dish needs the real thing.
+DECOYS = {"milk": ["coconut milk"], "butter": ["peanut butter"], "potatoes": ["sweet potatoes"],
+          "all-purpose flour": ["cornstarch"], "rice": ["rice noodles"], "eggs": ["egg noodles"],
+          "dark chocolate": ["cocoa powder"], "bread": ["breadcrumbs"], "peanuts": ["peanut butter"],
+          "coconut milk": ["shredded coconut", "coconut oil"], "chicken breast": ["chicken stock"],
+          "chicken thighs": ["chicken stock"], "rolled oats": ["oat milk"], "soy sauce": ["soy milk"],
+          "tomato paste": ["ketchup"], "tomatoes": ["ketchup"], "heavy cream": ["sour cream", "cream cheese"],
+          "plain yogurt": ["milk"], "parmesan": ["cream cheese"], "lemons": ["oranges"],
+          "white wine": ["white vinegar"], "red wine": ["balsamic vinegar"], "salmon": ["canned tuna"]}
+P_DECOY = 0.4
+
+
 def spec_specific_no_missing(rng):
     kind, name, text, r = _pick_request(rng, p_family=0.15)
     slots = _substantial_slots(r)
     if not slots:
         return None
-    slot = rng.choice(slots)
-    gone = {slot.item} | (set(SUB_GROUPS[slot.group]) if slot.role == "sub" else set())
+    picked = rng.sample(slots, min(len(slots), _n_blockers(rng)))
+    slot = picked[0]
+    gone = set()
+    for sl in picked:
+        gone |= {sl.item} | (set(SUB_GROUPS[sl.group]) if sl.role == "sub" else set())
     srv = _servings(rng)
     pantry = pantry_for_recipe(r, srv, rng, avoid=frozenset(gone))
+    tags = []
+    decoys = [d for sl in picked for d in DECOYS.get(sl.item, []) if d not in gone and d not in r.ingredients]
+    if decoys and rng.random() < P_DECOY:  # e.g. peanut butter but no butter: a look-alike is not a substitute
+        d = rng.choice(decoys)
+        pantry[d] = max(pantry.get(d, 0), random_amount(INGREDIENTS[d], rng))
+        tags.append("decoy")
+        decoy = (next(sl.item for sl in picked if d in DECOYS.get(sl.item, [])), d)
+    else:
+        decoy = None
     spec = {"request_type": "specific", "kind": kind, "name": name, "dish_text": text, "servings": srv,
-            "pantry": pantry, "cons": satisfied_constraints(r, pantry, rng, k_max=1)}
+            "pantry": pantry, "cons": satisfied_constraints(r, pantry, rng, k_max=1), "tags": tags, "decoy": decoy}
     if rng.random() < 0.1:
         spec["zero_items"] = [slot.item]
-        spec["tags"] = ["zero_quantity"]
+        spec["tags"] = tags + ["zero_quantity"]
     return spec
 
 
@@ -732,25 +998,29 @@ def spec_specific_no_insufficient(rng):
         slots = [s for s in _substantial_slots(r)]
         if not slots:
             return None
-        s = rng.choice(slots)
-        need = s.qty * factor
-        if rng.random() < 0.45:
-            ratio = rng.uniform(0.85, 0.97)
-            tags.append("near_boundary")
-        else:
-            ratio = rng.uniform(0.2, 0.8)
-        if INGREDIENTS[s.item].unit == "pcs":
-            need = math.ceil(need - 1e-9)
-            if need < 2:
-                return None
-            have = min(need - 1, max(1, int(need * ratio)))
-        else:
-            have = need * ratio
-        pantry[s.item] = have
-        if s.role == "sub":  # no other member may rescue it
-            for m in SUB_GROUPS[s.group]:
-                if m != s.item:
-                    pantry.pop(m, None)
+        short = rng.sample(slots, min(len(slots), _n_blockers(rng)))
+        if len({s.group or s.item for s in short}) < len(short):
+            return None
+        for s in short:
+            need = s.qty * factor
+            if rng.random() < 0.45:
+                ratio = rng.uniform(0.85, 0.97)
+                if "near_boundary" not in tags:
+                    tags.append("near_boundary")
+            else:
+                ratio = rng.uniform(0.2, 0.8)
+            if INGREDIENTS[s.item].unit == "pcs":
+                need = math.ceil(need - 1e-9)
+                if need < 2:
+                    return None
+                have = min(need - 1, max(1, int(need * ratio)))
+            else:
+                have = need * ratio
+            pantry[s.item] = have
+            if s.role == "sub":  # no other member may rescue it
+                for m in SUB_GROUPS[s.group]:
+                    if m != s.item:
+                        pantry.pop(m, None)
     return {"request_type": "specific", "kind": kind, "name": name, "dish_text": text, "servings": srv,
             "pantry": pantry, "cons": {}, "tags": tags}
 
@@ -758,8 +1028,23 @@ def spec_specific_no_insufficient(rng):
 PASSIVE = [r for r in RECIPES.values() if r.passive]
 
 
+def _kosher_mix(r: Recipe) -> bool:
+    f = [INGREDIENTS[it.item].flags for it in r.required_items() if it.role == "req"]
+    return any("meat" in x for x in f) and any("dairy" in x for x in f)
+
+
+# dishes for the rarer constraint types (spice, blender, kosher, halal): over-sampled so each type is learnt
+SPECIAL = [r for r in RECIPES.values() if r.spicy or r.needs_blender or _kosher_mix(r) or
+           any({"pork", "alcohol", "soy", "sesame", "shellfish"} & INGREDIENTS[it.item].flags
+               for it in r.required_items() if it.role == "req")]
+
+
 def spec_specific_no_constraint(rng):
     kind, name, text, r = _pick_request(rng, p_family=0.1)
+    if rng.random() < 0.3:
+        r = rng.choice(SPECIAL)
+        kind, name = "variant", r.name
+        text = rng.choice(r.aliases) if rng.random() < 0.4 else r.name.lower()
     if PASSIVE and rng.random() < 0.15:  # "only 30 minutes" for a dish that needs 12 h of soaking / 4 h of chilling
         r = rng.choice(PASSIVE)
         kind, name, text = "variant", r.name, rng.choice(r.aliases)
@@ -777,7 +1062,7 @@ def spec_specific_no_constraint(rng):
         it = rng.choice(flags_slots)
         bad = sorted(d for d in DIET_RULES if INGREDIENTS[it.item].flags & DIET_RULES[d])
         if bad:
-            opts.append(("diet", rng.choice(bad)))
+            opts.append(("diet", _pick_diet(bad, rng)))
     sub_slots = _substantial_slots(r)
     if sub_slots:
         opts.append(("exclude", rng.choice(sub_slots).item))
@@ -787,15 +1072,29 @@ def spec_specific_no_constraint(rng):
         opts.append(("no_oven", None))
     if r.method != "no_cook":
         opts.append(("no_cook", None))
+    if r.needs_blender:
+        opts += [("no_blender", None)] * 2
+    if r.method not in ("microwave", "no_cook"):
+        opts.append(("microwave_only", None))
+    if r.method in APPLIANCES.values():
+        opts += [(next(a for a, m in APPLIANCES.items() if m == r.method), None)] * 3
+    if r.spicy:
+        opts += [("mild", None)] * 2
+    elif r.taste == "savory" and r.cuisine in CUISINES:
+        opts.append(("spicy", None))
+    if _kosher_mix(r):
+        opts += [("diet", "kosher")] * 2  # meat with cheese / butter / cream: never kosher
     if not opts:
         return None
     kind_c, val = rng.choice(opts)
     cons, profile, tags = {}, None, []
-    if kind_c == "diet":
+    if kind_c in ("mild", "spicy"):
+        cons["spice"] = kind_c
+    elif kind_c == "diet":
         if rng.random() < 0.35 and val in ALLERGY_CHOICES:
             profile = {"allergies": [val]}
             tags.append("profile_allergy")
-        elif rng.random() < 0.2 and val in ("vegan", "vegetarian", "gluten-free", "dairy-free"):
+        elif rng.random() < 0.2 and val in PROFILE_DIETS:
             profile = {"diet": val}
             tags.append("profile_diet")
         else:
@@ -811,17 +1110,22 @@ def spec_specific_no_constraint(rng):
             tags.append("passive_time")
     else:
         cons["method"] = kind_c
+        if rng.random() < P_TWO_METHODS:  # a second, harmless equipment limit: the answer must name the right one
+            ok = [a for a, m in APPLIANCES.items() if m != r.method and a != kind_c] + \
+                 (["no_blender"] if not r.needs_blender and kind_c != "no_blender" else [])
+            if ok:
+                cons["method2"] = rng.choice(ok)
     return {"request_type": "specific", "kind": kind, "name": name, "dish_text": text, "servings": srv,
             "pantry": pantry, "cons": cons, "profile": profile, "tags": tags}
 
 
 def spec_open_yes(rng):
-    r = rng.choice(list(RECIPES.values()))
+    r = pick_recipe(rng)
     srv = _servings(rng)
     pantry = pantry_for_recipe(r, srv, rng, n_distract=(1, 5))
     tags = []
     if rng.random() < 0.3:
-        r2 = rng.choice(list(RECIPES.values()))
+        r2 = pick_recipe(rng)
         for k, v in pantry_for_recipe(r2, srv, rng, n_distract=(0, 0)).items():
             pantry[k] = max(pantry.get(k, 0), v)
         tags.append("two_recipes")
@@ -830,7 +1134,9 @@ def spec_open_yes(rng):
 
 
 DIET_WORD = {"vegan": "animal products", "vegetarian": "meat or fish", "gluten-free": "gluten",
-             "dairy-free": "dairy", "nut-free": "nuts", "egg-free": "eggs"}
+             "dairy-free": "dairy", "nut-free": "nuts", "egg-free": "eggs", "pescatarian": "meat",
+             "halal": "pork or alcohol", "kosher": "pork or shellfish", "soy-free": "soy", "sesame-free": "sesame",
+             "shellfish-free": "shellfish", "low-carb": "carbs (grains, flour, sugar or potatoes)"}
 
 
 def spec_open_no(rng):
@@ -838,9 +1144,11 @@ def spec_open_no(rng):
     strategy = rng.choice(["diet", "diet", "allergy", "no_cook"])
     cons, profile, tags = {}, None, [f"open_no_{strategy}"]
     if strategy in ("diet", "allergy"):
-        diet = rng.choice(["vegan", "vegetarian", "gluten-free", "dairy-free"] if strategy == "diet" else
-                          ["nut-free", "egg-free", "dairy-free", "gluten-free"])
+        diet = rng.choice(["vegan", "vegetarian", "pescatarian", "gluten-free", "dairy-free", "halal", "kosher"]
+                          if strategy == "diet" else ALLERGY_CHOICES)
         violating = [i for i, x in INGREDIENTS.items() if x.flags & DIET_RULES[diet] and substantial(i)]
+        if not violating:
+            return None
         main = rng.sample(violating, min(len(violating), rng.randint(2, 5)))
         if strategy == "allergy":
             profile = {"allergies": [diet]}
@@ -880,6 +1188,48 @@ def maybe_add_profile(spec: dict, rng) -> None:
         spec.setdefault("tags", []).append("profile")
 
 
+# ~10% of dish families never appear in train (not requested, not the answer): the test set then measures
+# whether the model learnt the RULES (grounding, quantities, constraints) on dishes it has never seen.
+HELDOUT_FAMILIES = frozenset(random.Random(2026).sample(sorted(FAMILIES), round(len(FAMILIES) * 0.10)))
+_NAME_TO_FAMILY = {**{f.name: k for k, f in FAMILIES.items()}, **{r.name: r.family for r in RECIPES.values()}}
+
+
+def touches_heldout(ex: dict) -> bool:
+    names = [ex.get("requested_dish"), ex["gold"].get("dish")]
+    return any(_NAME_TO_FAMILY.get(n) in HELDOUT_FAMILIES for n in names if n)
+
+
+# Compositional generalization: these PAIRS of constraints never appear together in train (each one alone does).
+# Test examples that combine them (tag heldout_combo) show whether the model composes rules it learnt separately.
+HELDOUT_COMBOS = [frozenset(p) for p in [("vegan", "max_time"), ("gluten-free", "no_oven"), ("low-carb", "exclude"),
+                                         ("halal", "no_oven"), ("dairy-free", "mild"), ("kosher", "mild"),
+                                         ("vegetarian", "no_blender"), ("gluten-free", "vegetarian")]]
+
+
+def constraint_values(ex: dict) -> set[str]:
+    c = ex.get("constraints") or {}
+    v = set(c.get("diet", []))
+    v |= {c[k] for k in ("method", "method2", "spice") if c.get(k)}
+    v |= {k for k in ("max_time", "exclude", "cuisine") if c.get(k)}
+    return v
+
+
+def touches_heldout_combo(ex: dict) -> bool:
+    v = constraint_values(ex)
+    return any(p <= v for p in HELDOUT_COMBOS)
+
+
+def _split_ok(ex: dict, split: str) -> bool:
+    """False if a train example involves a held-out dish or a held-out constraint pair; tags test examples that do."""
+    marks = [t for t, hit in (("heldout_dish", touches_heldout(ex)), ("heldout_combo", touches_heldout_combo(ex))) if hit]
+    if not marks:
+        return True
+    if split == "test":
+        ex["tags"] = ex["tags"] + [t for t in marks if t not in ex["tags"]]
+        return True
+    return False
+
+
 def gen_valid(category: str, rng: random.Random, split: str, tries: int = 300) -> tuple[dict, dict]:
     for _ in range(tries):
         spec = SPEC[category](rng)
@@ -888,7 +1238,7 @@ def gen_valid(category: str, rng: random.Random, split: str, tries: int = 300) -
         spec["category"] = category
         maybe_add_profile(spec, rng)
         ex = build_example(spec, rng, split)
-        if accept(ex, category):
+        if accept(ex, category) and _split_ok(ex, split):
             return ex, spec
     raise RuntimeError(f"could not generate {category}")
 
@@ -902,11 +1252,15 @@ def counterfactual(spec: dict, ex: dict, rng, split) -> dict | None:
             used = ex["gold"]["plan"]["used"]
             flags = sorted({f for u in used for f in INGREDIENTS[u["item"]].flags})
             mode = rng.choice(["allergy", "dislike"] if ex["request_type"] == "open" else ["allergy"])
-            if mode == "allergy":
-                cands = [d for d in ALLERGY_CHOICES if INGREDIENTS and any(f in DIET_RULES[d] for f in flags)]
+            if mode == "allergy":  # an allergy or a profile diet that the dish breaks
+                cands = [d for d in dict.fromkeys(ALLERGY_CHOICES + PROFILE_DIETS) if set(flags) & DIET_RULES[d]]
                 if not cands:
                     return None
-                prof["allergies"] = [rng.choice(cands)]
+                d = rng.choice(cands)
+                if d in ALLERGY_CHOICES and (d not in PROFILE_DIETS or rng.random() < 0.5):
+                    prof["allergies"] = [d]
+                else:
+                    prof["diet"] = d
             else:
                 main = [u["item"] for u in used if substantial(u["item"])]
                 if not main:
@@ -979,6 +1333,24 @@ NON_ENGLISH = [
     "Avec {n} pommes de terre et 200 g de fromage, je peux faire quoi ?",
     "Ich habe {n} Bananen und 100 g Haferflocken. Kann ich Pfannkuchen machen?",
     "יש לי {n} עגבניות, מלפפון וגבינה. אפשר להכין סלט?",
+]
+
+
+# an English pantry with the question itself in another language (still non_english)
+FOREIGN_QUESTIONS = [
+    "¿Qué puedo cocinar con esto?", "Qu'est-ce que je peux cuisiner avec ça ?", "Was kann ich damit kochen?",
+    "Cosa posso cucinare con questo?", "O que posso cozinhar com isso?", "Что я могу из этого приготовить?",
+    "これで何が作れますか？", "我可以用这些做什么菜？", "Wat kan ik hiermee koken?", "Co mogę z tego ugotować?",
+    "Bununla ne pişirebilirim?", "מה אפשר לבשל מזה?", "ماذا يمكنني أن أطبخ بهذا؟", "Vad kan jag laga med detta?",
+    "이걸로 뭘 만들 수 있을까요?", "Τι μπορώ να μαγειρέψω με αυτά;", "Mit tudok ebből főzni?", "Hvad kan jeg lave med det her?",
+    "¿Puedo hacer {dish_es} con esto?", "Est-ce que je peux faire une omelette avec ça ?", "Kann ich daraus Pfannkuchen machen?",
+]
+MULTI_REQUESTS = [
+    "Can I make {a} and {b}?", "I want to cook {a} and also {b}. Is that possible?",
+    "Can I make {a} for lunch and {b} for dinner?", "Could I cook both {a} and {b} with this?",
+    "Can I make {a}, {b} and {c}?", "Please give me recipes for {a} and {b}.", "Is it possible to make {a} plus {b} tonight?",
+    "Can I do {a} and then {b}?", "I need {a} for breakfast, {b} for lunch and {c} for dinner. Can I make them all?",
+    "Make me {a} and {b}, please.",
 ]
 
 
@@ -1062,7 +1434,18 @@ def gen_invalid(category: str, rng: random.Random, split: str) -> dict:
                           "Is it possible to make {x} from these?"]).format(x=_heldout_list(NON_FOOD_REQUESTS, split, rng))
         text = assemble({"pantry": render_pantry(items, pk, rng), "request": ask, "constraints": []}, rng)
     elif category == "non_english":
-        text = _heldout_list(NON_ENGLISH, split, rng).format(n=rng.randint(2, 12))
+        if rng.random() < 0.4:  # mixed: English list, foreign question
+            _, items = valid_items(3, 7)
+            ask = _heldout_list(FOREIGN_QUESTIONS, split, rng).format(dish_es="una tortilla")
+            text = assemble({"pantry": render_pantry(items, pk, rng), "request": ask, "constraints": []}, rng)
+            meta["tags"] = ["mixed_language"]
+        else:
+            text = _heldout_list(NON_ENGLISH, split, rng).format(n=rng.randint(2, 12))
+    elif category == "multiple_requests":
+        _, items = valid_items(4, 9)
+        a, b, c = (x.name.lower() for x in rng.sample(list(RECIPES.values()), 3))
+        ask = _heldout_list(MULTI_REQUESTS, split, rng).format(a=a, b=b, c=c)
+        text = assemble({"pantry": render_pantry(items, pk, rng), "request": ask, "constraints": []}, rng)
     elif category == "gibberish":
         text = _gibberish(rng)
     else:
@@ -1211,24 +1594,34 @@ def make_negatives(ex: dict, gold: dict, rng: random.Random, k: int) -> list[dic
                          duplicate_lines=duplicate_lines, steps_only_ingredient=steps_only_ingredient,
                          incomplete_known_dish=incomplete_known_dish, generic_swap=generic_swap)
             c = ex["constraints"]
-            if c.get("diet") or c.get("exclude") or c.get("max_time") or c.get("method") or ex["servings"]:
+            if (c.get("diet") or c.get("exclude") or c.get("max_time") or c.get("method") or ex["servings"]
+                    or c.get("spice") == "mild"):
                 def constraint_violation():
                     o = json.loads(_dump(g))
                     opts = [m for m, ok in [("time", c.get("max_time")), ("method", c.get("method")),
                                             ("servings", ex["servings"]), ("exclude", c.get("exclude")),
-                                            ("diet", c.get("diet"))] if ok]
+                                            ("diet", c.get("diet")), ("mild", c.get("spice") == "mild")] if ok]
                     m = rng.choice(opts)
                     if m == "time":
                         o["recipe"]["time_minutes"] = c["max_time"] + rng.choice([10, 20, 30])
                     elif m == "method":
-                        o["recipe"]["steps"].append(rng.choice(["Bake in the oven at 200C for 20 minutes.",
-                                                                "Warm everything gently in a pan for 3 minutes."]
-                                                               if c["method"] == "no_cook" else
-                                                               ["Bake in the oven at 200C for 20 minutes."]))
+                        o["recipe"]["steps"].append(rng.choice({
+                            "no_cook": ["Bake in the oven at 200C for 20 minutes.",
+                                        "Warm everything gently in a pan for 3 minutes."],
+                            "no_oven": ["Bake in the oven at 200C for 20 minutes."],
+                            "no_blender": ["Blend everything in a blender until smooth."],
+                            "no_grill": ["Cook it on a hot grill for 10 minutes, turning once."],
+                            "no_air_fryer": ["Air-fry at 200C for 15 minutes, shaking the basket halfway."],
+                            "no_slow_cooker": ["Cook everything in the slow cooker on low for 6 hours."],
+                            "no_pressure_cooker": ["Pressure cook on high for 20 minutes, then release the pressure."],
+                            "microwave_only": ["Fry everything in a pan for 5 minutes.",
+                                               "Bake in the oven at 200C for 20 minutes."]}[c["method"]]))
                     elif m == "servings":
                         o["recipe"]["servings"] = o["recipe"]["servings"] + rng.choice([1, 2, 4])
                     else:
-                        if m == "exclude":
+                        if m == "mild":
+                            bad = rng.choice([i for i, x in INGREDIENTS.items() if "hot" in x.flags])
+                        elif m == "exclude":
                             bad = c["exclude"][0]
                         else:
                             viol = [i for i, x in INGREDIENTS.items() if x.flags & DIET_RULES[c["diet"][0]]]
@@ -1325,13 +1718,16 @@ def generate_dataset(n: int, n_negatives: int = 4, seed: int = 42, test_frac: fl
             for _ in range(10):
                 ex2 = build_example(dict(spec, tags=list(spec.get("tags", [])) + ["paraphrase"]), rng, split)
                 if ex2 and ex2["gold"]["label"] == ex["gold"]["label"] and ex2["input_text"] not in seen \
-                        and ex2["input_text"] != ex["input_text"]:
+                        and ex2["input_text"] != ex["input_text"] and _split_ok(ex2, split):
                     ex2["category"] = ex["category"]
                     group.append(ex2)
                     break
-        if spec is not None and rng.random() < P_COUNTERFACTUAL:
+        # a specific "yes" twin becomes a constraint "no": keep those rare, so most constraint examples are drawn
+        # directly (time, equipment, spice, kosher ...) instead of all being profile allergies
+        p_cf = P_COUNTERFACTUAL * (0.3 if cat == "specific_yes" else 1.0)
+        if spec is not None and rng.random() < p_cf:
             ex3 = counterfactual(spec, ex, rng, split)
-            if ex3 and ex3["input_text"] not in seen:
+            if ex3 and ex3["input_text"] not in seen and _split_ok(ex3, split):
                 group.append(ex3)
         groups_by_cat[cat] += 1
         test_by_cat[cat] += split == "test"

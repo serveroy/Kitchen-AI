@@ -3,7 +3,7 @@
 The judge only scores what the rule-based verifier CANNOT check:
   * recipe_quality (1-5)   - are the steps coherent, complete and in a sensible order?
   * explanation_quality (1-5) - is the yes/no explanation correct, specific and helpful?
-  * soft_constraints_ok (bool) - does the answer respect taste / meal-type constraints?
+  * soft_constraints_ok (bool) - does the answer respect taste / meal-type / cuisine constraints?
 
 Design choices
   * A model from a DIFFERENT family than the evaluated model (Gemma vs Qwen) reduces
@@ -28,7 +28,7 @@ Grade the answer and reply with ONLY a JSON object:
 Rubric
 - recipe_quality (null if there is no recipe): 5 = coherent, complete, correctly ordered steps that use the listed ingredients and produce the named dish; 3 = usable but with gaps or odd steps; 1 = incoherent or not the named dish.
 - explanation_quality: 5 = correct decision with a specific, accurate reason (e.g. names the missing ingredient or violated constraint); 3 = correct but vague; 1 = wrong or contradicts the reference facts.
-- soft_constraints_ok: false if the answer ignores a taste (sweet/savory) or meal-type (breakfast/dinner/dessert/snack) constraint of the user, or uses an ingredient the user DISLIKES when it could easily have been avoided; otherwise true."""
+- soft_constraints_ok: false if the answer ignores a taste (sweet/savory), meal-type (breakfast/dinner/dessert/snack) or cuisine (Italian, Mexican, Indian, Middle Eastern, American, Mediterranean, Greek, Spanish, French, British, African, Caribbean, Asian, Japanese, Korean, Thai, Chinese, Vietnamese; a Japanese/Korean/Thai/Chinese/Vietnamese dish also counts as Asian, a Greek/Spanish one as Mediterranean) constraint of the user, or uses an ingredient the user DISLIKES when it could easily have been avoided; otherwise true."""
 
 
 def build_judge_messages(ex: dict, output: str) -> list[dict]:

@@ -5,13 +5,15 @@ Kitchen AI reads a free-text description of **what you have at home** (ingredien
 * `invalid_input` with a short reason, when the request is not a proper Kitchen AI request, or
 * `can_cook: yes/no` with an explanation, plus a **structured recipe** (ingredients, quantities, steps) when the answer is yes.
 
+Guides: [`RUN_GUIDE.md`](RUN_GUIDE.md) (how to run it) and [`CODEBASE_GUIDE.md`](CODEBASE_GUIDE.md) (what each file does).
+
 The project measures how well a small open model (**Qwen3-4B**) does this zero-shot, fine-tunes it with **LoRA** on a synthetic dataset, and measures it again on the same test set.
 
 ```
  knowledge base ─► dataset generator ─► audit ─► 70/30 split ─► baseline eval ─► LoRA SFT ─► re-eval ─► comparison
- (145 ingredients,  (valid / invalid     (leakage,  (by group,     (verifier +     (TRL)       (same       (+ McNemar,
-  87 dish families,  inputs; gold +       invariants, stratified)  optional judge)              test set)   bootstrap CI)
-  149 variants,      negative outputs)    review sheet)                             └─► optional DPO (uses the negatives)
+ (176 ingredients,  (valid / invalid     (leakage,  (by group,     (verifier +     (TRL)       (same       (+ McNemar,
+ 208 dish families, inputs; gold +       invariants, stratified)  optional judge)              test set)   bootstrap CI)
+  357 variants,      negative outputs)    review sheet)                             └─► optional DPO (uses the negatives)
   38 substitution groups)
 ```
 
@@ -23,9 +25,9 @@ The project measures how well a small open model (**Qwen3-4B**) does this zero-s
 kitchen-ai/
 ├── kitchen_ai/                 # library code
 │   ├── kb/                     # the knowledge base as JSON (easy to audit and extend)
-│   │   ├── ingredients.json    #   145 ingredients: unit, aliases, diet flags, ambiguous diets, densities, piece weights
+│   │   ├── ingredients.json    #   176 ingredients: unit, aliases, diet flags, ambiguous diets, densities, piece weights
 │   │   ├── substitutions.json  #   38 substitution groups with conversion ratios (any oil, any milk, lime for lemon...)
-│   │   └── recipes_*.json      #   87 dish families / 149 variants; every item is required, substitutable or optional
+│   │   └── recipes_*.json      #   208 dish families / 357 variants (18 cuisines, 8 cooking methods); every item is required, substitutable or optional
 │   ├── knowledge_base.py       # loads and validates the KB (families, variants, roles, active/total/passive time)
 │   ├── units.py                # unit parsing/conversion (g/ml/pcs), ingredient-name matching
 │   ├── solver.py               # deterministic "can I cook it?" solver = source of ground truth
@@ -88,8 +90,10 @@ Results end up in `outputs/comparison.md` and `outputs/comparison.png`.
 ### 2.3 Step by step (recommended the first time)
 
 ```bash
-# 1) Dataset + 70/30 split. CPU only, about 30 seconds for 7,000 inputs.
-python scripts/01_build_dataset.py --n 7000
+# 1) Dataset + 70/30 split. CPU only, about 4 minutes for 20,000 inputs.
+python scripts/01_build_dataset.py --n 20000
+# 1a) GPU: LLM rewording of ~half the inputs and answers; every rewrite is checked, labels never change
+CUDA_VISIBLE_DEVICES=0 python scripts/01b_llm_augment.py --data data      # --backend mock = CPU dry run
 cat data/samples.md                   # one example of every category, with gold + negative outputs
 
 # 1b) Check the data and the evaluation itself (CPU). Both must pass before any GPU time is spent.
@@ -197,9 +201,10 @@ Rules of thumb:
 
 | step | 1× A100-80 | 1× RTX 4090 |
 |---|---|---|
-| dataset | seconds | seconds |
-| generation, ~2,100 examples (vLLM) | about 4-8 min | about 8-15 min |
-| LoRA SFT, 2 epochs, ~4,700 examples (the system prompt is ~1.3k tokens) | about 40-70 min | about 1.5-2.5 h |
+| dataset (20,000 inputs, CPU) | about 4 min | about 4 min |
+| LLM rewording 1b (Qwen3-30B-A3B, ~10,000 + ~10,000 rewrites + checks) | about 40-90 min | FP8 writer or skip |
+| generation, ~6,000 examples (vLLM) | about 10-25 min | about 25-45 min |
+| LoRA SFT, 2 epochs, ~13,300 examples (the system prompt is ~1.3k tokens) | about 2-3.5 h | about 4-7 h |
 | DPO (optional), 1 epoch, 3,000 pairs | about 30-60 min | about 1-2 h |
 | judge, 300 examples (12B) | about 3-5 min | needs 2 GPUs or 4-bit |
 
@@ -214,7 +219,7 @@ Rules of thumb:
 | 3 | **Labels follow the text**: after rendering an input, quantities are re-parsed from the rendered text and the solver recomputes the label. Samples whose label doesn't match the intended category are re-drawn. | Rounding or unit conversion (e.g. 250 ml → "1 cup") could otherwise silently flip a label. |
 | 4 | **Two kinds of requests**: *specific* ("Can I make pancakes?") and *open* ("What can I make?") | These are the two natural user intents. They stress different skills (checking a known recipe vs. finding a feasible one). |
 | 5 | **"No" cases come in clean types**: missing required ingredient, insufficient quantity, violated hard constraint (specific requests), and open requests where nothing is possible | Each failure reason gets its own per-category score, and a category is kept only if ALL its blockers are of that type. A NO is produced only from a provable reason: a missing **required** ingredient is removed together with every allowed substitute; optional items (garnish, extra flavour) never cause a NO; seasonings are never the reason. |
-| 6 | **8 invalid-input types** (off-topic, no ingredients, missing quantities, unrealistic quantity, non-food items, non-food request, non-English, gibberish) | They cover "not about cooking", "missing something essential" and "nonsense values". For now the model only has to say `invalid_input` (reason text is not scored). Scoring the reason is a possible extension (see §8). |
+| 6 | **9 invalid-input types** (off-topic, no ingredients, missing quantities, unrealistic quantity, non-food items, non-food request, non-English incl. an English list with a foreign question, gibberish, several dishes asked at once) | They cover "not about cooking", "missing something essential" and "nonsense values". For now the model only has to say `invalid_input` (reason text is not scored). Scoring the reason is a possible extension (see §8). |
 | 7 | **Negative (wrong) outputs are generated for every input, but NOT used in SFT** | SFT should only imitate correct answers. The negatives (16 typed errors: wrong decision, hallucinated ingredient, ingredient used only in the steps, quantity exceeded, the same item split over several lines, a unit that can't be checked, a specific item swapped for another of its kind, a known dish missing a required ingredient, constraint violation, wrong dish, wrong reason, broken format, schema violation, false invalid, answering an invalid input, ...) have two uses: (a) **DPO** chosen/rejected pairs (`05_train_dpo.py`), and (b) **testing the evaluator**: the verifier must reject 100% of them (`07_meta_eval.py`), and the judge must rank gold above them. |
 | 8 | **For invalid inputs, the gold output is the refusal** (`invalid_input`). The negatives are outputs that answer anyway or have a broken format. | "Correct output" always means "the right answer for this input". For an invalid input, the right answer is to refuse. |
 | 9 | **70/30 split by GROUP, decided at generation time, stratified by category** | A group is one input plus its paraphrase and its counterfactual twin (below). The whole group, with all its outputs, stays on one side, so no near-copy of a test input is ever trained on. The audit verifies 0 exact duplicates and < 1% near-duplicates (word 3-gram Jaccard ≥ 0.8) between train and test. 5% of train groups are held out to monitor eval loss. |
@@ -239,7 +244,7 @@ Rules of thumb:
 
 See `kitchen_ai/prompts.py` for the exact text given to the model.
 
-**Valid input** = English text with (a) at least one food ingredient, **each with a numeric quantity**, and (b) a cooking request, specific or open. If there is no request, the input counts as open. It may include constraints: diet (vegan, vegetarian, gluten-free, dairy-free, nut-free, egg-free), taste (sweet/savory), meal (breakfast/main/dessert/snack), time limit (total time), no oven / no cooking, excluded ingredients, servings. It may include a user profile ("Profile: vegan; allergic to nuts; likes mushrooms; dislikes olives.", or the same in plain sentences): diet and allergies are hard constraints, likes and dislikes are soft. "0 eggs" means the user has no eggs.
+**Valid input** = English text with (a) at least one food ingredient, **each with a numeric quantity**, and (b) a cooking request, specific or open. If there is no request, the input counts as open. It may include constraints: diet (vegan, vegetarian, pescatarian, gluten-free, dairy-free, nut-free, egg-free, halal, kosher, low-carb), allergies (nuts, eggs, dairy, gluten, soy, sesame, shellfish), taste (sweet/savory), spice (spicy/mild), cuisine (Italian, Mexican, Asian, Indian, Middle Eastern, American), meal (breakfast/main/dessert/snack), time limit (total time), equipment (no oven, no blender, no grill, no air fryer, no slow cooker, no pressure cooker, only a microwave, no cooking), excluded ingredients, servings. It may include a user profile ("Profile: vegan; allergic to nuts; likes mushrooms; dislikes olives.", or the same in plain sentences): diet and allergies are hard constraints, likes and dislikes are soft. "0 eggs" means the user has no eggs.
 
 
 **Output, invalid input:**
@@ -260,22 +265,61 @@ See `kitchen_ai/prompts.py` for the exact text given to the model.
 
 ## 6. Dataset
 
-Defaults: `--n 7000` inputs, **60% yes / 28% no / 12% invalid**, 4 negative outputs per input. With the
-default seed: 4,917 train inputs (4,680 for SFT + 237 for eval loss), 2,083 test inputs, ~18,700 DPO pairs,
-~5,850 groups.
+Defaults: `--n 20000` inputs, **60% yes / 28% no / 12% invalid**, 4 negative outputs per input. With the
+default seed: 13,976 train inputs (13,287 for SFT + 689 for eval loss), 6,024 test inputs, ~53,000 DPO pairs
+(DPO uses 3,000 of them, balanced per error type).
 
 | category | share | gold | how it is built |
 |---|---|---|---|
 | specific_yes | 33% | yes | the variant or the family ("pancakes") is requested; 70% of pantries hold 1.2-3× the need, ~20% only 1.0-1.12× (boundary), ~25% use a substitute, optional items present with p = 0.6; 0-2 satisfied constraints |
-| open_yes | 27% | yes | pantry built around one recipe (30%: two recipes); taste and meal constraints allowed; the suggested dish is the best feasible one (no disliked items, liked items first, a real meal rather than a dip) |
+| open_yes | 27% | yes | pantry built around one recipe (30%: two recipes); taste, meal, cuisine and spice constraints allowed; the suggested dish is the best feasible one (no disliked items, liked items first, a real meal rather than a dip) |
 | specific_no_missing | 8% | no | one required, non-seasoning slot is removed together with every allowed substitute; 10% written as "0 X" |
 | specific_no_insufficient | 8% | no | one required item at 20-80% of the need, 45% of them **near the boundary** (85-97%), **or** enough for the default servings but 2-3× more servings requested |
-| specific_no_constraint | 7% | no | everything is available, but a hard constraint is violated: diet / allergy (also from the profile), exclusion, total time (incl. soaking/rising/chilling), no oven, no cooking |
+| specific_no_constraint | 7% | no | everything is available, but a hard constraint is violated: diet / allergy (also from the profile; kosher also forbids meat with dairy), exclusion, total time (incl. soaking/rising/chilling), equipment (no oven, no blender, no grill, no air fryer, no slow cooker, no pressure cooker, microwave only, no cooking), spicy / mild |
 | open_no | 5% | no | every substantial item violates the diet / allergy, or needs cooking when no cooking is possible; only seasonings are left |
-| invalid_* (8 types) | 12% (1.5% each) | invalid | off-topic, no ingredients, missing quantities (never only on a seasoning), unrealistic or negative quantity, non-food items, non-food request, non-English, gibberish |
+| invalid_* (9 types) | 12% (1.33% each) | invalid | off-topic, no ingredients, missing quantities (never only on a seasoning), unrealistic or negative quantity, non-food items, non-food request, non-English (40% of them mixed: English list, foreign question), gibberish, multiple dishes in one message |
 
-**Hard cases on purpose** (counts for the default build): ~590 paraphrase siblings, ~570 counterfactual profile twins,
-~150 near-boundary quantities, ~170 servings scaling, ~40 "0 X" items, ~20 passive-time traps, ~1,100 inputs with a profile.
+**Hard cases on purpose** (counts for the default build): ~650 paraphrase siblings, ~350 counterfactual profile twins,
+~160 near-boundary quantities, ~180 servings scaling, ~65 "0 X" items, ~60 passive-time traps, ~1,170 inputs with a profile.
+
+**Balanced dishes:** the KB has more vegetarian and stovetop dishes than a real home menu, so `data_gen.pick_recipe` draws
+dishes with weights (raking over two margins, capped to 0.25-4×) that target, per example, 32% meat / 14% fish / 30%
+eggs-or-dairy vegetarian / 24% plant-only, and 42% stovetop / 20% oven / 12% no-cook / 8% grill / 6% air fryer / 5% microwave /
+4% slow cooker / 3% pressure cooker, plus 25% sweet and 18% breakfast, and by cuisine region 26% generic / 16% American / 16%
+Asian (Japanese, Korean, Thai, Chinese, Vietnamese) / 8% Mexican / 7% Italian / 6% each Mediterranean (Greek, Spanish),
+Middle Eastern, Indian / 3% each French, British / 1.5% each African, Caribbean. With the default build every one of the 357 dishes
+appears and the 10 most common dishes are ~10% of the examples.
+
+**Dataset v5 additions (how real messages differ from templates):**
+* **Unknown items** (30% of valid inputs): things outside the KB (capers, bbq sauce, cola, saffron...) that no dish needs. The
+  model must ignore them; the verifier accepts them as listed (no amount check).
+* **Fuzzy amounts:** number words ("two eggs", "a dozen eggs") and hedges ("about 200 g") that mean the same number.
+* **Typos** in ~4% of item names ("mniced pork") and **brand names** (Philadelphia, Heinz, Kikkoman, Barilla...).
+* **Long pantries:** 15% of pantries get 9-17 extra items (up to ~30 lines); **party servings** 8/10/12 in 7% of requests.
+* **Two equipment limits** at once ("no oven and no air fryer"), and a **low-carb** diet. Lifestyle diets (vegan,
+  vegetarian, low-carb, gluten-free) are weighted up, so they are asked about at least as often as rare allergies.
+* **Amounts as people write them:** "1/2 cup", "1 ½ cups", "half a cup", "2 teaspoons", "200 grams", "1 pound".
+* **Several reasons for "no":** ~40% of the missing / not-enough examples have 2-3 problems at once, and the answer must
+  name all of them.
+* **Look-alikes that are not substitutes** (~290 examples): peanut butter but no butter, coconut milk but no milk,
+  egg noodles but no eggs, sweet potatoes but no potatoes... The answer is "no" and says the look-alike can't replace it.
+* **Held-out constraint pairs (compositional generalization):** 8 pairs (vegan + time limit, gluten-free + no oven,
+  low-carb + exclusion, halal + no oven, dairy-free + mild, kosher + mild, vegetarian + no blender, gluten-free +
+  vegetarian) never appear together in train; ~80 test examples combine them (tag `heldout_combo`).
+* **Human-written test set** (`human_testset/`, `scripts/11_human_testset.py`): people write real messages and only
+  annotate what they contain; the solver gives the label. `run_all.sh` evaluates it automatically when entries exist.
+  See `human_testset/HOW_TO_WRITE.md`.
+* **18 cuisines:** 29 new dish families (Japanese, Korean, Thai, Vietnamese, Greek, Spanish, French, African,
+  Caribbean) and 9 new ingredients (gochujang, mirin, nori, plantains, chorizo, bean sprouts, rice paper, berbere,
+  jerk seasoning). "Asian" also accepts a Japanese/Korean/Thai/Chinese/Vietnamese dish, "Mediterranean" a Greek/Spanish one.
+* **Held-out dishes:** 18 dish families (10%) never appear in train, not as the request and not as the answer. About 10%
+  of the test set uses them (tag `heldout_dish`), so the metrics show whether the model learnt the rules or the dishes.
+* **LLM rewording (stage 1b, GPU):** Qwen3-30B-A3B rewrites ~50% of valid inputs and ~50% of gold explanations/steps.
+  An input rewrite is kept only if the numbers, every pantry item, every constraint keyword, the dish name and the
+  negations are still there and an LLM equivalence check says YES; an answer rewrite only if every other JSON field is
+  unchanged and it passes the verifier exactly as the rule-based answer does. Otherwise the original text stays, so labels
+  never change. Tags `llm_input` / `llm_output`; the originals are kept in `input_text_template` / `gold_output_template`.
+  DPO keeps the rule-based gold as "chosen", so chosen and rejected differ only in the error, not in style.
 
 **Surface variety:** 6 pantry layouts, many item formats ("200g flour", "flour: 200 g", "eggs x3", "2 cans of chickpeas",
 "1 stick of butter"), mixed units (g/kg/oz/lb/ml/l/cups/tbsp/cans/sticks), ingredient aliases (mince, courgette, garbanzo
@@ -310,7 +354,7 @@ is held out for the test split.
 | Faithfulness / grounding | **Ingredient precision** (1 − hallucination) | share of recipe ingredients that exist in the pantry (staples excluded) |
 | | Hallucination rate | share of recipes with at least one ingredient not in the pantry |
 | | Quantity compliance | share of recipes where every quantity ≤ the available amount (after unit conversion) |
-| | Constraint-satisfaction rate | diet, exclusions, time limit, oven/no-cook, servings (rule-checked) |
+| | Constraint-satisfaction rate | diet & allergies (incl. kosher meat/dairy), exclusions, time limit, equipment, spicy/mild, cuisine of known dishes, servings (rule-checked) |
 | | Dish match | the recipe is the requested dish (specific requests) |
 | | Recipe completeness | ≥ 2 steps, and a known dish contains all its required ingredients (or allowed substitutes) |
 | | Unlisted-in-steps rate | share of recipes whose steps use a pantry item missing from the ingredient list (reported, not a failure) |
@@ -333,11 +377,11 @@ is held out for the test split.
 * "Unrealistic quantity" means negative, or ≥ 20× a generous home-kitchen maximum. Valid inputs stay well below that, so there is no grey zone. "0 X" is valid and means the user has none.
 
 **Limitations:**
-* Labels come from a knowledge base of 149 recipe variants. In *open* "no" cases, a creative model could propose a dish outside the KB. We reduce this by building such pantries only from diet- or allergy-incompatible items or from items that need cooking when "no cooking" is required, plus seasonings. The LLM judge and the independent labeler can flag remaining disagreements.
+* Labels come from a knowledge base of 357 recipe variants. In *open* "no" cases, a creative model could propose a dish outside the KB. We reduce this by building such pantries only from diet- or allergy-incompatible items or from items that need cooking when "no cooking" is required, plus seasonings. The LLM judge and the independent labeler can flag remaining disagreements.
 * Substitution groups and optional items are a modelling choice (documented in `kb/substitutions.json` and `outputs/kb_report.md`); someone may disagree with a single entry, which is why the KB report exists.
 
 * Template-based text is less diverse than real user text. Results on real users may be lower.
-* Taste and meal-type constraints of a model's *own* recipe can only be checked by the judge.
+* Taste, meal-type and cuisine constraints of a model's *own* (non-KB) recipe can only be checked by the judge.
 
 **Possible extensions:**
 * Paraphrase the inputs with a larger LLM (keeping the structured metadata) to make the text more natural.

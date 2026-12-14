@@ -15,7 +15,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -114,7 +115,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -169,7 +171,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -263,7 +266,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -351,7 +355,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -417,7 +422,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -542,7 +548,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -622,7 +629,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "asian"
   },
   "base": [],
   "steps": [
@@ -757,7 +765,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "chinese"
   },
   "base": [
    [
@@ -897,6 +906,34 @@
       ]
      ]
     }
+   },
+   {
+    "name": "Kimchi Fried Rice",
+    "aliases": [
+     "kimchi rice",
+     "kimchi bokkeumbap"
+    ],
+    "extra": [
+     [
+      "kimchi",
+      150,
+      "req"
+     ],
+     [
+      "eggs",
+      1,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Fry the chopped {kimchi} for 3 minutes.",
+      [
+       "Push to one side and fry the {eggs}.",
+       "eggs"
+      ]
+     ]
+    }
    }
   ]
  },
@@ -914,7 +951,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -1010,7 +1048,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "asian"
   },
   "base": [
    [
@@ -1231,6 +1270,41 @@
       ]
      ]
     }
+   },
+   {
+    "name": "Pork and Pepper Stir-Fry",
+    "aliases": [
+     "pork stir fry",
+     "pork stir-fry"
+    ],
+    "extra": [
+     [
+      "ground pork",
+      300,
+      "req"
+     ],
+     [
+      "bell peppers",
+      1,
+      "sub",
+      "stir_fry_veg"
+     ],
+     [
+      "chili flakes",
+      1,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Stir-fry the {ground pork} for 6 minutes until browned.",
+      "Add the sliced {bell peppers} and stir-fry for 3 minutes.",
+      [
+       "Add the {chili flakes}.",
+       "chili flakes"
+      ]
+     ]
+    }
    }
   ]
  },
@@ -1248,7 +1322,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "indian"
   },
   "base": [
    [
@@ -1423,6 +1498,72 @@
       ]
      ]
     }
+   },
+   {
+    "name": "Egg Curry",
+    "aliases": [
+     "anda curry"
+    ],
+    "extra": [
+     [
+      "eggs",
+      4,
+      "req"
+     ],
+     [
+      "canned tomatoes",
+      400,
+      "sub",
+      "curry_liquid"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Boil the {eggs} for 9 minutes, then peel them.",
+      "Add the {canned tomatoes} and simmer for 10 minutes.",
+      "Add the halved {eggs} and simmer for 5 minutes."
+     ]
+    }
+   },
+   {
+    "name": "Chicken Vindaloo",
+    "aliases": [
+     "vindaloo",
+     "spicy chicken curry"
+    ],
+    "total": 50,
+    "extra": [
+     [
+      "chicken thighs",
+      400,
+      "sub",
+      "chicken"
+     ],
+     [
+      "canned tomatoes",
+      400,
+      "sub",
+      "curry_liquid"
+     ],
+     [
+      "chili flakes",
+      4,
+      "sub",
+      "chili"
+     ],
+     [
+      "white vinegar",
+      20,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Add the diced {chicken thighs} and brown for 5 minutes.",
+      "Stir in the {chili flakes} and the {white vinegar}.",
+      "Add the {canned tomatoes} and simmer for 25 minutes until the {chicken thighs} are cooked through."
+     ]
+    }
    }
   ]
  },
@@ -1443,7 +1584,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "indian"
   },
   "base": [
    [
@@ -1537,7 +1679,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -1635,7 +1778,8 @@
     "side"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -1728,7 +1872,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1811,7 +1956,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -1914,7 +2060,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2010,7 +2157,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2096,7 +2244,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2170,7 +2319,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2246,7 +2396,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -2453,6 +2604,33 @@
       ]
      ]
     }
+   },
+   {
+    "name": "Pork Tacos",
+    "aliases": [
+     "ground pork tacos"
+    ],
+    "extra": [
+     [
+      "ground pork",
+      250,
+      "req"
+     ],
+     [
+      "chili flakes",
+      1,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Brown the {ground pork} in a dry pan, breaking it up.",
+      [
+       "Season with the {chili flakes}.",
+       "chili flakes"
+      ]
+     ]
+    }
    }
   ]
  },
@@ -2472,7 +2650,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -2598,7 +2777,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2710,7 +2890,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2777,7 +2958,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2895,7 +3077,8 @@
        "lemons"
       ]
      ]
-    }
+    },
+    "cuisine": "asian"
    }
   ]
  },
@@ -2915,7 +3098,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -2986,7 +3170,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3060,7 +3245,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -3153,7 +3339,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3215,7 +3402,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "british"
   },
   "base": [
    [
@@ -3277,7 +3465,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3348,7 +3537,8 @@
     "side"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3553,7 +3743,8 @@
     "side"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3619,7 +3810,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "french"
   },
   "base": [
    [
@@ -3704,7 +3896,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -3808,7 +4001,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -3875,7 +4069,8 @@
     "main"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [

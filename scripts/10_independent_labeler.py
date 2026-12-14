@@ -27,10 +27,13 @@ SYSTEM = """You are checking the answers of a cooking assistant for correctness.
 The assistant receives an English message with the user's ingredients (with quantities), an optional dish request,
 constraints and sometimes a user profile. It must answer:
   - "invalid_input" if the message is off-topic, lists no ingredients, has an ingredient without a quantity,
-    a negative or absurd quantity, non-food items, asks for a non-food "dish", is not in English, or is gibberish;
+    a negative or absurd quantity, non-food items, asks for a non-food "dish", is not in English (also an English list with a foreign question),
+    is gibberish, or asks about two or more different dishes at once;
   - otherwise can_cook "yes" with a recipe, or "no" with the reason.
 Rules the assistant follows: water, salt and black pepper are always available; nothing else may be used unless
-listed; quantities may not exceed what the user has; diet and allergy constraints (also in a profile) are hard;
+listed; quantities may not exceed what the user has; diet and allergy constraints (also in a profile) are hard
+(kosher = no pork, no shellfish, never meat with dairy; halal = no pork, no alcohol; low-carb = no grains, bread, pasta, rice, flour, sugar, honey, syrup or potatoes); spice (spicy = needs a chili
+ingredient, mild = none), cuisine (a Japanese, Korean, Thai, Chinese or Vietnamese dish is also Asian; Greek or Spanish is also Mediterranean) and equipment (no oven, no blender, no grill, no air fryer, no slow cooker, no pressure cooker, only a microwave, no cooking) are hard;
 dislikes are soft; a time limit applies to the TOTAL time including soaking/chilling/rising; common
 substitutions (another oil, another milk, lime for lemon...) are allowed; garnishes and other optional
 ingredients may be left out; a quantity of 0 means the user doesn't have it.

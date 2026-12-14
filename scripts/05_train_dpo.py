@@ -29,8 +29,9 @@ def main():
     ap.add_argument("--data", default="data/dpo_train.jsonl")
     ap.add_argument("--out", default="checkpoints/dpo")
     ap.add_argument("--max_pairs", type=int, default=None, help="subsample pairs (faster)")
-    ap.add_argument("--beta", type=float, default=0.1)
-    ap.add_argument("--lr", type=float, default=5e-5, help="LoRA-DPO typically 1e-5..1e-4")
+    ap.add_argument("--beta", type=float, default=0.3,
+                    help="KL strength: higher keeps the model closer to the SFT model (v2 used 0.1 and over-optimised)")
+    ap.add_argument("--lr", type=float, default=2e-5, help="LoRA-DPO typically 1e-5..1e-4")
     ap.add_argument("--epochs", type=float, default=1)
     ap.add_argument("--batch_size", type=int, default=2)
     ap.add_argument("--grad_accum", type=int, default=8)
@@ -41,7 +42,10 @@ def main():
     ap.add_argument("--qlora", action="store_true", help="load the merged SFT model in 4-bit (low VRAM)")
     ap.add_argument("--max_steps", type=int, default=-1, help="stop after N optimizer steps (smoke test)")
     ap.add_argument("--valid_only", action="store_true",
-                    help="use only pairs from VALID inputs (invalid-input pairs are easy and can dominate)")
+                    help="use only pairs from VALID inputs (not recommended: in v2 the model then forgot the "
+                         "invalid-input format and wrote 'explanation' instead of 'reason')")
+    ap.add_argument("--no_balance", action="store_true",
+                    help="sample pairs at random instead of the same number per error type")
     a = ap.parse_args()
     dtype = torch.float16 if a.fp16 else torch.bfloat16
 
@@ -66,9 +70,25 @@ def main():
     ds = load_dataset("json", data_files=a.data)["train"]
     if a.valid_only:
         ds = ds.filter(lambda r: r["error_type"] not in ("answered_anyway", "answered_no"))
-    ds = ds.remove_columns(["id", "error_type"])
-    if a.max_pairs:
+    if a.max_pairs and not a.no_balance:
+        # the same number of pairs per error type (easy types such as broken JSON would otherwise dominate);
+        # this keeps the invalid-input pairs (answered_anyway / answered_no) at ~1/8 of the data
+        ds = ds.shuffle(seed=0)
+        by_type: dict[str, list[int]] = {}
+        for i, t in enumerate(ds["error_type"]):
+            by_type.setdefault(t, []).append(i)
+        picked, k = [], 0
+        while len(picked) < min(a.max_pairs, len(ds)):
+            for idx in by_type.values():
+                if k < len(idx) and len(picked) < a.max_pairs:
+                    picked.append(idx[k])
+            k += 1
+        ds = ds.select(sorted(picked))
+        from collections import Counter
+        print("DPO pairs per error type:", dict(Counter(ds["error_type"])))
+    elif a.max_pairs:
         ds = ds.shuffle(seed=0).select(range(min(a.max_pairs, len(ds))))
+    ds = ds.remove_columns(["id", "error_type"])
     cfg = DPOConfig(output_dir=a.out, beta=a.beta, learning_rate=a.lr, num_train_epochs=a.epochs,
                     per_device_train_batch_size=a.batch_size, gradient_accumulation_steps=a.grad_accum,
                     gradient_checkpointing=True, bf16=not a.fp16, fp16=a.fp16, max_length=a.max_length,

@@ -107,6 +107,11 @@ GPUS=0,1 JUDGE=1 bash run_all.sh            # + LLM judge (Gemma-3-12B) on 300 t
 GPUS=0,1 JUDGE=1 DPO=1 bash run_all.sh      # + the optional DPO stage
 ```
 
+The dataset stage now has a GPU step (1b): Qwen3-30B-A3B-Instruct-2507 rewords about half of the inputs and answers on
+the generation GPU (it needs ~65 GB free: bf16 weights are ~61 GB). With less memory use `WRITER_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`
+(~32 GB), or skip it with `AUGMENT=0`. `N=20000` (default) sets the number of inputs. Its report is in
+`data/augment_report.json` (how many rewrites were kept and why the others were rejected).
+
 Because it takes hours, run it so that it survives a closed terminal:
 
 ```bash
@@ -117,17 +122,22 @@ nohup env GPUS=0 bash run_all.sh > logs/run_all.log 2>&1 &
 
 What it does, in order:
 
-1. builds the 7,000-input dataset (CPU, ~30 s) and **stops if any data check fails**
+1. builds the 20,000-input dataset (CPU, ~4 min), rewords about half of it with an LLM (GPU, step 1b, ~1 hour,
+   estimate), and **stops if any data check fails**
    (`07_meta_eval`: gold 100% / negatives 100%; `08_audit_dataset`: distribution, leakage, invariants);
-2. generates the baseline answers (zero-shot Qwen3-4B) for the 2,083 test inputs;
+2. generates the baseline answers (zero-shot Qwen3-4B) for the ~6,000 test inputs;
 3. trains the LoRA adapter on the train split (keeps the checkpoint with the best eval loss);
 4. generates answers with the adapter on the **same** test inputs and evaluates both runs;
-5. (DPO=1) trains DPO on 3,000 (gold, wrong) pairs from valid inputs and evaluates it;
+5. (DPO=1) trains DPO on 3,000 (gold, wrong) pairs, balanced per error type (invalid inputs included), beta 0.3, and evaluates it;
 6. writes the comparison.
 
 Options: `PROFILE=16` forces a memory profile (80 / 40 / 24 / 16 / 12); `SKIP_DATA=1` reuses `data/`;
 `MODEL=...` changes the base model; `JUDGE_MODEL=google/gemma-3-27b-it` uses a stronger judge
 (needs ~55 GB free on the generation GPU, e.g. an A100 80GB; keep the judge outside the Qwen family).
+
+**Resuming.** If the run stops part-way, run the same command again with `SKIP_DATA=1`: every stage whose output
+already exists (predictions, adapters, metrics.json) is skipped. `FRESH=1` starts from scratch. The judge uses vLLM's
+Triton attention (`KITCHEN_ATTENTION_BACKEND=TRITON_ATTN`), because FlashInfer kernels need a matching `nvcc`.
 
 Rough times (assumptions, not measured):
 
@@ -147,7 +157,8 @@ or take them from the table in §6.
 
 ```bash
 # data + checks (CPU)
-python scripts/01_build_dataset.py --n 7000
+python scripts/01_build_dataset.py --n 20000
+CUDA_VISIBLE_DEVICES=0 python scripts/01b_llm_augment.py --data data     # GPU, ~1 hour (estimate)
 python scripts/07_meta_eval.py --data data/all.jsonl --out outputs/meta_eval.json
 python scripts/08_audit_dataset.py
 python scripts/09_kb_report.py
@@ -174,7 +185,7 @@ python scripts/03_evaluate.py --run outputs/sft <JUDGE_FLAGS>
 python scripts/07_meta_eval.py --data data/test.jsonl --judge_model google/gemma-3-12b-it   # is the judge reliable?
 
 # optional: DPO
-python scripts/05_train_dpo.py --sft_adapter checkpoints/sft --out checkpoints/dpo --max_pairs 3000 --valid_only <TRAIN_FLAGS with --batch_size 1 --grad_accum 16>
+python scripts/05_train_dpo.py --sft_adapter checkpoints/sft --out checkpoints/dpo --max_pairs 3000 <TRAIN_FLAGS with --batch_size 1 --grad_accum 16>
 python scripts/02_generate.py --model checkpoints/dpo/merged_sft --adapter checkpoints/dpo --out outputs/dpo <GEN_FLAGS>
 python scripts/03_evaluate.py --run outputs/dpo
 python scripts/06_compare.py --runs baseline=outputs/baseline sft=outputs/sft dpo=outputs/dpo

@@ -1,0 +1,2600 @@
+[
+ {
+  "family": "Oyakodon",
+  "aliases": [
+   "oyakodon",
+   "japanese chicken and egg rice bowl"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 20,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "japanese"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    300,
+    "sub",
+    "chicken"
+   ],
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "sub",
+    "onion"
+   ],
+   [
+    "soy sauce",
+    30,
+    "req"
+   ],
+   [
+    "mirin",
+    30,
+    "req"
+   ],
+   [
+    "sugar",
+    10,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "rice",
+    200,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "spring onions",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cook the {rice}.",
+   "Simmer the sliced {onions} with the {soy sauce}, the {mirin}, the {sugar} and 100 ml water for 5 minutes.",
+   "Add the {chicken thighs} in bite-size pieces and simmer for 8 minutes until cooked through.",
+   "Pour the beaten {eggs} over, cover and cook for 2 minutes until just set.",
+   "Slide it over the {rice} in bowls.",
+   [
+    "Top with sliced {spring onions}.",
+    "spring onions"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Oyakodon",
+    "aliases": [
+     "chicken oyakodon",
+     "oyako don"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Okonomiyaki",
+  "aliases": [
+   "okonomiyaki",
+   "japanese savory pancake",
+   "japanese cabbage pancake"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 20,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "japanese"
+  },
+  "base": [
+   [
+    "cabbage",
+    300,
+    "req"
+   ],
+   [
+    "all-purpose flour",
+    120,
+    "sub",
+    "flour"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "spring onions",
+    2,
+    "sub",
+    "onion"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "mayonnaise",
+    30,
+    "opt"
+   ],
+   [
+    "ketchup",
+    30,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Whisk the {all-purpose flour} with the {eggs} and 120 ml water.",
+   "Fold in the shredded {cabbage} and the sliced {spring onions}.",
+   "FILL",
+   "Heat the {vegetable oil} in a pan, add the batter as a thick round and cook for 5 minutes per side.",
+   [
+    "Drizzle with the {ketchup}.",
+    "ketchup"
+   ],
+   [
+    "Drizzle with the {mayonnaise}.",
+    "mayonnaise"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Bacon Okonomiyaki",
+    "aliases": [
+     "okonomiyaki with bacon",
+     "pork okonomiyaki"
+    ],
+    "extra": [
+     [
+      "bacon",
+      100,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Lay the {bacon} on top before turning."
+    }
+   },
+   {
+    "name": "Shrimp Okonomiyaki",
+    "aliases": [
+     "seafood okonomiyaki",
+     "prawn okonomiyaki"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      150,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Stir the chopped {shrimp} into the batter."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Onigiri",
+  "aliases": [
+   "onigiri",
+   "japanese rice balls",
+   "rice balls"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 40,
+   "taste": "savory",
+   "meals": [
+    "snack",
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "japanese"
+  },
+  "base": [
+   [
+    "rice",
+    200,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "nori sheets",
+    4,
+    "req"
+   ],
+   [
+    "sesame seeds",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cook the {rice} and let it cool a little.",
+   "FILL",
+   "With wet hands, shape the {rice} into 4 triangles around the filling.",
+   "Press a strip of the {nori sheets} around each one.",
+   [
+    "Sprinkle with the {sesame seeds}.",
+    "sesame seeds"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Tuna Mayo Onigiri",
+    "aliases": [
+     "tuna onigiri",
+     "tuna mayo rice balls"
+    ],
+    "extra": [
+     [
+      "canned tuna",
+      1,
+      "req"
+     ],
+     [
+      "mayonnaise",
+      30,
+      "sub",
+      "creamy_tuna_binder"
+     ]
+    ],
+    "fill": {
+     "FILL": "Mix the drained {canned tuna} with the {mayonnaise}."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Yakitori",
+  "aliases": [
+   "yakitori",
+   "japanese chicken skewers"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 20,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "snack"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "japanese"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    400,
+    "sub",
+    "chicken"
+   ],
+   [
+    "spring onions",
+    4,
+    "req"
+   ],
+   [
+    "soy sauce",
+    40,
+    "req"
+   ],
+   [
+    "mirin",
+    40,
+    "req"
+   ],
+   [
+    "sugar",
+    10,
+    "sub",
+    "dry_sugar"
+   ]
+  ],
+  "steps": [
+   "Simmer the {soy sauce}, the {mirin} and the {sugar} for 5 minutes until syrupy.",
+   "Thread the {chicken thighs} pieces and the {spring onions} pieces onto skewers.",
+   "Grill over high heat for 10 minutes, turning and brushing with the sauce."
+  ],
+  "variants": [
+   {
+    "name": "Yakitori",
+    "aliases": [
+     "chicken yakitori",
+     "negima"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Tamagoyaki",
+  "aliases": [
+   "tamagoyaki",
+   "japanese rolled omelette"
+  ],
+  "defaults": {
+   "servings": 1,
+   "active": 15,
+   "total": 15,
+   "taste": "savory",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "japanese"
+  },
+  "base": [
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "sugar",
+    5,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "soy sauce",
+    5,
+    "req"
+   ],
+   [
+    "mirin",
+    10,
+    "opt"
+   ],
+   [
+    "vegetable oil",
+    5,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Beat the {eggs} with the {sugar} and the {soy sauce}.",
+   [
+    "Stir in the {mirin}.",
+    "mirin"
+   ],
+   "Heat the {vegetable oil} in a small pan and pour in a thin layer of egg.",
+   "Roll it up when just set, push it to one side and add another layer; repeat until all the egg is used.",
+   "Slice and serve."
+  ],
+  "variants": [
+   {
+    "name": "Tamagoyaki",
+    "aliases": [
+     "sweet japanese omelette"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Bibimbap",
+  "aliases": [
+   "bibimbap",
+   "korean rice bowl"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 30,
+   "total": 40,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "korean"
+  },
+  "base": [
+   [
+    "rice",
+    200,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "spinach",
+    100,
+    "sub",
+    "leafy_greens"
+   ],
+   [
+    "carrots",
+    1,
+    "req"
+   ],
+   [
+    "bean sprouts",
+    100,
+    "req"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "gochujang",
+    30,
+    "req"
+   ],
+   [
+    "sesame oil",
+    10,
+    "req"
+   ],
+   [
+    "sesame seeds",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cook the {rice}.",
+   "Wilt the {spinach} and the {bean sprouts} in boiling water for 1 minute, drain and toss with half the {sesame oil}.",
+   "Cut the {carrots} into thin strips.",
+   "FILL",
+   "Fry the {eggs} sunny side up.",
+   "Put the {rice} in bowls and arrange everything on top with a fried egg.",
+   "Serve with the {gochujang} and the rest of the {sesame oil}.",
+   [
+    "Sprinkle with the {sesame seeds}.",
+    "sesame seeds"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Beef Bibimbap",
+    "aliases": [
+     "bibimbap with beef"
+    ],
+    "extra": [
+     [
+      "ground beef",
+      200,
+      "req"
+     ],
+     [
+      "soy sauce",
+      15,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the {ground beef} with the {soy sauce} for 6 minutes."
+    }
+   },
+   {
+    "name": "Tofu Bibimbap",
+    "aliases": [
+     "vegetarian bibimbap"
+    ],
+    "extra": [
+     [
+      "tofu",
+      200,
+      "req"
+     ],
+     [
+      "soy sauce",
+      15,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the cubed {tofu} with the {soy sauce} until golden."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Bulgogi",
+  "aliases": [
+   "bulgogi",
+   "korean bbq beef"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 20,
+   "total": 50,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "korean"
+  },
+  "base": [
+   [
+    "beef steak",
+    450,
+    "req"
+   ],
+   [
+    "soy sauce",
+    45,
+    "req"
+   ],
+   [
+    "sugar",
+    20,
+    "sub",
+    "any_sweetener"
+   ],
+   [
+    "garlic",
+    3,
+    "req"
+   ],
+   [
+    "sesame oil",
+    15,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "sub",
+    "onion"
+   ],
+   [
+    "sesame seeds",
+    5,
+    "opt"
+   ],
+   [
+    "rice",
+    200,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Slice the {beef steak} very thinly.",
+   "Mix the {soy sauce}, the {sugar}, the crushed {garlic} and the {sesame oil} and marinate the {beef steak} for 30 minutes.",
+   [
+    "Cook the {rice}.",
+    "rice"
+   ],
+   "FILL",
+   [
+    "Sprinkle with the {sesame seeds}.",
+    "sesame seeds"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Beef Bulgogi",
+    "aliases": [
+     "pan fried bulgogi"
+    ],
+    "fill": {
+     "FILL": "Stir-fry the {beef steak} with the sliced {onions} over high heat for 5 minutes."
+    }
+   },
+   {
+    "name": "Grilled Bulgogi",
+    "aliases": [
+     "bbq bulgogi",
+     "grilled korean beef"
+    ],
+    "method": "grill",
+    "fill": {
+     "FILL": "Grill the {beef steak} with the sliced {onions} over high heat for 4 minutes, turning once."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Kimchi Pancake",
+  "aliases": [
+   "kimchi pancake",
+   "kimchijeon"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 20,
+   "taste": "savory",
+   "meals": [
+    "snack",
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "korean"
+  },
+  "base": [
+   [
+    "kimchi",
+    200,
+    "req"
+   ],
+   [
+    "all-purpose flour",
+    100,
+    "sub",
+    "flour"
+   ],
+   [
+    "spring onions",
+    2,
+    "sub",
+    "onion"
+   ],
+   [
+    "vegetable oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "soy sauce",
+    15,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Mix the chopped {kimchi}, the {all-purpose flour}, the sliced {spring onions} and 120 ml water into a batter.",
+   "Heat the {vegetable oil} in a pan and spread the batter thinly.",
+   "Fry for 4 minutes per side until crisp.",
+   [
+    "Serve with the {soy sauce} for dipping.",
+    "soy sauce"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Kimchi Pancake",
+    "aliases": [
+     "korean kimchi pancake"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Thai Basil Stir-Fry",
+  "aliases": [
+   "pad kra pao",
+   "thai basil stir fry",
+   "holy basil stir fry"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 15,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "thai"
+  },
+  "base": [
+   [
+    "garlic",
+    4,
+    "req"
+   ],
+   [
+    "chili peppers",
+    2,
+    "sub",
+    "chili"
+   ],
+   [
+    "soy sauce",
+    15,
+    "req"
+   ],
+   [
+    "fish sauce",
+    15,
+    "req"
+   ],
+   [
+    "sugar",
+    5,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "basil",
+    20,
+    "sub",
+    "soft_herb"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "cooked rice",
+    400,
+    "opt"
+   ],
+   [
+    "eggs",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {garlic} and {chili peppers} in the {vegetable oil} for 30 seconds.",
+   "FILL",
+   "Add the {soy sauce}, the {fish sauce} and the {sugar} and stir-fry for 2 minutes.",
+   "Stir in the {basil} until wilted.",
+   [
+    "Serve over the {cooked rice}.",
+    "cooked rice"
+   ],
+   [
+    "Top with fried {eggs}.",
+    "eggs"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Thai Basil Chicken",
+    "aliases": [
+     "pad kra pao gai",
+     "basil chicken"
+    ],
+    "extra": [
+     [
+      "chicken breast",
+      300,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the chopped {chicken breast} and stir-fry for 5 minutes."
+    }
+   },
+   {
+    "name": "Thai Basil Pork",
+    "aliases": [
+     "pad kra pao moo",
+     "basil pork"
+    ],
+    "extra": [
+     [
+      "ground pork",
+      300,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {ground pork} and stir-fry for 5 minutes, breaking it up."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Tom Kha",
+  "aliases": [
+   "tom kha",
+   "thai coconut soup"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 15,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "thai"
+  },
+  "base": [
+   [
+    "coconut milk",
+    400,
+    "req"
+   ],
+   [
+    "chicken stock",
+    400,
+    "sub",
+    "stock"
+   ],
+   [
+    "mushrooms",
+    150,
+    "req"
+   ],
+   [
+    "ginger",
+    20,
+    "req"
+   ],
+   [
+    "limes",
+    1,
+    "sub",
+    "citrus"
+   ],
+   [
+    "fish sauce",
+    20,
+    "req"
+   ],
+   [
+    "chili peppers",
+    1,
+    "opt"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Bring the {coconut milk} and the {chicken stock} to a simmer with the sliced {ginger}.",
+   "FILL",
+   "Add the sliced {mushrooms} and simmer for 5 minutes.",
+   "Stir in the {fish sauce} and the juice of the {limes}.",
+   [
+    "Add the sliced {chili peppers}.",
+    "chili peppers"
+   ],
+   [
+    "Top with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Tom Kha Gai",
+    "aliases": [
+     "thai coconut chicken soup",
+     "tom kha kai"
+    ],
+    "extra": [
+     [
+      "chicken breast",
+      250,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the thinly sliced {chicken breast} and simmer for 8 minutes."
+    }
+   },
+   {
+    "name": "Tofu Tom Kha",
+    "aliases": [
+     "tofu coconut soup"
+    ],
+    "extra": [
+     [
+      "tofu",
+      250,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the cubed {tofu}."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Mango Sticky Rice",
+  "aliases": [
+   "mango sticky rice",
+   "khao niao mamuang"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 45,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "thai"
+  },
+  "base": [
+   [
+    "rice",
+    150,
+    "req"
+   ],
+   [
+    "coconut milk",
+    250,
+    "req"
+   ],
+   [
+    "sugar",
+    40,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "mangoes",
+    1,
+    "req"
+   ],
+   [
+    "sesame seeds",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Soak the {rice} for 20 minutes, then simmer it in 250 ml water for 15 minutes until soft.",
+   "Warm the {coconut milk} with the {sugar} and stir most of it into the rice.",
+   "Slice the {mangoes} and serve with the rice.",
+   "Spoon over the rest of the sauce.",
+   [
+    "Sprinkle with the {sesame seeds}.",
+    "sesame seeds"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Mango Sticky Rice",
+    "aliases": [
+     "thai mango rice"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Fresh Spring Rolls",
+  "aliases": [
+   "fresh spring rolls",
+   "summer rolls",
+   "goi cuon",
+   "rice paper rolls"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 30,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "snack"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "vietnamese"
+  },
+  "base": [
+   [
+    "rice paper",
+    8,
+    "req"
+   ],
+   [
+    "rice noodles",
+    100,
+    "req"
+   ],
+   [
+    "lettuce",
+    1,
+    "req"
+   ],
+   [
+    "carrots",
+    1,
+    "req"
+   ],
+   [
+    "cucumbers",
+    1,
+    "req"
+   ],
+   [
+    "mint",
+    10,
+    "sub",
+    "soft_herb"
+   ],
+   [
+    "peanut butter",
+    30,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Soak the {rice noodles} in boiling water for 5 minutes and drain.",
+   "FILL",
+   "Cut the {carrots} and the {cucumbers} into thin sticks.",
+   "Dip each sheet of the {rice paper} in warm water for a few seconds.",
+   "Fill with the {lettuce}, the noodles, the vegetables, the {mint} and the filling, and roll up tightly.",
+   [
+    "Thin the {peanut butter} with a little hot water for dipping.",
+    "peanut butter"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Shrimp Spring Rolls",
+    "aliases": [
+     "prawn summer rolls",
+     "shrimp rice paper rolls"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      200,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Boil the {shrimp} for 2 minutes and halve them."
+    }
+   },
+   {
+    "name": "Tofu Spring Rolls",
+    "aliases": [
+     "vegetarian summer rolls",
+     "tofu rice paper rolls"
+    ],
+    "extra": [
+     [
+      "tofu",
+      200,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the {tofu} in strips until golden."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Banh Mi",
+  "aliases": [
+   "banh mi",
+   "vietnamese sandwich"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 25,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "vietnamese"
+  },
+  "base": [
+   [
+    "bread",
+    2,
+    "req"
+   ],
+   [
+    "carrots",
+    1,
+    "req"
+   ],
+   [
+    "cucumbers",
+    1,
+    "req"
+   ],
+   [
+    "white vinegar",
+    30,
+    "sub",
+    "salad_acid"
+   ],
+   [
+    "sugar",
+    10,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "mayonnaise",
+    30,
+    "req"
+   ],
+   [
+    "cilantro",
+    10,
+    "sub",
+    "soft_herb"
+   ],
+   [
+    "chili peppers",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Shred the {carrots} and toss with the {white vinegar} and the {sugar}; leave for 10 minutes.",
+   "FILL",
+   "Split the {bread} and spread with the {mayonnaise}.",
+   "Fill with the filling, the pickled carrots, the sliced {cucumbers} and the {cilantro}.",
+   [
+    "Add the sliced {chili peppers}.",
+    "chili peppers"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Pork Banh Mi",
+    "aliases": [
+     "banh mi thit"
+    ],
+    "extra": [
+     [
+      "ground pork",
+      250,
+      "req"
+     ],
+     [
+      "soy sauce",
+      15,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the {ground pork} with the {soy sauce} for 6 minutes."
+    }
+   },
+   {
+    "name": "Tofu Banh Mi",
+    "aliases": [
+     "vegetarian banh mi"
+    ],
+    "extra": [
+     [
+      "tofu",
+      250,
+      "req"
+     ],
+     [
+      "soy sauce",
+      15,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the sliced {tofu} with the {soy sauce} until golden."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Pho",
+  "aliases": [
+   "pho",
+   "vietnamese noodle soup"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 20,
+   "total": 60,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "vietnamese"
+  },
+  "base": [
+   [
+    "chicken stock",
+    1500,
+    "sub",
+    "stock"
+   ],
+   [
+    "rice noodles",
+    250,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "sub",
+    "onion"
+   ],
+   [
+    "ginger",
+    30,
+    "req"
+   ],
+   [
+    "fish sauce",
+    30,
+    "req"
+   ],
+   [
+    "ground cinnamon",
+    2,
+    "opt"
+   ],
+   [
+    "bean sprouts",
+    100,
+    "opt"
+   ],
+   [
+    "limes",
+    1,
+    "opt"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Char the halved {onions} and the sliced {ginger} in a dry pot for 5 minutes.",
+   "Add the {chicken stock} and simmer for 30 minutes.",
+   [
+    "Add the {ground cinnamon}.",
+    "ground cinnamon"
+   ],
+   "FILL",
+   "Season with the {fish sauce}.",
+   "Soak the {rice noodles} in boiling water for 5 minutes and drain into bowls.",
+   "Ladle the hot broth over.",
+   [
+    "Top with the {bean sprouts}.",
+    "bean sprouts"
+   ],
+   [
+    "Serve with wedges of the {limes}.",
+    "limes"
+   ],
+   [
+    "Scatter over the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Chicken Pho",
+    "aliases": [
+     "pho ga"
+    ],
+    "extra": [
+     [
+      "chicken breast",
+      300,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Poach the {chicken breast} in the broth for 15 minutes, then shred it."
+    }
+   },
+   {
+    "name": "Beef Pho",
+    "aliases": [
+     "pho bo"
+    ],
+    "extra": [
+     [
+      "beef steak",
+      250,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Slice the {beef steak} paper-thin; the hot broth cooks it in the bowl."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Souvlaki",
+  "aliases": [
+   "souvlaki",
+   "greek skewers"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 25,
+   "total": 70,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "greek"
+  },
+  "base": [
+   [
+    "chicken breast",
+    500,
+    "sub",
+    "chicken"
+   ],
+   [
+    "lemons",
+    1,
+    "sub",
+    "citrus"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried oregano",
+    3,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "pita bread",
+    3,
+    "opt"
+   ],
+   [
+    "plain yogurt",
+    100,
+    "opt"
+   ],
+   [
+    "tomatoes",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cut the {chicken breast} into cubes.",
+   "Marinate it with the {olive oil}, the juice of the {lemons}, the {dried oregano} and the crushed {garlic} for 30 minutes.",
+   "Thread onto skewers.",
+   "FILL",
+   [
+    "Warm the {pita bread}.",
+    "pita bread"
+   ],
+   [
+    "Serve with the {plain yogurt}.",
+    "plain yogurt"
+   ],
+   [
+    "Add sliced {tomatoes}.",
+    "tomatoes"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Chicken Souvlaki",
+    "aliases": [
+     "grilled chicken souvlaki"
+    ],
+    "fill": {
+     "FILL": "Grill for 12 minutes, turning, until cooked through."
+    }
+   },
+   {
+    "name": "Air Fryer Souvlaki",
+    "aliases": [
+     "air fryer chicken souvlaki"
+    ],
+    "method": "air_fryer",
+    "fill": {
+     "FILL": "Air-fry at 200C for 12 minutes, turning once."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Greek Lemon Potatoes",
+  "aliases": [
+   "greek lemon potatoes",
+   "lemon potatoes"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 75,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "greek"
+  },
+  "base": [
+   [
+    "potatoes",
+    6,
+    "req"
+   ],
+   [
+    "lemons",
+    2,
+    "sub",
+    "citrus"
+   ],
+   [
+    "olive oil",
+    60,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "garlic",
+    3,
+    "req"
+   ],
+   [
+    "dried oregano",
+    3,
+    "req"
+   ],
+   [
+    "chicken stock",
+    200,
+    "sub",
+    "stock"
+   ]
+  ],
+  "steps": [
+   "Cut the {potatoes} into wedges and put them in a baking dish.",
+   "Pour over the {olive oil}, the juice of the {lemons}, the {chicken stock}, the crushed {garlic} and the {dried oregano}.",
+   "Bake at 200C for 1 hour, turning once, until golden."
+  ],
+  "variants": [
+   {
+    "name": "Greek Lemon Potatoes",
+    "aliases": [
+     "patates lemonates"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Greek Baked Beans",
+  "aliases": [
+   "gigantes",
+   "greek baked beans",
+   "gigantes plaki"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 70,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "greek"
+  },
+  "base": [
+   [
+    "white beans",
+    2,
+    "sub",
+    "canned_beans"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "dried oregano",
+    2,
+    "req"
+   ],
+   [
+    "olive oil",
+    40,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "feta cheese",
+    100,
+    "opt"
+   ],
+   [
+    "parsley",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions} and {garlic} in the {olive oil} for 5 minutes.",
+   "Add the {canned tomatoes} and the {dried oregano}.",
+   "Stir in the drained {white beans} and pour into a baking dish.",
+   [
+    "Crumble the {feta cheese} on top.",
+    "feta cheese"
+   ],
+   "Bake at 180C for 45 minutes.",
+   [
+    "Scatter over the {parsley}.",
+    "parsley"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Greek Baked Beans",
+    "aliases": [
+     "baked giant beans"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Gazpacho",
+  "aliases": [
+   "gazpacho",
+   "cold tomato soup"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 135,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "side"
+   ],
+   "method": "no_cook",
+   "scalable": true,
+   "cuisine": "spanish",
+   "passive": "about 2 hours in the fridge"
+  },
+  "base": [
+   [
+    "tomatoes",
+    8,
+    "sub",
+    "fresh_tomato"
+   ],
+   [
+    "cucumbers",
+    1,
+    "req"
+   ],
+   [
+    "bell peppers",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    1,
+    "req"
+   ],
+   [
+    "olive oil",
+    50,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "white vinegar",
+    20,
+    "sub",
+    "salad_acid"
+   ],
+   [
+    "bread",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Chop the {tomatoes}, the {cucumbers} and the {bell peppers}.",
+   [
+    "Soak the {bread} in water and squeeze it out.",
+    "bread"
+   ],
+   "Blend everything with the {garlic}, the {olive oil} and the {white vinegar} until smooth.",
+   "Chill for 2 hours before serving."
+  ],
+  "variants": [
+   {
+    "name": "Gazpacho",
+    "aliases": [
+     "andalusian gazpacho"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Chorizo Chickpea Stew",
+  "aliases": [
+   "chorizo and chickpea stew",
+   "chorizo stew"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 15,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "spanish"
+  },
+  "base": [
+   [
+    "chorizo",
+    200,
+    "req"
+   ],
+   [
+    "canned chickpeas",
+    2,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "paprika",
+    5,
+    "req"
+   ],
+   [
+    "spinach",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the sliced {chorizo} for 3 minutes until crisp at the edges.",
+   "Add the chopped {onions} and cook for 5 minutes.",
+   "Stir in the {paprika}, the {canned tomatoes} and the drained {canned chickpeas}.",
+   "Simmer for 15 minutes.",
+   [
+    "Stir in the {spinach} until wilted.",
+    "spinach"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Chorizo Chickpea Stew",
+    "aliases": [
+     "spanish chickpea stew"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Patatas Bravas",
+  "aliases": [
+   "patatas bravas",
+   "spicy potatoes"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 15,
+   "total": 50,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "spanish"
+  },
+  "base": [
+   [
+    "potatoes",
+    5,
+    "req"
+   ],
+   [
+    "olive oil",
+    40,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "paprika",
+    5,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    200,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "chili flakes",
+    2,
+    "sub",
+    "chili"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ]
+  ],
+  "steps": [
+   "Cut the {potatoes} into cubes and toss with half the {olive oil}.",
+   "FILL",
+   "Fry the crushed {garlic} in the rest of the oil, add the {paprika}, the {chili flakes} and the {canned tomatoes} and simmer for 10 minutes.",
+   "Pour the sauce over the potatoes."
+  ],
+  "variants": [
+   {
+    "name": "Patatas Bravas",
+    "aliases": [
+     "oven patatas bravas"
+    ],
+    "fill": {
+     "FILL": "Roast at 220C for 35 minutes until crisp."
+    }
+   },
+   {
+    "name": "Air Fryer Patatas Bravas",
+    "aliases": [
+     "air fryer bravas"
+    ],
+    "method": "air_fryer",
+    "total": 40,
+    "fill": {
+     "FILL": "Air-fry at 200C for 20 minutes, shaking twice."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Quiche",
+  "aliases": [
+   "quiche"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 30,
+   "total": 95,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "breakfast"
+   ],
+   "method": "oven",
+   "scalable": false,
+   "cuisine": "french"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    200,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    100,
+    "req"
+   ],
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "heavy cream",
+    200,
+    "req"
+   ],
+   [
+    "cheddar cheese",
+    100,
+    "sub",
+    "melting_cheese"
+   ],
+   [
+    "ground nutmeg",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Rub the {butter} into the {all-purpose flour}, add 3 tablespoons of cold water and form a dough.",
+   "Roll it out, line a tart tin and chill for 15 minutes.",
+   "Bake the empty case at 190C for 15 minutes.",
+   "FILL",
+   "Whisk the {eggs} with the {heavy cream} and the grated {cheddar cheese}.",
+   [
+    "Add the {ground nutmeg}.",
+    "ground nutmeg"
+   ],
+   "Pour into the case and bake for 35 minutes until set."
+  ],
+  "variants": [
+   {
+    "name": "Quiche Lorraine",
+    "aliases": [
+     "bacon quiche"
+    ],
+    "extra": [
+     [
+      "bacon",
+      150,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Fry the chopped {bacon} and scatter it over the base."
+    }
+   },
+   {
+    "name": "Spinach Quiche",
+    "aliases": [
+     "spinach and cheese quiche",
+     "vegetarian quiche"
+    ],
+    "extra": [
+     [
+      "spinach",
+      150,
+      "sub",
+      "leafy_greens"
+     ]
+    ],
+    "fill": {
+     "FILL": "Wilt the {spinach}, squeeze it dry and scatter it over the base."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Croque Monsieur",
+  "aliases": [
+   "croque monsieur",
+   "french ham and cheese sandwich"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "breakfast"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "french"
+  },
+  "base": [
+   [
+    "bread",
+    4,
+    "req"
+   ],
+   [
+    "ham",
+    100,
+    "req"
+   ],
+   [
+    "gouda",
+    100,
+    "sub",
+    "melting_cheese"
+   ],
+   [
+    "butter",
+    30,
+    "req"
+   ],
+   [
+    "milk",
+    150,
+    "sub",
+    "milk"
+   ],
+   [
+    "all-purpose flour",
+    15,
+    "sub",
+    "flour"
+   ]
+  ],
+  "steps": [
+   "Melt the {butter}, stir in the {all-purpose flour}, then whisk in the {milk} and cook until thick.",
+   "Make 2 sandwiches with the {bread}, the {ham} and half of the {gouda}.",
+   "Spread the sauce on top and cover with the rest of the {gouda}.",
+   "FILL",
+   "Bake at 200C for 10 minutes until bubbling."
+  ],
+  "variants": [
+   {
+    "name": "Croque Monsieur",
+    "aliases": [
+     "classic croque monsieur"
+    ],
+    "fill": {
+     "FILL": "Put them on a baking tray."
+    }
+   },
+   {
+    "name": "Croque Madame",
+    "aliases": [
+     "croque madame"
+    ],
+    "extra": [
+     [
+      "eggs",
+      2,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Put them on a baking tray; fry the {eggs} to put on top after baking."
+    }
+   }
+  ]
+ },
+ {
+  "family": "French Onion Soup",
+  "aliases": [
+   "french onion soup",
+   "onion soup",
+   "soupe a l'oignon"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 80,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "french"
+  },
+  "base": [
+   [
+    "onions",
+    5,
+    "req"
+   ],
+   [
+    "butter",
+    40,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "chicken stock",
+    1200,
+    "sub",
+    "stock"
+   ],
+   [
+    "white wine",
+    100,
+    "opt"
+   ],
+   [
+    "bread",
+    4,
+    "req"
+   ],
+   [
+    "gouda",
+    120,
+    "sub",
+    "melting_cheese"
+   ],
+   [
+    "dried thyme",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cook the sliced {onions} in the {butter} over low heat for 40 minutes until deep brown.",
+   [
+    "Add the {white wine}.",
+    "white wine"
+   ],
+   "Add the {chicken stock} and simmer for 20 minutes.",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   "Ladle into ovenproof bowls, float the toasted {bread} on top and cover with the {gouda}.",
+   "Bake at 220C for 10 minutes until the cheese bubbles."
+  ],
+  "variants": [
+   {
+    "name": "French Onion Soup",
+    "aliases": [
+     "gratinated onion soup"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Jollof Rice",
+  "aliases": [
+   "jollof rice",
+   "jollof"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 60,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "african"
+  },
+  "base": [
+   [
+    "rice",
+    300,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "tomato paste",
+    30,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "bell peppers",
+    1,
+    "req"
+   ],
+   [
+    "chili peppers",
+    1,
+    "sub",
+    "chili"
+   ],
+   [
+    "chicken stock",
+    500,
+    "sub",
+    "stock"
+   ],
+   [
+    "curry powder",
+    5,
+    "sub",
+    "curry_spice"
+   ],
+   [
+    "dried thyme",
+    2,
+    "opt"
+   ],
+   [
+    "vegetable oil",
+    40,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Blend the {canned tomatoes}, the {bell peppers}, the {chili peppers} and half the {onions}.",
+   "Fry the rest of the chopped {onions} in the {vegetable oil}, add the {tomato paste} and cook for 3 minutes.",
+   "Add the blended sauce, the {curry powder} and simmer for 10 minutes.",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   "Stir in the {rice} and the {chicken stock}, cover and cook gently for 30 minutes until tender."
+  ],
+  "variants": [
+   {
+    "name": "Jollof Rice",
+    "aliases": [
+     "nigerian jollof",
+     "ghana jollof"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Ethiopian Lentil Stew",
+  "aliases": [
+   "misir wat",
+   "ethiopian lentil stew",
+   "misir wot"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 45,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "african"
+  },
+  "base": [
+   [
+    "red lentils",
+    250,
+    "req"
+   ],
+   [
+    "onions",
+    2,
+    "req"
+   ],
+   [
+    "garlic",
+    3,
+    "req"
+   ],
+   [
+    "ginger",
+    15,
+    "req"
+   ],
+   [
+    "berbere spice",
+    15,
+    "req"
+   ],
+   [
+    "tomato paste",
+    30,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    40,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Cook the finely chopped {onions} in the {vegetable oil} for 10 minutes.",
+   "Add the {garlic}, the {ginger} and the {berbere spice} and cook for 1 minute.",
+   "Stir in the {tomato paste}, the rinsed {red lentils} and 800 ml water.",
+   "Simmer for 25 minutes, stirring, until thick."
+  ],
+  "variants": [
+   {
+    "name": "Misir Wat",
+    "aliases": [
+     "spicy ethiopian lentils"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Peanut Stew",
+  "aliases": [
+   "peanut stew",
+   "maafe",
+   "groundnut stew"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 50,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "african"
+  },
+  "base": [
+   [
+    "peanut butter",
+    100,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "ginger",
+    15,
+    "req"
+   ],
+   [
+    "vegetable stock",
+    600,
+    "sub",
+    "stock"
+   ],
+   [
+    "chili peppers",
+    1,
+    "opt"
+   ],
+   [
+    "rice",
+    200,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions}, {garlic} and {ginger} for 5 minutes.",
+   "FILL",
+   "Add the {canned tomatoes}, the {vegetable stock} and the {peanut butter} and stir until smooth.",
+   [
+    "Add the chopped {chili peppers}.",
+    "chili peppers"
+   ],
+   "Simmer for 25 minutes.",
+   [
+    "Boil the {rice} and serve it alongside.",
+    "rice"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Chicken Peanut Stew",
+    "aliases": [
+     "chicken maafe"
+    ],
+    "extra": [
+     [
+      "chicken thighs",
+      500,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {chicken thighs} in pieces and brown them."
+    }
+   },
+   {
+    "name": "Sweet Potato Peanut Stew",
+    "aliases": [
+     "sweet potato maafe"
+    ],
+    "extra": [
+     [
+      "sweet potatoes",
+      2,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the cubed {sweet potatoes}."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Jerk Chicken",
+  "aliases": [
+   "jerk chicken",
+   "jamaican jerk chicken"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 105,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "caribbean"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    800,
+    "sub",
+    "chicken"
+   ],
+   [
+    "jerk seasoning",
+    40,
+    "req"
+   ],
+   [
+    "limes",
+    2,
+    "sub",
+    "citrus"
+   ],
+   [
+    "spring onions",
+    3,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Mix the {jerk seasoning}, the juice of the {limes}, the chopped {spring onions} and the {vegetable oil}.",
+   "Rub it over the {chicken thighs} and marinate for 1 hour.",
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Grilled Jerk Chicken",
+    "aliases": [
+     "bbq jerk chicken"
+    ],
+    "fill": {
+     "FILL": "Grill over medium heat for 25 minutes, turning, until charred and cooked through."
+    }
+   },
+   {
+    "name": "Oven Jerk Chicken",
+    "aliases": [
+     "baked jerk chicken"
+    ],
+    "method": "oven",
+    "fill": {
+     "FILL": "Bake at 200C for 35 minutes until cooked through."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Rice and Peas",
+  "aliases": [
+   "rice and peas",
+   "jamaican rice and peas"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 10,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "caribbean"
+  },
+  "base": [
+   [
+    "rice",
+    250,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "kidney beans",
+    1,
+    "sub",
+    "canned_beans"
+   ],
+   [
+    "coconut milk",
+    400,
+    "req"
+   ],
+   [
+    "spring onions",
+    2,
+    "sub",
+    "onion"
+   ],
+   [
+    "dried thyme",
+    2,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Put the {coconut milk}, 250 ml water, the drained {kidney beans}, the {spring onions} and the {dried thyme} in a pot.",
+   [
+    "Add the crushed {garlic}.",
+    "garlic"
+   ],
+   "Bring to a boil and stir in the {rice}.",
+   "Cover and cook gently for 20 minutes until the liquid is absorbed."
+  ],
+  "variants": [
+   {
+    "name": "Rice and Peas",
+    "aliases": [
+     "coconut rice and beans"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Fried Plantains",
+  "aliases": [
+   "fried plantains",
+   "plantains",
+   "tostones",
+   "maduros"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 15,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "snack"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "caribbean"
+  },
+  "base": [
+   [
+    "plantains",
+    2,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    60,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Peel the {plantains} and slice them on the diagonal.",
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Fried Plantains",
+    "aliases": [
+     "pan fried plantains"
+    ],
+    "fill": {
+     "FILL": "Fry them in the hot {vegetable oil} for 3 minutes per side until golden."
+    }
+   },
+   {
+    "name": "Air Fryer Plantains",
+    "aliases": [
+     "air fried plantains"
+    ],
+    "method": "air_fryer",
+    "total": 20,
+    "base": [
+     [
+      "plantains",
+      2,
+      "req"
+     ],
+     [
+      "vegetable oil",
+      10,
+      "sub",
+      "frying_oil"
+     ]
+    ],
+    "fill": {
+     "FILL": "Toss with the {vegetable oil} and air-fry at 200C for 12 minutes, turning once."
+    }
+   }
+  ]
+ }
+]

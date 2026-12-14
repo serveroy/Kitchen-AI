@@ -4,7 +4,7 @@ Why rule-based first?  Our ground truth is computed by a deterministic solver, s
 most important properties (format, decision, grounding in the pantry, quantities,
 verifiable constraints) can be checked exactly, cheaply and reproducibly. An LLM judge
 (judge.py) is used only for what rules can't check (recipe coherence, explanation quality,
-taste/meal constraints).
+taste/meal/cuisine constraints of new dishes).
 
 `verify(example, output_text)` returns a flat dict of checks:
 
@@ -21,7 +21,8 @@ taste/meal constraints).
   unlisted_in_steps    pantry items used in the steps but missing from the ingredient list (reported only)
   quantities_ok        every amount is convertible and the SUM per item <= pantry amount (2% tolerance)
   recipe_complete      >= 2 ingredients and >= 2 steps; a known KB dish contains its required ingredients
-  constraints_ok       diet / exclusions / max time (KB total for known dishes) / oven & no-cook / servings
+  constraints_ok       diet & allergies (kosher: no meat with dairy) / exclusions / max time (KB total for known
+                       dishes) / oven, no-cook, blender, microwave-only / spicy & mild / cuisine (known dishes) / servings
   dish_match           (specific) recipe title matches the requested dish (variant or family aliases)
   -- for gold-no specific requests answered "no" --
   blocker_recall       fraction of gold blockers mentioned in the explanation
@@ -33,9 +34,9 @@ import json
 import math
 import re
 
-from .knowledge_base import (BLOCKED_COMPOUNDS, DIET_RULES, FAMILIES, INGREDIENTS, RECIPES, STAPLES, SUB_GROUPS,
-                             dish_aliases, lookup_dish)
-from .units import ALLOWED_OUTPUT_UNITS, _norm, is_staple, match_ingredient, to_base
+from .knowledge_base import (APPLIANCES, cuisine_ok, method_list, BLENDER_RE, BLOCKED_COMPOUNDS, DIET_RULES, FAMILIES, INGREDIENTS, RECIPES, STAPLES,
+                             SUB_GROUPS, dish_aliases, lookup_dish)
+from .units import _norm, is_staple, match_ingredient, normalize_unit, to_base
 
 CONSTRAINT_KEYWORDS = {
     "max_time": ["minute", "time", "long", "hour"],
@@ -44,6 +45,14 @@ CONSTRAINT_KEYWORDS = {
     "sweet": ["sweet", "savory", "savoury"], "savory": ["sweet", "savory", "savoury"],
     "breakfast": ["breakfast"], "main": ["main", "dinner", "lunch"], "dessert": ["dessert"],
     "snack": ["snack"],
+    "no_blender": ["blender", "blend", "puree", "purée", "food processor"],
+    "no_grill": ["grill", "barbecue", "bbq"], "no_air_fryer": ["air fryer", "air-fryer", "air fry"],
+    "no_slow_cooker": ["slow cooker", "crock"], "no_pressure_cooker": ["pressure cooker", "instant pot"],
+    "microwave_only": ["microwave", "stove", "oven", "hob", "cook", "fry", "boil", "bake", "pan", "pot"],
+    "spicy": ["spicy", "spice", "hot", "chili", "chilli", "heat", "mild"],
+    "cuisine": ["italian", "mexican", "asian", "indian", "middle eastern", "middle-eastern", "american", "cuisine", "mediterranean",
+                "japanese", "korean", "thai", "chinese", "vietnamese", "greek", "spanish", "french", "british", "african",
+                "caribbean"],
 }
 
 
@@ -124,7 +133,10 @@ def schema_errors(o: dict) -> list[str]:
             else:
                 for x in ings:
                     if not (isinstance(x, dict) and isinstance(x.get("name"), str) and _is_num(x.get("quantity"))
-                            and x["quantity"] > 0 and x.get("unit") in ALLOWED_OUTPUT_UNITS):
+                            and x["quantity"] > 0 and isinstance(x.get("unit"), str)
+                            # any unit we can read (cup/cups, oz, lb, cloves); the system prompt asks for the
+                            # 8 units, but an amount that can be converted and checked is not counted as an error
+                            and normalize_unit(x["unit"]) is not None):
                         errs.append(f"bad ingredient entry {x!r}"[:120])
                         break
             steps = rec.get("steps")
@@ -158,7 +170,11 @@ _GENERIC_NORM = {_norm(k): v for k, v in GENERIC_KIND.items()}
 HEAT_RE = re.compile(r"\b(boil\w*|fry|fries|fried|frying|bak(e|es|ed|ing)|roast\w*|simmer\w*|saut[eé]\w*|grill\w*|"
                      r"toast\w*|melt\w*|heat\w*|microwav\w*|cook(s|ed|ing)?|stove\w*|oven|pan-fr\w*|stir-fr\w*|"
                      r"poach\w*|steam\w*|broil\w*|sear\w*|brown(ed|ing)? (the|it|them|on)|warm(s|ed|ing)?|hot pan|"
-                     r"skillet|wok|saucepan)\b", re.I)
+                     r"skillet|wok|saucepan|air[- ]?fr\w*|slow[- ]cooker|crock[- ]?pot|pressure[- ]cook\w*|instant pot)\b", re.I)
+APPLIANCE_RE = {"grill": re.compile(r"\b(grill(?!ed cheese)\w*|barbecue\w*|bbq)\b", re.I),
+                "air_fryer": re.compile(r"\bair[- ]?fr\w*", re.I),
+                "slow_cooker": re.compile(r"\b(slow[- ]cook\w*|crock[- ]?pot)\b", re.I),
+                "pressure_cooker": re.compile(r"\b(pressure[- ]cook\w*|instant pot)\b", re.I)}
 _NOT_HEAT = re.compile(r"\b(baking (powder|soda|paper|potato\w*)|roasted (peppers?|nuts?|peanuts?|almonds?|sesame\w*)|"
                        r"cooked (rice|chicken|ham)|cooking water)\b", re.I)  # ingredient names, not actions
 _HEATED_ALIASES = re.compile(r"\b(" + "|".join(sorted(
@@ -166,6 +182,32 @@ _HEATED_ALIASES = re.compile(r"\b(" + "|".join(sorted(
      if re.search(r"\b(cooked|roasted|baked|toasted|fried|steamed|boiled|smoked)\b", a)}, key=len, reverse=True)) + r")\b",
     re.I)
 OVEN_RE = re.compile(r"\b(oven|bak(e|es|ed|ing)|roast\w*|broil\w*)\b", re.I)
+# cooking that needs a stove or an oven (the microwave-only check): microwave, melt, warm, steam are fine
+STOVE_RE = re.compile(r"\b(oven|bak(e|es|ed|ing)|roast\w*|broil\w*|boil\w*|simmer\w*|fry|fries|fried|frying|"
+                      r"saut[eé]\w*|grill\w*|toast\w*|stove\w*|hob|pan-fr\w*|stir-fr\w*|poach\w*|sear\w*|"
+                      r"skillet|wok|saucepan|(frying )?pan|pot|air[- ]?fr\w*|slow[- ]cooker|crock[- ]?pot|pressure[- ]cook\w*)\b", re.I)
+
+
+def _is_extra(name: str, extras: list[str]) -> bool:
+    n = _norm(name)
+    return bool(n) and any(n == _norm(e) or f" {_norm(e)} " in f" {n} " for e in extras)
+
+
+def _one_edit(a: str, b: str) -> bool:
+    """True if a and b differ by at most one dropped/added/changed letter or one swap of neighbours."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i:] == b[i + 1:]
 
 
 def _resolve(name: str, pantry: dict, pantry_names: dict) -> tuple[str | None, bool]:
@@ -174,6 +216,10 @@ def _resolve(name: str, pantry: dict, pantry_names: dict) -> tuple[str | None, b
     for canon, disp in pantry_names.items():  # exact surface form used in the input
         if lname == disp.lower():
             return canon, True
+    if len(lname) >= 5 and match_ingredient(name) is None:  # a copied typo ("tomatos") of a listed item
+        for canon, disp in pantry_names.items():
+            if len(disp) >= 5 and _one_edit(lname, disp.lower()):
+                return canon, True
     n = _norm(name)
     kind = _GENERIC_NORM.get(n)
     if kind is not None:
@@ -254,6 +300,9 @@ def check_recipe(ex: dict, rec: dict) -> dict:
         if is_staple(x["name"]):
             continue
         n_ing += 1
+        if _is_extra(x["name"], ex.get("extra_items") or []):  # listed by the user, outside the KB: amount not checkable
+            n_ground += 1
+            continue
         canon, grounded = _resolve(x["name"], pantry, names)
         if not grounded:
             n_hall += 1
@@ -322,10 +371,28 @@ def check_recipe(ex: dict, rec: dict) -> dict:
             t = max(t, min(r.total_time for r in kb_cands))
         if t > cons["max_time"]:
             viol.append("max_time")
-    if cons.get("method") == "no_oven" and (OVEN_RE.search(action_txt) or (kb_cands and all(r.method == "oven" for r in kb_cands))):
-        viol.append("no_oven")
-    if cons.get("method") == "no_cook" and (HEAT_RE.search(action_txt) or (kb_cands and all(r.method != "no_cook" for r in kb_cands))):
-        viol.append("no_cook")
+    for m in method_list(cons):
+        if m == "no_oven" and (OVEN_RE.search(action_txt) or (kb_cands and all(r.method == "oven" for r in kb_cands))):
+            viol.append("no_oven")
+        if m == "no_cook" and (HEAT_RE.search(action_txt) or (kb_cands and all(r.method != "no_cook" for r in kb_cands))):
+            viol.append("no_cook")
+        if m == "no_blender" and (BLENDER_RE.search(action_txt) or (kb_cands and all(r.needs_blender for r in kb_cands))):
+            viol.append("no_blender")
+        if m == "microwave_only" and (
+                STOVE_RE.search(action_txt) or (kb_cands and all(r.method not in ("microwave", "no_cook") for r in kb_cands))):
+            viol.append("microwave_only")
+        app = APPLIANCES.get(m)
+        if app and (APPLIANCE_RE[app].search(action_txt) or (kb_cands and all(r.method == app for r in kb_cands))):
+            viol.append(m)
+    if "kosher" in cons.get("diet", []) and {"meat", "dairy"} <= flags:
+        viol.append("kosher")
+    if cons.get("spice") == "mild" and "hot" in flags:
+        viol.append("mild")
+    if cons.get("spice") == "spicy" and ((kb_cands and not any(r.spicy for r in kb_cands)) or
+                                         (not kb_cands and "hot" not in flags)):
+        viol.append("spicy")
+    if cons.get("cuisine") and kb_cands and all(not cuisine_ok(r.cuisine, cons["cuisine"]) for r in kb_cands):
+        viol.append("cuisine")
     if ex.get("servings") and rec.get("servings") != ex["servings"]:
         # a batch recipe (cookies, a loaf) is made in whole batches: 12 cookies for "4 people" is right
         batch_ok = any(not r.scalable and rec.get("servings") == r.servings * math.ceil(ex["servings"] / r.servings)
@@ -363,8 +430,10 @@ def blocker_recall(ex: dict, explanation: str) -> float | None:
             words = _item_words(b["item"], ex)
             for a in b.get("alternatives", []):  # naming the slot by another member is fine ("tomatoes")
                 words += _item_words(a, ex)
-        elif b["constraint"] in DIET_RULES:
+        elif b["constraint"] in DIET_RULES or b["constraint"] == "mild":
             words = [b["constraint"], b["constraint"].replace("-", " ")] + _item_words(b["item"], ex)
+            if b["constraint"] == "mild":
+                words += ["spicy", "hot", "chili", "chilli"]
         else:
             words = CONSTRAINT_KEYWORDS.get(b["constraint"], [b["constraint"]])
         hit += _mentions(explanation, words)

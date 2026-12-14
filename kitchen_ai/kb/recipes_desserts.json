@@ -15,7 +15,8 @@
     "dessert"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -88,7 +89,8 @@
     "breakfast"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -163,7 +165,8 @@
     "dessert"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -264,7 +267,8 @@
     "snack"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -416,7 +420,8 @@
     "snack"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -512,7 +517,8 @@
     "dessert"
    ],
    "method": "microwave",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -563,6 +569,51 @@
    {
     "name": "Chocolate Mug Cake",
     "aliases": []
+   },
+   {
+    "name": "Peanut Butter Mug Cake",
+    "aliases": [
+     "pb mug cake"
+    ],
+    "base": [
+     [
+      "all-purpose flour",
+      30,
+      "sub",
+      "flour"
+     ],
+     [
+      "sugar",
+      25,
+      "sub",
+      "dry_sugar"
+     ],
+     [
+      "peanut butter",
+      30,
+      "req"
+     ],
+     [
+      "milk",
+      45,
+      "sub",
+      "milk"
+     ],
+     [
+      "baking powder",
+      1,
+      "opt"
+     ]
+    ],
+    "steps": [
+     "Mix the {all-purpose flour} and {sugar} in a large mug.",
+     [
+      "Add the {baking powder}.",
+      "baking powder"
+     ],
+     "Stir in the {peanut butter} and {milk} until smooth.",
+     "Microwave on high for 70-90 seconds."
+    ]
    }
   ]
  },
@@ -582,7 +633,8 @@
     "breakfast"
    ],
    "method": "oven",
-   "scalable": false
+   "scalable": false,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -656,7 +708,8 @@
     "dessert"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -724,7 +777,8 @@
     "dessert"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "french"
   },
   "base": [
    [
@@ -833,7 +887,8 @@
     "dessert"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -905,7 +960,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -960,7 +1016,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [

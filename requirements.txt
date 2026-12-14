@@ -12,3 +12,4 @@ vllm>=0.11
 # Optional
 bitsandbytes>=0.45     # QLoRA / 4-bit inference on small GPUs
 bert-score>=0.3.13     # --bertscore
+pyyaml>=6

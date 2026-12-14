@@ -1,0 +1,10 @@
+diet (also allergies): vegan, vegetarian, pescatarian, gluten-free, dairy-free, halal, kosher, low-carb
+allergies: nut-free, egg-free, dairy-free, gluten-free, soy-free, sesame-free, shellfish-free
+method / method2: no_oven, no_cook, no_blender, microwave_only, no_grill, no_air_fryer, no_slow_cooker, no_pressure_cooker
+spice: spicy, mild
+cuisine: italian, mexican, asian, indian, middle_eastern, american, mediterranean, japanese, korean, thai, chinese, vietnamese, greek, spanish, french, british, african, caribbean
+taste: sweet, savory
+meal: breakfast, main, dessert, snack
+max_time: minutes (total time)
+exclude: ingredient names
+invalid_type: off_topic, no_ingredients, missing_quantities, unrealistic_quantity, non_food_items, non_food_request, non_english, gibberish, multiple_requests

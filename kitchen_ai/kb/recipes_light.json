@@ -17,7 +17,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -105,7 +106,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -208,7 +210,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -290,7 +293,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -376,7 +380,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -442,7 +447,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -559,6 +565,52 @@
       ]
      ]
     }
+   },
+   {
+    "name": "Buffalo Chicken Wrap",
+    "aliases": [
+     "buffalo wrap",
+     "spicy chicken wrap"
+    ],
+    "method": "stovetop",
+    "active": 20,
+    "total": 20,
+    "cuisine": "american",
+    "extra": [
+     [
+      "chicken breast",
+      120,
+      "sub",
+      "chicken"
+     ],
+     [
+      "hot sauce",
+      20,
+      "req"
+     ],
+     [
+      "lettuce",
+      1,
+      "opt"
+     ],
+     [
+      "vegetable oil",
+      10,
+      "sub",
+      "frying_oil"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Slice the {chicken breast} and fry in the {vegetable oil} for 8 minutes until cooked through.",
+      "Toss the {chicken breast} in the {hot sauce}.",
+      [
+       "Add shredded {lettuce}.",
+       "lettuce"
+      ],
+      "Add the {chicken breast} to the {flour tortillas}."
+     ]
+    }
    }
   ]
  },
@@ -578,7 +630,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -702,7 +755,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -769,7 +823,8 @@
     "side"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "greek"
   },
   "base": [
    [
@@ -850,7 +905,8 @@
     "side"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -918,7 +974,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -989,7 +1046,8 @@
     "side"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "italian"
   },
   "base": [
    [
@@ -1070,7 +1128,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1150,7 +1209,8 @@
     "side"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "american"
   },
   "base": [
    [
@@ -1215,7 +1275,8 @@
     "main"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1306,7 +1367,8 @@
     "breakfast"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [],
   "steps": [
@@ -1429,7 +1491,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -1527,7 +1590,8 @@
     "snack"
    ],
    "method": "stovetop",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -1594,7 +1658,8 @@
     "snack"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "mexican"
   },
   "base": [
    [
@@ -1672,7 +1737,8 @@
     "side"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "greek"
   },
   "base": [
    [
@@ -1750,7 +1816,8 @@
     "side"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "middle_eastern"
   },
   "base": [
    [
@@ -1825,7 +1892,8 @@
     "dessert"
    ],
    "method": "no_cook",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1934,7 +2002,8 @@
     "snack"
    ],
    "method": "oven",
-   "scalable": true
+   "scalable": true,
+   "cuisine": "international"
   },
   "base": [
    [
@@ -1977,6 +2046,35 @@
    {
     "name": "Roasted Chickpeas",
     "aliases": []
+   },
+   {
+    "name": "Spicy Roasted Chickpeas",
+    "aliases": [
+     "spicy chickpeas",
+     "chili roasted chickpeas"
+    ],
+    "extra": [
+     [
+      "chili flakes",
+      2,
+      "sub",
+      "chili"
+     ]
+    ],
+    "steps": [
+     "Preheat the oven to 200C.",
+     "Drain the {canned chickpeas} and pat them very dry.",
+     "Toss with the {olive oil}, the {chili flakes} and salt.",
+     [
+      "Add the {paprika}.",
+      "paprika"
+     ],
+     [
+      "Add the {ground cumin}.",
+      "ground cumin"
+     ],
+     "Roast for 25-30 minutes, shaking the tray halfway, until crunchy."
+    ]
    }
   ]
  }

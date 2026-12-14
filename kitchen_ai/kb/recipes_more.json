@@ -1,0 +1,5513 @@
+[
+ {
+  "family": "Beef Stew",
+  "aliases": [
+   "beef stew"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 30,
+   "total": 150,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "stewing beef",
+    800,
+    "req"
+   ],
+   [
+    "onions",
+    2,
+    "req"
+   ],
+   [
+    "carrots",
+    3,
+    "req"
+   ],
+   [
+    "potatoes",
+    3,
+    "req"
+   ],
+   [
+    "chicken stock",
+    750,
+    "sub",
+    "stock"
+   ],
+   [
+    "tomato paste",
+    30,
+    "req"
+   ],
+   [
+    "all-purpose flour",
+    20,
+    "sub",
+    "flour"
+   ],
+   [
+    "vegetable oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried thyme",
+    2,
+    "opt"
+   ],
+   [
+    "bay leaves",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Toss the {stewing beef} with the {all-purpose flour}.",
+   "Heat the {vegetable oil} in a large pot and brown the {stewing beef} in batches.",
+   "Add the chopped {onions} and cook for 5 minutes.",
+   "Stir in the {tomato paste}.",
+   "FILL",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   [
+    "Add the {bay leaves}.",
+    "bay leaves"
+   ],
+   "Cover and simmer gently for 1 hour 30 minutes.",
+   "Add the chopped {carrots} and {potatoes} and simmer for 30 more minutes until tender.",
+   [
+    "Remove the {bay leaves} before serving.",
+    "bay leaves"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Beef Stew",
+    "aliases": [
+     "classic beef stew",
+     "beef and potato stew"
+    ],
+    "fill": {
+     "FILL": "Pour in the {chicken stock} and bring to a boil."
+    },
+    "passive": "about 2 hours of gentle simmering"
+   },
+   {
+    "name": "Beef and Red Wine Stew",
+    "aliases": [
+     "beef bourguignon",
+     "beef in red wine",
+     "red wine beef stew"
+    ],
+    "extra": [
+     [
+      "red wine",
+      250,
+      "req"
+     ]
+    ],
+    "total": 165,
+    "fill": {
+     "FILL": "Pour in the {red wine} and the {chicken stock} and bring to a boil."
+    },
+    "passive": "about 2 hours of gentle simmering"
+   },
+   {
+    "name": "Slow Cooker Beef Stew",
+    "aliases": [
+     "crock pot beef stew",
+     "slow cooked beef stew"
+    ],
+    "method": "slow_cooker",
+    "active": 25,
+    "total": 500,
+    "steps": [
+     "Toss the {stewing beef} with the {all-purpose flour}.",
+     "Brown the {stewing beef} in the {vegetable oil} in a pan for 5 minutes.",
+     "Put the {stewing beef}, the chopped {onions}, {carrots} and {potatoes} into the slow cooker.",
+     "Stir the {tomato paste} into the {chicken stock} and pour it over.",
+     [
+      "Add the {dried thyme}.",
+      "dried thyme"
+     ],
+     [
+      "Add the {bay leaves}.",
+      "bay leaves"
+     ],
+     "Cover and cook on low for 8 hours.",
+     [
+      "Remove the {bay leaves} before serving.",
+      "bay leaves"
+     ]
+    ],
+    "passive": "about 8 hours in the slow cooker"
+   },
+   {
+    "name": "Pressure Cooker Beef Stew",
+    "aliases": [
+     "instant pot beef stew"
+    ],
+    "method": "pressure_cooker",
+    "active": 25,
+    "total": 75,
+    "steps": [
+     "Set the pressure cooker to saute and heat the {vegetable oil}.",
+     "Toss the {stewing beef} with the {all-purpose flour} and brown it in batches.",
+     "Add the chopped {onions} and cook for 3 minutes.",
+     "Stir in the {tomato paste} and the {chicken stock}.",
+     "Add the chopped {carrots} and {potatoes}.",
+     [
+      "Add the {dried thyme}.",
+      "dried thyme"
+     ],
+     [
+      "Add the {bay leaves}.",
+      "bay leaves"
+     ],
+     "Lock the lid and pressure cook on high for 35 minutes, then let the pressure release naturally.",
+     [
+      "Remove the {bay leaves} before serving.",
+      "bay leaves"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Pulled Pork",
+  "aliases": [
+   "pulled pork",
+   "bbq pulled pork"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 20,
+   "total": 490,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "slow_cooker",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "pork shoulder",
+    1500,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "ketchup",
+    100,
+    "req"
+   ],
+   [
+    "brown sugar",
+    30,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "paprika",
+    5,
+    "req"
+   ],
+   [
+    "white vinegar",
+    30,
+    "sub",
+    "salad_acid"
+   ],
+   [
+    "garlic powder",
+    3,
+    "opt"
+   ],
+   [
+    "bread",
+    6,
+    "opt"
+   ]
+  ],
+  "steps": [],
+  "variants": [
+   {
+    "name": "Slow Cooker Pulled Pork",
+    "aliases": [
+     "crock pot pulled pork",
+     "slow cooked pulled pork"
+    ],
+    "steps": [
+     "Mix the {paprika} and the {brown sugar} and rub it all over the {pork shoulder}.",
+     [
+      "Rub in the {garlic powder} too.",
+      "garlic powder"
+     ],
+     "Put the sliced {onions} in the slow cooker and set the {pork shoulder} on top.",
+     "Mix the {ketchup} with the {white vinegar} and pour it over.",
+     "Cover and cook on low for 8 hours.",
+     "Shred the {pork shoulder} with two forks and stir it into the sauce.",
+     [
+      "Serve in the {bread}.",
+      "bread"
+     ]
+    ],
+    "passive": "about 8 hours in the slow cooker"
+   },
+   {
+    "name": "Oven Pulled Pork",
+    "aliases": [
+     "oven roasted pulled pork"
+    ],
+    "method": "oven",
+    "total": 290,
+    "steps": [
+     "Mix the {paprika} and the {brown sugar} and rub it all over the {pork shoulder}.",
+     [
+      "Rub in the {garlic powder} too.",
+      "garlic powder"
+     ],
+     "Put the sliced {onions} in a roasting dish and set the {pork shoulder} on top.",
+     "Mix the {ketchup} with the {white vinegar} and pour it over.",
+     "Cover tightly with foil and bake at 150C for 4 hours 30 minutes.",
+     "Shred the {pork shoulder} with two forks and stir it into the sauce.",
+     [
+      "Serve in the {bread}.",
+      "bread"
+     ]
+    ],
+    "passive": "about 4.5 hours in the oven"
+   },
+   {
+    "name": "Pressure Cooker Pulled Pork",
+    "aliases": [
+     "instant pot pulled pork"
+    ],
+    "method": "pressure_cooker",
+    "total": 115,
+    "steps": [
+     "Cut the {pork shoulder} into 4 large pieces.",
+     "Mix the {paprika} and the {brown sugar} and rub it all over the {pork shoulder}.",
+     [
+      "Rub in the {garlic powder} too.",
+      "garlic powder"
+     ],
+     "Put the sliced {onions} and the {pork shoulder} in the pressure cooker with 250 ml of water.",
+     "Mix the {ketchup} with the {white vinegar} and pour it over.",
+     "Lock the lid and pressure cook on high for 75 minutes, then let the pressure release naturally.",
+     "Shred the {pork shoulder} with two forks and stir it into the sauce.",
+     [
+      "Serve in the {bread}.",
+      "bread"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Lamb Tagine",
+  "aliases": [
+   "lamb tagine",
+   "tagine"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 25,
+   "total": 135,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "middle_eastern"
+  },
+  "base": [
+   [
+    "lamb shoulder",
+    700,
+    "req"
+   ],
+   [
+    "onions",
+    2,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "ground cumin",
+    5,
+    "req"
+   ],
+   [
+    "ground cinnamon",
+    3,
+    "req"
+   ],
+   [
+    "canned chickpeas",
+    240,
+    "req"
+   ],
+   [
+    "chicken stock",
+    400,
+    "sub",
+    "stock"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dates",
+    60,
+    "opt"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the {olive oil} in a heavy pot and brown the {lamb shoulder} chunks.",
+   "Add the chopped {onions} and cook for 5 minutes.",
+   "Stir in the {ground cumin} and the {ground cinnamon}.",
+   "Add the {canned tomatoes} and the {chicken stock}.",
+   "Cover and simmer gently for 1 hour 30 minutes.",
+   "Add the drained {canned chickpeas}.",
+   [
+    "Add the chopped {dates}.",
+    "dates"
+   ],
+   "Simmer for 20 more minutes.",
+   [
+    "Scatter over the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Lamb Tagine",
+    "aliases": [
+     "moroccan lamb",
+     "lamb and chickpea tagine"
+    ]
+   },
+   {
+    "name": "Slow Cooker Lamb Tagine",
+    "aliases": [
+     "crock pot lamb tagine"
+    ],
+    "method": "slow_cooker",
+    "active": 20,
+    "total": 440,
+    "steps": [
+     "Brown the {lamb shoulder} chunks in the {olive oil} in a pan.",
+     "Put the {lamb shoulder}, the chopped {onions}, the {ground cumin} and the {ground cinnamon} into the slow cooker.",
+     "Add the {canned tomatoes}, the {chicken stock} and the drained {canned chickpeas}.",
+     [
+      "Add the chopped {dates}.",
+      "dates"
+     ],
+     "Cover and cook on low for 7 hours.",
+     [
+      "Scatter over the {cilantro}.",
+      "cilantro"
+     ]
+    ],
+    "passive": "about 7 hours in the slow cooker"
+   }
+  ]
+ },
+ {
+  "family": "Lamb Curry",
+  "aliases": [
+   "lamb curry"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 25,
+   "total": 110,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "indian"
+  },
+  "base": [
+   [
+    "lamb shoulder",
+    700,
+    "req"
+   ],
+   [
+    "onions",
+    2,
+    "req"
+   ],
+   [
+    "garlic",
+    3,
+    "req"
+   ],
+   [
+    "ginger",
+    15,
+    "req"
+   ],
+   [
+    "curry powder",
+    15,
+    "sub",
+    "curry_spice"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "curry_liquid"
+   ],
+   [
+    "vegetable oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "plain yogurt",
+    100,
+    "opt"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the {vegetable oil} in a pot and fry the chopped {onions} for 8 minutes.",
+   "Add the crushed {garlic} and the grated {ginger} and cook for 1 minute.",
+   "Stir in the {curry powder}.",
+   "Add the {lamb shoulder} and brown it all over.",
+   "FILL",
+   [
+    "Stir in the {plain yogurt} off the heat.",
+    "plain yogurt"
+   ],
+   [
+    "Top with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Lamb Curry",
+    "aliases": [
+     "indian lamb curry"
+    ],
+    "fill": {
+     "FILL": [
+      "Pour in the {canned tomatoes} and 200 ml of water.",
+      "Cover and simmer for 1 hour 15 minutes until the lamb is tender."
+     ]
+    }
+   },
+   {
+    "name": "Lamb Vindaloo",
+    "aliases": [
+     "spicy lamb curry",
+     "lamb vindaloo curry"
+    ],
+    "extra": [
+     [
+      "chili peppers",
+      2,
+      "sub",
+      "chili"
+     ],
+     [
+      "white vinegar",
+      30,
+      "sub",
+      "salad_acid"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Add the chopped {chili peppers} and the {white vinegar}.",
+      "Pour in the {canned tomatoes} and 200 ml of water.",
+      "Cover and simmer for 1 hour 15 minutes until the lamb is tender."
+     ]
+    }
+   },
+   {
+    "name": "Pressure Cooker Lamb Curry",
+    "aliases": [
+     "instant pot lamb curry"
+    ],
+    "method": "pressure_cooker",
+    "total": 60,
+    "fill": {
+     "FILL": [
+      "Pour in the {canned tomatoes} and 150 ml of water and move everything into the pressure cooker.",
+      "Pressure cook on high for 25 minutes, then let the pressure release naturally."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Chicken and Rice Soup",
+  "aliases": [
+   "chicken and rice soup",
+   "chicken rice soup"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 50,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    400,
+    "sub",
+    "chicken"
+   ],
+   [
+    "rice",
+    100,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "carrots",
+    2,
+    "req"
+   ],
+   [
+    "celery",
+    2,
+    "req"
+   ],
+   [
+    "chicken stock",
+    1500,
+    "req"
+   ],
+   [
+    "olive oil",
+    15,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "parsley",
+    5,
+    "opt"
+   ],
+   [
+    "lemons",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the {olive oil} in a large pot.",
+   "Cook the chopped {onions}, {carrots} and {celery} for 5 minutes.",
+   "FILL",
+   [
+    "Squeeze in the juice of the {lemons}.",
+    "lemons"
+   ],
+   [
+    "Stir in the chopped {parsley}.",
+    "parsley"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Chicken and Rice Soup",
+    "aliases": [
+     "chicken and rice soup"
+    ],
+    "fill": {
+     "FILL": [
+      "Add the {chicken thighs} and the {chicken stock} and simmer for 20 minutes.",
+      "Take out the {chicken thighs}, shred them and return them to the pot.",
+      "Add the {rice} and simmer for 15 minutes until tender."
+     ]
+    }
+   },
+   {
+    "name": "Pressure Cooker Chicken and Rice Soup",
+    "aliases": [
+     "instant pot chicken soup",
+     "pressure cooker chicken soup"
+    ],
+    "method": "pressure_cooker",
+    "total": 40,
+    "fill": {
+     "FILL": [
+      "Add the {chicken thighs}, the {chicken stock} and the {rice}.",
+      "Pressure cook on high for 10 minutes, then release the pressure.",
+      "Shred the {chicken thighs} in the pot with two forks."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Grilled Chicken",
+  "aliases": [
+   "grilled chicken",
+   "bbq chicken"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 40,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    400,
+    "sub",
+    "chicken"
+   ],
+   [
+    "olive oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "lemons",
+    1,
+    "sub",
+    "citrus"
+   ],
+   [
+    "paprika",
+    3,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Mix the {olive oil}, the crushed {garlic} and the juice of the {lemons}.",
+   [
+    "Stir in the {paprika}.",
+    "paprika"
+   ],
+   "Coat the {chicken thighs} and leave for 15 minutes.",
+   "Heat the grill to medium-high.",
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Grilled Lemon Chicken",
+    "aliases": [
+     "lemon garlic grilled chicken"
+    ],
+    "fill": {
+     "FILL": "Grill the {chicken thighs} for 6 to 7 minutes per side until cooked through."
+    }
+   },
+   {
+    "name": "Chicken Skewers",
+    "aliases": [
+     "chicken kebabs",
+     "chicken shish kebab",
+     "grilled chicken skewers"
+    ],
+    "extra": [
+     [
+      "bell peppers",
+      1,
+      "sub",
+      "stir_fry_veg"
+     ]
+    ],
+    "fill": {
+     "FILL": "Thread the {chicken thighs} and chunks of {bell peppers} onto skewers and grill for 12 minutes, turning often."
+    }
+   },
+   {
+    "name": "BBQ Chicken",
+    "aliases": [
+     "barbecue chicken"
+    ],
+    "extra": [
+     [
+      "ketchup",
+      60,
+      "req"
+     ],
+     [
+      "honey",
+      20,
+      "sub",
+      "liquid_sweetener"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Grill the {chicken thighs} for 12 minutes, turning once.",
+      "Brush with the {ketchup} mixed with the {honey} and grill for 2 more minutes."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Grilled Steak",
+  "aliases": [
+   "grilled steak",
+   "bbq steak"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "beef steak",
+    500,
+    "req"
+   ],
+   [
+    "olive oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "rosemary",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Take the {beef steak} out of the fridge 15 minutes before cooking.",
+   "Brush it with the {olive oil}.",
+   [
+    "Rub with the chopped {rosemary}.",
+    "rosemary"
+   ],
+   "Heat the grill until very hot.",
+   "Grill the {beef steak} for 3 to 4 minutes per side.",
+   "Rest for 5 minutes, then slice.",
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Grilled Steak",
+    "aliases": [
+     "grilled sirloin",
+     "barbecued steak"
+    ]
+   },
+   {
+    "name": "Steak with Chimichurri",
+    "aliases": [
+     "chimichurri steak"
+    ],
+    "extra": [
+     [
+      "parsley",
+      20,
+      "req"
+     ],
+     [
+      "garlic",
+      1,
+      "req"
+     ],
+     [
+      "white vinegar",
+      15,
+      "sub",
+      "salad_acid"
+     ]
+    ],
+    "fill": {
+     "FILL": "Chop the {parsley} and the {garlic}, mix with the {white vinegar} and a splash of oil, and spoon over the steak."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Kofta",
+  "aliases": [
+   "kofta",
+   "kofta kebabs"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 20,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "middle_eastern"
+  },
+  "base": [
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "ground cumin",
+    4,
+    "req"
+   ],
+   [
+    "parsley",
+    10,
+    "sub",
+    "soft_herb"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "pita bread",
+    3,
+    "opt"
+   ],
+   [
+    "plain yogurt",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Grate the {onions} and squeeze out the juice.",
+   "FILL",
+   "Mix with the crushed {garlic}, the {ground cumin} and the chopped {parsley}.",
+   "Shape into long kebabs around skewers.",
+   "Grill for 10 to 12 minutes, turning often.",
+   [
+    "Serve with the warm {pita bread}.",
+    "pita bread"
+   ],
+   [
+    "Serve with the {plain yogurt} on the side.",
+    "plain yogurt"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Lamb Kofta",
+    "aliases": [
+     "lamb kofta kebabs",
+     "lamb kebabs"
+    ],
+    "extra": [
+     [
+      "ground lamb",
+      500,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Put the {ground lamb} in a bowl."
+    }
+   },
+   {
+    "name": "Beef Kofta",
+    "aliases": [
+     "beef kofta kebabs",
+     "beef kebabs"
+    ],
+    "extra": [
+     [
+      "ground beef",
+      500,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Put the {ground beef} in a bowl."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Burgers",
+  "aliases": [
+   "burger",
+   "burgers",
+   "hamburger"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "onions",
+    1,
+    "opt"
+   ],
+   [
+    "bread",
+    4,
+    "req"
+   ],
+   [
+    "lettuce",
+    1,
+    "opt"
+   ],
+   [
+    "tomatoes",
+    1,
+    "opt"
+   ],
+   [
+    "ketchup",
+    40,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "FILL",
+   "Grill the patties for 4 to 5 minutes per side.",
+   "Toast the {bread} on the grill for 1 minute.",
+   [
+    "Add slices of {onions}.",
+    "onions"
+   ],
+   [
+    "Add {lettuce} leaves.",
+    "lettuce"
+   ],
+   [
+    "Add sliced {tomatoes}.",
+    "tomatoes"
+   ],
+   [
+    "Finish with the {ketchup}.",
+    "ketchup"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Beef Burger",
+    "aliases": [
+     "beef burgers",
+     "hamburgers",
+     "grilled burger",
+     "cheeseburger"
+    ],
+    "extra": [
+     [
+      "ground beef",
+      500,
+      "req"
+     ],
+     [
+      "cheddar cheese",
+      60,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Season the {ground beef} with salt and pepper and shape into 4 patties.",
+      [
+       "Melt a slice of {cheddar cheese} on each patty at the end.",
+       "cheddar cheese"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Lamb Burger",
+    "aliases": [
+     "lamb burgers"
+    ],
+    "extra": [
+     [
+      "ground lamb",
+      500,
+      "req"
+     ],
+     [
+      "ground cumin",
+      3,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Season the {ground lamb} with salt and pepper and shape into 4 patties.",
+      [
+       "Mix in the {ground cumin}.",
+       "ground cumin"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Grilled Seafood",
+  "aliases": [
+   "grilled fish",
+   "grilled seafood"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "olive oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "lemons",
+    1,
+    "sub",
+    "citrus"
+   ],
+   [
+    "garlic",
+    1,
+    "opt"
+   ],
+   [
+    "parsley",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the grill to medium-high.",
+   "FILL",
+   "Squeeze the {lemons} over before serving.",
+   [
+    "Top with the chopped {parsley}.",
+    "parsley"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Grilled Salmon",
+    "aliases": [
+     "bbq salmon",
+     "salmon on the grill"
+    ],
+    "extra": [
+     [
+      "salmon",
+      300,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Brush the {salmon} with the {olive oil}.",
+      [
+       "Rub with the crushed {garlic}.",
+       "garlic"
+      ],
+      "Grill skin-side down for 6 minutes, then turn and grill for 2 more minutes."
+     ]
+    }
+   },
+   {
+    "name": "Grilled Shrimp Skewers",
+    "aliases": [
+     "shrimp skewers",
+     "prawn skewers",
+     "grilled shrimp"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      300,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Toss the {shrimp} with the {olive oil}.",
+      [
+       "Add the crushed {garlic}.",
+       "garlic"
+      ],
+      "Thread onto skewers and grill for 2 minutes per side until pink."
+     ]
+    }
+   },
+   {
+    "name": "Grilled Fish Tacos",
+    "aliases": [
+     "bbq fish tacos"
+    ],
+    "cuisine": "mexican",
+    "extra": [
+     [
+      "white fish fillets",
+      300,
+      "req"
+     ],
+     [
+      "corn tortillas",
+      6,
+      "sub",
+      "tortillas"
+     ],
+     [
+      "cabbage",
+      0.25,
+      "req"
+     ],
+     [
+      "sour cream",
+      60,
+      "sub",
+      "creamy_dairy"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Brush the {white fish fillets} with the {olive oil}.",
+      [
+       "Rub with the crushed {garlic}.",
+       "garlic"
+      ],
+      "Grill for 3 to 4 minutes per side, then flake.",
+      "Warm the {corn tortillas} on the grill.",
+      "Fill with the fish, shredded {cabbage} and the {sour cream}."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Grilled Vegetables",
+  "aliases": [
+   "grilled vegetables",
+   "bbq vegetables"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 15,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "main"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "mediterranean"
+  },
+  "base": [
+   [
+    "zucchini",
+    2,
+    "req"
+   ],
+   [
+    "bell peppers",
+    2,
+    "req"
+   ],
+   [
+    "eggplant",
+    1,
+    "req"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "balsamic vinegar",
+    15,
+    "opt"
+   ],
+   [
+    "basil",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Slice the {zucchini}, {bell peppers} and {eggplant}.",
+   "Toss with the {olive oil}, salt and pepper.",
+   "Grill for 3 to 4 minutes per side until charred and soft.",
+   [
+    "Drizzle with the {balsamic vinegar}.",
+    "balsamic vinegar"
+   ],
+   [
+    "Scatter with torn {basil}.",
+    "basil"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Grilled Vegetables",
+    "aliases": [
+     "chargrilled vegetables",
+     "grilled veggies"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Grilled Halloumi Skewers",
+  "aliases": [
+   "halloumi skewers"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "snack"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "middle_eastern"
+  },
+  "base": [
+   [
+    "halloumi",
+    250,
+    "req"
+   ],
+   [
+    "zucchini",
+    1,
+    "req"
+   ],
+   [
+    "cherry tomatoes",
+    150,
+    "req"
+   ],
+   [
+    "olive oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "mint",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Cut the {halloumi} and {zucchini} into chunks.",
+   "Thread onto skewers with the {cherry tomatoes}.",
+   "Brush with the {olive oil}.",
+   "Grill for 8 minutes, turning often, until golden.",
+   [
+    "Scatter with the {mint}.",
+    "mint"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Grilled Halloumi Skewers",
+    "aliases": [
+     "halloumi kebabs",
+     "grilled halloumi"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Grilled Pears",
+  "aliases": [
+   "grilled fruit",
+   "grilled pears"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 5,
+   "total": 15,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "grill",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "pears",
+    2,
+    "req"
+   ],
+   [
+    "honey",
+    20,
+    "sub",
+    "liquid_sweetener"
+   ],
+   [
+    "butter",
+    10,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "plain yogurt",
+    100,
+    "opt"
+   ],
+   [
+    "ground cinnamon",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Halve the {pears} and remove the cores.",
+   "Brush the cut sides with the melted {butter}.",
+   "Grill cut-side down for 4 minutes until marked.",
+   "Drizzle with the {honey}.",
+   [
+    "Dust with the {ground cinnamon}.",
+    "ground cinnamon"
+   ],
+   [
+    "Serve with the {plain yogurt}.",
+    "plain yogurt"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Grilled Pears with Honey",
+    "aliases": [
+     "grilled pears",
+     "bbq pears"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Chicken Wings",
+  "aliases": [
+   "chicken wings",
+   "wings"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "snack"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "chicken wings",
+    600,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    10,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "garlic powder",
+    3,
+    "opt"
+   ],
+   [
+    "paprika",
+    3,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Pat the {chicken wings} dry.",
+   "Toss with the {vegetable oil}, salt and pepper.",
+   [
+    "Add the {garlic powder}.",
+    "garlic powder"
+   ],
+   [
+    "Add the {paprika}.",
+    "paprika"
+   ],
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Chicken Wings",
+    "aliases": [
+     "air fried wings",
+     "air fryer wings"
+    ],
+    "fill": {
+     "FILL": "Air-fry at 200C for 22 minutes, shaking the basket halfway."
+    }
+   },
+   {
+    "name": "Buffalo Wings",
+    "aliases": [
+     "buffalo chicken wings",
+     "hot wings"
+    ],
+    "extra": [
+     [
+      "hot sauce",
+      60,
+      "req"
+     ],
+     [
+      "butter",
+      30,
+      "sub",
+      "cooking_fat"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Air-fry at 200C for 22 minutes, shaking the basket halfway.",
+      "Melt the {butter} with the {hot sauce} and toss the wings in it."
+     ]
+    }
+   },
+   {
+    "name": "Honey Garlic Wings",
+    "aliases": [
+     "honey garlic chicken wings",
+     "sticky wings"
+    ],
+    "cuisine": "asian",
+    "extra": [
+     [
+      "honey",
+      40,
+      "sub",
+      "liquid_sweetener"
+     ],
+     [
+      "soy sauce",
+      30,
+      "req"
+     ],
+     [
+      "garlic",
+      2,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Air-fry at 200C for 22 minutes, shaking the basket halfway.",
+      "Warm the {honey}, the {soy sauce} and the crushed {garlic} in a small pan and toss the wings in it."
+     ]
+    }
+   },
+   {
+    "name": "Oven Baked Wings",
+    "aliases": [
+     "baked chicken wings",
+     "oven wings"
+    ],
+    "method": "oven",
+    "total": 55,
+    "fill": {
+     "FILL": "Bake on a rack at 220C for 45 minutes, turning once."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Air Fryer Fish",
+  "aliases": [
+   "air fryer fish"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 25,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "lemons",
+    1,
+    "opt"
+   ],
+   [
+    "olive oil",
+    10,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "FILL",
+   [
+    "Serve with wedges of {lemons}.",
+    "lemons"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Salmon",
+    "aliases": [
+     "air fried salmon"
+    ],
+    "extra": [
+     [
+      "salmon",
+      300,
+      "req"
+     ],
+     [
+      "soy sauce",
+      15,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Brush the {salmon} with the {olive oil}.",
+      [
+       "Brush with the {soy sauce}.",
+       "soy sauce"
+      ],
+      "Air-fry at 200C for 9 minutes."
+     ]
+    }
+   },
+   {
+    "name": "Air Fryer Breaded Fish",
+    "aliases": [
+     "air fryer fish fillets",
+     "crispy fish fillets",
+     "fish fingers"
+    ],
+    "extra": [
+     [
+      "white fish fillets",
+      300,
+      "req"
+     ],
+     [
+      "breadcrumbs",
+      60,
+      "req"
+     ],
+     [
+      "eggs",
+      1,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Dip the {white fish fillets} in the beaten {eggs}, then in the {breadcrumbs}.",
+      "Spray or brush with the {olive oil}.",
+      "Air-fry at 200C for 10 minutes, turning once."
+     ]
+    }
+   },
+   {
+    "name": "Fish and Chips",
+    "aliases": [
+     "air fryer fish and chips"
+    ],
+    "cuisine": "american",
+    "total": 40,
+    "extra": [
+     [
+      "white fish fillets",
+      300,
+      "req"
+     ],
+     [
+      "breadcrumbs",
+      60,
+      "req"
+     ],
+     [
+      "eggs",
+      1,
+      "req"
+     ],
+     [
+      "potatoes",
+      3,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Cut the {potatoes} into chips, toss with half the {olive oil} and air-fry at 200C for 15 minutes.",
+      "Dip the {white fish fillets} in the beaten {eggs}, then in the {breadcrumbs}.",
+      "Air-fry the fish with the rest of the oil at 200C for 10 minutes, turning once."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Fries",
+  "aliases": [
+   "fries",
+   "chips"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "snack"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "vegetable oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "paprika",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "FILL",
+   "Toss with the {vegetable oil} and a pinch of salt.",
+   [
+    "Dust with the {paprika}.",
+    "paprika"
+   ],
+   "Air-fry at 200C for 18 minutes, shaking the basket twice."
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Fries",
+    "aliases": [
+     "air fried fries",
+     "air fryer chips",
+     "french fries"
+    ],
+    "extra": [
+     [
+      "potatoes",
+      3,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Cut the {potatoes} into thin sticks and soak in cold water for 10 minutes, then dry well."
+    }
+   },
+   {
+    "name": "Sweet Potato Fries",
+    "aliases": [
+     "air fryer sweet potato fries",
+     "sweet potato chips"
+    ],
+    "extra": [
+     [
+      "sweet potatoes",
+      2,
+      "req"
+     ],
+     [
+      "cornstarch",
+      5,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Cut the {sweet potatoes} into sticks and toss with the {cornstarch}."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Churros",
+  "aliases": [
+   "churros"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 35,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "mexican"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    125,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    50,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "eggs",
+    1,
+    "req"
+   ],
+   [
+    "sugar",
+    50,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "ground cinnamon",
+    3,
+    "req"
+   ],
+   [
+    "dark chocolate",
+    80,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Bring 250 ml of water and the {butter} to a boil in a pan.",
+   "Beat in the {all-purpose flour} until it forms a ball.",
+   "Let it cool for 5 minutes, then beat in the {eggs}.",
+   "Pipe into strips onto baking paper in the air fryer basket.",
+   "Air-fry at 190C for 10 minutes until golden.",
+   "Roll in the {sugar} mixed with the {ground cinnamon}.",
+   [
+    "Serve with the melted {dark chocolate}.",
+    "dark chocolate"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Churros",
+    "aliases": [
+     "churros with chocolate"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Air Fryer Chickpeas",
+  "aliases": [
+   "crunchy air fryer chickpeas"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 5,
+   "total": 20,
+   "taste": "savory",
+   "meals": [
+    "snack"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "canned chickpeas",
+    240,
+    "req"
+   ],
+   [
+    "olive oil",
+    10,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "paprika",
+    2,
+    "opt"
+   ],
+   [
+    "ground cumin",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Drain the {canned chickpeas} and pat them with a towel.",
+   "Toss with the {olive oil} and salt.",
+   [
+    "Add the {paprika}.",
+    "paprika"
+   ],
+   [
+    "Add the {ground cumin}.",
+    "ground cumin"
+   ],
+   "Air-fry at 200C for 15 minutes, shaking twice."
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Chickpeas",
+    "aliases": [
+     "air fried chickpeas"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Air Fryer Tofu",
+  "aliases": [
+   "crispy tofu"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "main",
+    "snack"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "asian"
+  },
+  "base": [
+   [
+    "tofu",
+    400,
+    "req"
+   ],
+   [
+    "soy sauce",
+    20,
+    "req"
+   ],
+   [
+    "cornstarch",
+    10,
+    "req"
+   ],
+   [
+    "sesame oil",
+    5,
+    "opt"
+   ],
+   [
+    "spring onions",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Press the {tofu} for 10 minutes and cut into cubes.",
+   "Toss with the {soy sauce}.",
+   [
+    "Add the {sesame oil}.",
+    "sesame oil"
+   ],
+   "Coat with the {cornstarch}.",
+   "Air-fry at 200C for 15 minutes, shaking halfway.",
+   [
+    "Top with sliced {spring onions}.",
+    "spring onions"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Tofu",
+    "aliases": [
+     "air fried tofu",
+     "crispy air fryer tofu"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Fish Stew",
+  "aliases": [
+   "fish stew",
+   "seafood stew"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 45,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "mediterranean"
+  },
+  "base": [
+   [
+    "white fish fillets",
+    400,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "potatoes",
+    2,
+    "req"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "vegetable stock",
+    500,
+    "sub",
+    "stock"
+   ],
+   [
+    "paprika",
+    3,
+    "opt"
+   ],
+   [
+    "parsley",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the {olive oil} in a large pot and cook the chopped {onions} for 5 minutes.",
+   "Add the crushed {garlic}.",
+   [
+    "Stir in the {paprika}.",
+    "paprika"
+   ],
+   "Add the {canned tomatoes}, the {vegetable stock} and the diced {potatoes}.",
+   "Simmer for 15 minutes until the potatoes are tender.",
+   "FILL",
+   [
+    "Scatter with the {parsley}.",
+    "parsley"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Mediterranean Fish Stew",
+    "aliases": [
+     "tomato fish stew"
+    ],
+    "fill": {
+     "FILL": "Add the {white fish fillets} in chunks and simmer gently for 6 minutes."
+    }
+   },
+   {
+    "name": "Fish and Shrimp Stew",
+    "aliases": [
+     "seafood and tomato stew",
+     "shrimp and fish stew"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      200,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {white fish fillets} in chunks and the {shrimp} and simmer gently for 6 minutes."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Fish Pie",
+  "aliases": [
+   "fish pie"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 30,
+   "total": 75,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "white fish fillets",
+    400,
+    "sub",
+    "white_fish_or_salmon"
+   ],
+   [
+    "potatoes",
+    5,
+    "req"
+   ],
+   [
+    "milk",
+    400,
+    "sub",
+    "milk"
+   ],
+   [
+    "butter",
+    50,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "all-purpose flour",
+    30,
+    "sub",
+    "flour"
+   ],
+   [
+    "frozen peas",
+    100,
+    "opt"
+   ],
+   [
+    "cheddar cheese",
+    50,
+    "opt"
+   ],
+   [
+    "parsley",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Boil the peeled {potatoes} for 15 minutes, drain and mash with half the {butter} and a splash of the {milk}.",
+   "Poach the {white fish fillets} in the rest of the {milk} for 5 minutes, then lift out and flake.",
+   "Melt the rest of the {butter} in a pan, stir in the {all-purpose flour}, then whisk in the poaching liquid until thick.",
+   [
+    "Add the {frozen peas}.",
+    "frozen peas"
+   ],
+   [
+    "Stir in the chopped {parsley}.",
+    "parsley"
+   ],
+   "Fold in the fish and pour into a baking dish.",
+   "Spread the mash on top.",
+   [
+    "Sprinkle with the grated {cheddar cheese}.",
+    "cheddar cheese"
+   ],
+   "Bake at 200C for 25 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Fish Pie",
+    "aliases": [
+     "fisherman's pie",
+     "salmon fish pie"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Tuna Pasta Bake",
+  "aliases": [
+   "tuna pasta bake",
+   "tuna bake"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 45,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "pasta",
+    300,
+    "req"
+   ],
+   [
+    "canned tuna",
+    240,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "cheddar cheese",
+    100,
+    "sub",
+    "melting_cheese"
+   ],
+   [
+    "sweetcorn",
+    100,
+    "opt"
+   ],
+   [
+    "olive oil",
+    15,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Cook the {pasta} for 2 minutes less than the packet says and drain.",
+   "Fry the chopped {onions} in the {olive oil} for 5 minutes.",
+   "Add the {canned tomatoes} and simmer for 5 minutes.",
+   "Mix in the {pasta} and the drained {canned tuna}.",
+   [
+    "Stir in the {sweetcorn}.",
+    "sweetcorn"
+   ],
+   "Pour into a baking dish and top with the grated {cheddar cheese}.",
+   "Bake at 200C for 20 minutes until bubbling."
+  ],
+  "variants": [
+   {
+    "name": "Tuna Pasta Bake",
+    "aliases": [
+     "tuna and pasta bake",
+     "tuna casserole"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Fish Curry",
+  "aliases": [
+   "fish curry",
+   "seafood curry"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 15,
+   "total": 35,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "indian"
+  },
+  "base": [
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "ginger",
+    10,
+    "req"
+   ],
+   [
+    "curry powder",
+    10,
+    "sub",
+    "curry_spice"
+   ],
+   [
+    "coconut milk",
+    400,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ],
+   [
+    "limes",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions} in the {vegetable oil} for 6 minutes.",
+   "Add the crushed {garlic}, grated {ginger} and the {curry powder}.",
+   "Pour in the {coconut milk} and simmer for 8 minutes.",
+   "FILL",
+   [
+    "Squeeze in the juice of the {limes}.",
+    "limes"
+   ],
+   [
+    "Top with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Fish Curry",
+    "aliases": [
+     "coconut fish curry",
+     "goan fish curry"
+    ],
+    "extra": [
+     [
+      "white fish fillets",
+      400,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {white fish fillets} in chunks and simmer for 6 minutes."
+    }
+   },
+   {
+    "name": "Coconut Shrimp Curry",
+    "aliases": [
+     "shrimp curry",
+     "prawn curry"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      350,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {shrimp} and simmer for 4 minutes until pink."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Paella",
+  "aliases": [
+   "paella"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 25,
+   "total": 50,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "spanish"
+  },
+  "base": [
+   [
+    "rice",
+    300,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "bell peppers",
+    1,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    200,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "paprika",
+    4,
+    "req"
+   ],
+   [
+    "chicken stock",
+    900,
+    "sub",
+    "stock"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "frozen peas",
+    100,
+    "opt"
+   ],
+   [
+    "lemons",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the {olive oil} in a wide pan.",
+   "FILL",
+   "Cook the chopped {onions}, {garlic} and {bell peppers} for 5 minutes.",
+   "Stir in the {paprika}, the {canned tomatoes} and the {rice}.",
+   "Pour in the {chicken stock} and simmer without stirring for 18 minutes.",
+   "FILL2",
+   [
+    "Scatter over the {frozen peas} for the last 5 minutes.",
+    "frozen peas"
+   ],
+   [
+    "Serve with wedges of {lemons}.",
+    "lemons"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Seafood Paella",
+    "aliases": [
+     "shrimp paella"
+    ],
+    "extra": [
+     [
+      "shrimp",
+      250,
+      "req"
+     ],
+     [
+      "white fish fillets",
+      200,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL2": [
+      "Push the {shrimp} into the rice and cook for 5 more minutes.",
+      [
+       "Add the {white fish fillets} in chunks with the shrimp.",
+       "white fish fillets"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Chicken Paella",
+    "aliases": [
+     "paella with chicken"
+    ],
+    "extra": [
+     [
+      "chicken thighs",
+      400,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Brown the diced {chicken thighs} for 6 minutes."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Roast Dinner",
+  "aliases": [
+   "roast dinner",
+   "sunday roast"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 25,
+   "total": 150,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "potatoes",
+    6,
+    "req"
+   ],
+   [
+    "carrots",
+    4,
+    "req"
+   ],
+   [
+    "onions",
+    2,
+    "req"
+   ],
+   [
+    "olive oil",
+    40,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "rosemary",
+    3,
+    "opt"
+   ],
+   [
+    "garlic",
+    4,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the oven to 180C.",
+   "FILL",
+   "Cut the {potatoes}, {carrots} and {onions} into chunks and toss with the {olive oil}.",
+   [
+    "Add the {rosemary}.",
+    "rosemary"
+   ],
+   [
+    "Add the whole {garlic} cloves.",
+    "garlic"
+   ],
+   "Roast the vegetables around the joint for the last hour.",
+   "Rest the joint for 15 minutes before carving."
+  ],
+  "variants": [
+   {
+    "name": "Roast Beef",
+    "aliases": [
+     "roast beef dinner",
+     "roast beef and potatoes"
+    ],
+    "extra": [
+     [
+      "stewing beef",
+      1200,
+      "req"
+     ]
+    ],
+    "total": 120,
+    "fill": {
+     "FILL": "Season the {stewing beef} joint and roast for 1 hour 30 minutes."
+    }
+   },
+   {
+    "name": "Roast Lamb",
+    "aliases": [
+     "roast lamb dinner",
+     "roast leg of lamb"
+    ],
+    "extra": [
+     [
+      "lamb shoulder",
+      1500,
+      "req"
+     ]
+    ],
+    "total": 170,
+    "fill": {
+     "FILL": "Season the {lamb shoulder} and roast for 2 hours 15 minutes."
+    },
+    "passive": "about 2.5 hours in the oven"
+   },
+   {
+    "name": "Roast Pork",
+    "aliases": [
+     "roast pork dinner",
+     "pork roast with potatoes"
+    ],
+    "extra": [
+     [
+      "pork shoulder",
+      1500,
+      "req"
+     ]
+    ],
+    "total": 180,
+    "fill": {
+     "FILL": "Score the skin of the {pork shoulder}, rub with salt and roast for 2 hours 30 minutes."
+    },
+    "passive": "about 2.5 hours in the oven"
+   }
+  ]
+ },
+ {
+  "family": "Cottage Pie",
+  "aliases": [
+   "cottage pie",
+   "shepherd's pie",
+   "shepherds pie"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 30,
+   "total": 80,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "carrots",
+    2,
+    "req"
+   ],
+   [
+    "potatoes",
+    5,
+    "req"
+   ],
+   [
+    "tomato paste",
+    30,
+    "req"
+   ],
+   [
+    "chicken stock",
+    300,
+    "sub",
+    "stock"
+   ],
+   [
+    "butter",
+    40,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "milk",
+    80,
+    "sub",
+    "milk"
+   ],
+   [
+    "vegetable oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried thyme",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Boil the peeled {potatoes} for 15 minutes, drain and mash with the {butter} and the {milk}.",
+   "Heat the {vegetable oil} in a pan.",
+   "FILL",
+   "Add the chopped {onions} and {carrots} and cook for 5 minutes.",
+   "Stir in the {tomato paste} and the {chicken stock}.",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   "Simmer for 15 minutes until thick.",
+   "Spoon into a baking dish and spread the mash on top.",
+   "Bake at 200C for 25 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Cottage Pie",
+    "aliases": [
+     "beef cottage pie"
+    ],
+    "extra": [
+     [
+      "ground beef",
+      500,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Brown the {ground beef} for 6 minutes."
+    }
+   },
+   {
+    "name": "Shepherd's Pie",
+    "aliases": [
+     "lamb shepherd's pie",
+     "shepherds pie with lamb"
+    ],
+    "extra": [
+     [
+      "ground lamb",
+      500,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Brown the {ground lamb} for 6 minutes."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Lasagna",
+  "aliases": [
+   "lasagna",
+   "lasagne"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 40,
+   "total": 100,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "italian"
+  },
+  "base": [
+   [
+    "pasta",
+    250,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    800,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "mozzarella",
+    250,
+    "sub",
+    "melting_cheese"
+   ],
+   [
+    "parmesan",
+    40,
+    "opt"
+   ],
+   [
+    "olive oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried oregano",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions} and {garlic} in the {olive oil} for 5 minutes.",
+   "FILL",
+   "Add the {canned tomatoes} and simmer for 20 minutes.",
+   [
+    "Season with the {dried oregano}.",
+    "dried oregano"
+   ],
+   "Layer the sauce, the {pasta} sheets and the sliced {mozzarella} in a baking dish, three times.",
+   [
+    "Finish with the grated {parmesan}.",
+    "parmesan"
+   ],
+   "Bake at 180C for 40 minutes.",
+   "Rest for 10 minutes before cutting."
+  ],
+  "variants": [
+   {
+    "name": "Beef Lasagna",
+    "aliases": [
+     "meat lasagna",
+     "lasagna bolognese"
+    ],
+    "extra": [
+     [
+      "ground beef",
+      500,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {ground beef} and brown it for 6 minutes."
+    }
+   },
+   {
+    "name": "Vegetable Lasagna",
+    "aliases": [
+     "veggie lasagna",
+     "vegetarian lasagna"
+    ],
+    "extra": [
+     [
+      "zucchini",
+      2,
+      "req"
+     ],
+     [
+      "spinach",
+      150,
+      "sub",
+      "leafy_greens"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the diced {zucchini} and cook for 5 minutes, then stir in the {spinach} until wilted."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Sausage Casserole",
+  "aliases": [
+   "sausage casserole",
+   "sausage stew"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 60,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "sausages",
+    8,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "tomato_base"
+   ],
+   [
+    "white beans",
+    240,
+    "sub",
+    "canned_beans"
+   ],
+   [
+    "paprika",
+    3,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried thyme",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Brown the {sausages} in the {vegetable oil} in a heavy pot, then take them out.",
+   "Cook the sliced {onions} for 5 minutes.",
+   "Stir in the {paprika}, the {canned tomatoes} and the drained {white beans}.",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   "Return the {sausages}, cover and simmer for 35 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Sausage Casserole",
+    "aliases": [
+     "sausage and bean casserole"
+    ]
+   },
+   {
+    "name": "Slow Cooker Sausage Casserole",
+    "aliases": [
+     "crock pot sausage casserole"
+    ],
+    "method": "slow_cooker",
+    "total": 380,
+    "steps": [
+     "Brown the {sausages} in the {vegetable oil} in a pan.",
+     "Put them in the slow cooker with the sliced {onions}, the {paprika}, the {canned tomatoes} and the drained {white beans}.",
+     [
+      "Add the {dried thyme}.",
+      "dried thyme"
+     ],
+     "Cover and cook on low for 6 hours."
+    ],
+    "passive": "about 6 hours in the slow cooker"
+   }
+  ]
+ },
+ {
+  "family": "Chicken Casserole",
+  "aliases": [
+   "chicken casserole"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 80,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "chicken thighs",
+    700,
+    "sub",
+    "chicken"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "carrots",
+    2,
+    "req"
+   ],
+   [
+    "mushrooms",
+    150,
+    "req"
+   ],
+   [
+    "chicken stock",
+    400,
+    "sub",
+    "stock"
+   ],
+   [
+    "all-purpose flour",
+    20,
+    "sub",
+    "flour"
+   ],
+   [
+    "vegetable oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "dried thyme",
+    2,
+    "opt"
+   ],
+   [
+    "white wine",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Brown the {chicken thighs} in the {vegetable oil} in a heavy pot.",
+   "Add the chopped {onions}, {carrots} and {mushrooms} and cook for 5 minutes.",
+   "Stir in the {all-purpose flour}.",
+   [
+    "Pour in the {white wine} and let it bubble.",
+    "white wine"
+   ],
+   "Add the {chicken stock}.",
+   [
+    "Add the {dried thyme}.",
+    "dried thyme"
+   ],
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Chicken Casserole",
+    "aliases": [
+     "chicken and mushroom casserole"
+    ],
+    "fill": {
+     "FILL": "Move to a baking dish, cover and bake at 180C for 50 minutes."
+    }
+   },
+   {
+    "name": "Slow Cooker Chicken Casserole",
+    "aliases": [
+     "crock pot chicken casserole"
+    ],
+    "method": "slow_cooker",
+    "total": 370,
+    "fill": {
+     "FILL": "Move everything to the slow cooker, cover and cook on low for 6 hours."
+    },
+    "passive": "about 6 hours in the slow cooker"
+   }
+  ]
+ },
+ {
+  "family": "Cake",
+  "aliases": [
+   "cake",
+   "sponge cake"
+  ],
+  "defaults": {
+   "servings": 8,
+   "active": 20,
+   "total": 75,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    200,
+    "sub",
+    "flour"
+   ],
+   [
+    "sugar",
+    180,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "butter",
+    150,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "baking powder",
+    8,
+    "sub",
+    "leavening"
+   ]
+  ],
+  "steps": [
+   "Heat the oven to 180C and line a cake tin.",
+   "Beat the soft {butter} with the {sugar} until pale.",
+   "Beat in the {eggs} one at a time.",
+   "FILL",
+   "Fold in the {all-purpose flour} and the {baking powder}.",
+   "Bake for 40 minutes until a skewer comes out clean.",
+   "Cool for 15 minutes before slicing.",
+   "FILL2"
+  ],
+  "variants": [
+   {
+    "name": "Lemon Drizzle Cake",
+    "aliases": [
+     "lemon cake",
+     "lemon drizzle"
+    ],
+    "extra": [
+     [
+      "lemons",
+      2,
+      "req"
+     ],
+     [
+      "powdered sugar",
+      80,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": "Stir in the grated zest of the {lemons}.",
+     "FILL2": [
+      "Pour the juice of the {lemons} mixed with a spoon of the {sugar} over the warm cake.",
+      [
+       "Drizzle with the {powdered sugar} mixed with a little water.",
+       "powdered sugar"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Chocolate Cake",
+    "aliases": [
+     "chocolate sponge",
+     "easy chocolate cake"
+    ],
+    "extra": [
+     [
+      "cocoa powder",
+      40,
+      "req"
+     ],
+     [
+      "milk",
+      60,
+      "sub",
+      "milk"
+     ],
+     [
+      "dark chocolate",
+      100,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": "Stir in the {cocoa powder} and the {milk}.",
+     "FILL2": [
+      [
+       "Cover with the melted {dark chocolate}.",
+       "dark chocolate"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Carrot Cake",
+    "aliases": [
+     "carrot cake with walnuts"
+    ],
+    "extra": [
+     [
+      "carrots",
+      3,
+      "req"
+     ],
+     [
+      "ground cinnamon",
+      4,
+      "req"
+     ],
+     [
+      "walnuts",
+      60,
+      "opt"
+     ],
+     [
+      "cream cheese",
+      150,
+      "opt"
+     ],
+     [
+      "powdered sugar",
+      60,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Stir in the grated {carrots} and the {ground cinnamon}.",
+      [
+       "Add the chopped {walnuts}.",
+       "walnuts"
+      ]
+     ],
+     "FILL2": [
+      [
+       "Beat the {cream cheese} until smooth and spread it on top.",
+       "cream cheese"
+      ],
+      [
+       "Dust with the {powdered sugar}.",
+       "powdered sugar"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Cheesecake",
+  "aliases": [
+   "cheesecake"
+  ],
+  "defaults": {
+   "servings": 8,
+   "active": 30,
+   "total": 300,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "graham crackers",
+    200,
+    "req"
+   ],
+   [
+    "butter",
+    80,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "cream cheese",
+    600,
+    "req"
+   ],
+   [
+    "sugar",
+    150,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "vanilla extract",
+    5,
+    "opt"
+   ],
+   [
+    "mixed berries",
+    150,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Crush the {graham crackers}, mix with the softened {butter} and press into a tin.",
+   "FILL",
+   [
+    "Top with the {mixed berries}.",
+    "mixed berries"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Baked Cheesecake",
+    "aliases": [
+     "new york cheesecake",
+     "classic cheesecake"
+    ],
+    "extra": [
+     [
+      "eggs",
+      3,
+      "req"
+     ]
+    ],
+    "passive": "at least 3 hours in the fridge to set",
+    "fill": {
+     "FILL": [
+      "Beat the {cream cheese} with the {sugar} and the {eggs}.",
+      [
+       "Add the {vanilla extract}.",
+       "vanilla extract"
+      ],
+      "Pour onto the base and bake at 160C for 50 minutes.",
+      "Cool, then chill for at least 3 hours."
+     ]
+    }
+   },
+   {
+    "name": "No-Bake Cheesecake",
+    "aliases": [
+     "no bake cheesecake",
+     "fridge cheesecake"
+    ],
+    "method": "no_cook",
+    "active": 25,
+    "total": 270,
+    "extra": [
+     [
+      "heavy cream",
+      250,
+      "req"
+     ]
+    ],
+    "passive": "at least 4 hours in the fridge to set",
+    "fill": {
+     "FILL": [
+      "Beat the {cream cheese} with the {sugar}.",
+      [
+       "Add the {vanilla extract}.",
+       "vanilla extract"
+      ],
+      "Whip the {heavy cream} to soft peaks and fold it in.",
+      "Spread over the base and chill for at least 4 hours."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Cinnamon Rolls",
+  "aliases": [
+   "cinnamon rolls",
+   "cinnamon buns"
+  ],
+  "defaults": {
+   "servings": 12,
+   "active": 40,
+   "total": 170,
+   "taste": "sweet",
+   "meals": [
+    "breakfast",
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american",
+   "passive": "about 1 hour 30 minutes for the dough to rise"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    500,
+    "sub",
+    "flour"
+   ],
+   [
+    "milk",
+    250,
+    "sub",
+    "milk"
+   ],
+   [
+    "dry yeast",
+    7,
+    "req"
+   ],
+   [
+    "sugar",
+    120,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "butter",
+    120,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "eggs",
+    1,
+    "req"
+   ],
+   [
+    "ground cinnamon",
+    10,
+    "req"
+   ],
+   [
+    "powdered sugar",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Warm the {milk} and stir in the {dry yeast} and a spoon of the {sugar}.",
+   "Mix with the {all-purpose flour}, the {eggs} and half the {butter} and knead for 8 minutes.",
+   "Leave to rise for 1 hour.",
+   "Roll out, spread with the rest of the {butter} and sprinkle with the rest of the {sugar} and the {ground cinnamon}.",
+   "Roll up, cut into 12 slices and leave to rise for 30 minutes.",
+   "Bake at 190C for 22 minutes.",
+   [
+    "Drizzle with the {powdered sugar} mixed with a little water.",
+    "powdered sugar"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Cinnamon Rolls",
+    "aliases": [
+     "homemade cinnamon rolls"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Scones",
+  "aliases": [
+   "scones"
+  ],
+  "defaults": {
+   "servings": 8,
+   "active": 15,
+   "total": 35,
+   "taste": "sweet",
+   "meals": [
+    "breakfast",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    350,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    80,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "sugar",
+    40,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "baking powder",
+    12,
+    "sub",
+    "leavening"
+   ],
+   [
+    "milk",
+    175,
+    "sub",
+    "milk"
+   ],
+   [
+    "jam",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Rub the cold {butter} into the {all-purpose flour} and the {baking powder}.",
+   "Stir in the {sugar}.",
+   "FILL",
+   "Add the {milk} and bring together into a soft dough.",
+   "Pat out 3 cm thick and cut into 8 rounds.",
+   "Bake at 220C for 12 minutes.",
+   [
+    "Serve with the {jam}.",
+    "jam"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Plain Scones",
+    "aliases": [
+     "classic scones"
+    ]
+   },
+   {
+    "name": "Fruit Scones",
+    "aliases": [
+     "raisin scones",
+     "sultana scones"
+    ],
+    "extra": [
+     [
+      "raisins",
+      80,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Mix in the {raisins}."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Chocolate Mousse",
+  "aliases": [
+   "chocolate mousse"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 260,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "french",
+   "passive": "at least 4 hours in the fridge"
+  },
+  "base": [
+   [
+    "dark chocolate",
+    150,
+    "req"
+   ],
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "sugar",
+    30,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "heavy cream",
+    100,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Melt the {dark chocolate} in a bowl over hot water and let it cool a little.",
+   "Separate the {eggs}.",
+   "Stir the yolks into the chocolate.",
+   "Whisk the whites with the {sugar} to stiff peaks and fold them in.",
+   [
+    "Serve with the whipped {heavy cream}.",
+    "heavy cream"
+   ],
+   "Chill for at least 4 hours."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Mousse",
+    "aliases": [
+     "easy chocolate mousse"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Bread Pudding",
+  "aliases": [
+   "bread pudding",
+   "bread and butter pudding"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 15,
+   "total": 60,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "bread",
+    8,
+    "req"
+   ],
+   [
+    "butter",
+    40,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "milk",
+    400,
+    "sub",
+    "milk"
+   ],
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "sugar",
+    60,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "raisins",
+    60,
+    "opt"
+   ],
+   [
+    "ground nutmeg",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Spread the {butter} on the {bread} and cut into triangles.",
+   "Layer in a baking dish.",
+   [
+    "Scatter the {raisins} between the layers.",
+    "raisins"
+   ],
+   "Whisk the {milk}, the {eggs} and the {sugar} and pour over.",
+   [
+    "Grate over the {ground nutmeg}.",
+    "ground nutmeg"
+   ],
+   "Leave to soak for 10 minutes, then bake at 180C for 35 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Bread Pudding",
+    "aliases": [
+     "bread and butter pudding"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Apple Pie Bars",
+  "aliases": [
+   "apple bars"
+  ],
+  "defaults": {
+   "servings": 9,
+   "active": 25,
+   "total": 70,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "apples",
+    4,
+    "req"
+   ],
+   [
+    "all-purpose flour",
+    200,
+    "sub",
+    "flour"
+   ],
+   [
+    "rolled oats",
+    100,
+    "req"
+   ],
+   [
+    "butter",
+    150,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "brown sugar",
+    120,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "ground cinnamon",
+    4,
+    "req"
+   ]
+  ],
+  "steps": [
+   "Mix the {all-purpose flour}, {rolled oats}, {brown sugar} and melted {butter} into a crumbly dough.",
+   "Press two thirds into a lined tin.",
+   "Slice the {apples}, toss with the {ground cinnamon} and spread over.",
+   "Crumble the rest of the dough on top.",
+   "Bake at 180C for 40 minutes and cool before cutting."
+  ],
+  "variants": [
+   {
+    "name": "Apple Oat Bars",
+    "aliases": [
+     "apple crumble bars",
+     "apple pie bars"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Homemade Bread",
+  "aliases": [
+   "homemade bread",
+   "bread loaf"
+  ],
+  "defaults": {
+   "servings": 10,
+   "active": 25,
+   "total": 200,
+   "taste": "savory",
+   "meals": [
+    "side",
+    "breakfast"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "international",
+   "passive": "about 2 hours for the dough to rise"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    500,
+    "sub",
+    "flour"
+   ],
+   [
+    "dry yeast",
+    7,
+    "req"
+   ],
+   [
+    "olive oil",
+    30,
+    "sub",
+    "frying_oil"
+   ]
+  ],
+  "steps": [
+   "Mix the {all-purpose flour}, the {dry yeast}, a teaspoon of salt and 320 ml of warm water.",
+   "FILL",
+   "Knead for 10 minutes and leave to rise for 1 hour 15 minutes.",
+   "FILL2"
+  ],
+  "variants": [
+   {
+    "name": "White Bread",
+    "aliases": [
+     "white loaf",
+     "sandwich bread"
+    ],
+    "fill": {
+     "FILL": "Add the {olive oil}.",
+     "FILL2": [
+      "Shape into a loaf, put it in a tin and rise for 45 minutes.",
+      "Bake at 220C for 30 minutes."
+     ]
+    }
+   },
+   {
+    "name": "Focaccia",
+    "aliases": [
+     "italian focaccia",
+     "rosemary focaccia"
+    ],
+    "cuisine": "italian",
+    "extra": [
+     [
+      "rosemary",
+      3,
+      "opt"
+     ],
+     [
+      "cherry tomatoes",
+      100,
+      "opt"
+     ]
+    ],
+    "total": 170,
+    "fill": {
+     "FILL": "Add half the {olive oil}.",
+     "FILL2": [
+      "Press into an oiled tray, dimple with your fingers and drizzle with the rest of the {olive oil}.",
+      [
+       "Scatter with the {rosemary}.",
+       "rosemary"
+      ],
+      [
+       "Press in the halved {cherry tomatoes}.",
+       "cherry tomatoes"
+      ],
+      "Rise for 30 minutes, then bake at 220C for 22 minutes."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Flatbread",
+  "aliases": [
+   "flatbread",
+   "flatbreads"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 20,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "side"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "middle_eastern"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    250,
+    "sub",
+    "flour"
+   ],
+   [
+    "plain yogurt",
+    150,
+    "sub",
+    "creamy_dairy"
+   ],
+   [
+    "baking powder",
+    5,
+    "sub",
+    "leavening"
+   ],
+   [
+    "olive oil",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Mix the {all-purpose flour}, the {baking powder}, a pinch of salt and the {plain yogurt} into a soft dough.",
+   "Divide into 4 and roll each one thin.",
+   "Cook in a hot dry pan for 2 minutes per side until puffed and spotted.",
+   [
+    "Brush with the {olive oil}.",
+    "olive oil"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Yogurt Flatbread",
+    "aliases": [
+     "easy flatbread",
+     "two ingredient flatbread"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Easy Chickpea Curry",
+  "aliases": [
+   "easy chickpea curry"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 40,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "indian"
+  },
+  "base": [
+   [
+    "canned chickpeas",
+    480,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "ginger",
+    10,
+    "req"
+   ],
+   [
+    "garam masala",
+    8,
+    "sub",
+    "curry_spice"
+   ],
+   [
+    "canned tomatoes",
+    400,
+    "sub",
+    "curry_liquid"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "spinach",
+    100,
+    "opt"
+   ],
+   [
+    "cilantro",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions} in the {vegetable oil} for 6 minutes.",
+   "Add the {garlic}, the grated {ginger} and the {garam masala}.",
+   "Add the {canned tomatoes} and the drained {canned chickpeas}.",
+   "FILL",
+   [
+    "Stir in the {spinach} until wilted.",
+    "spinach"
+   ],
+   [
+    "Top with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Pressure Cooker Chickpea Curry",
+    "aliases": [
+     "instant pot chana masala",
+     "instant pot chickpea curry"
+    ],
+    "method": "pressure_cooker",
+    "total": 35,
+    "fill": {
+     "FILL": "Move to the pressure cooker with 100 ml of water and cook on high for 8 minutes, then release the pressure."
+    }
+   },
+   {
+    "name": "Slow Cooker Chickpea Curry",
+    "aliases": [
+     "crock pot chickpea curry"
+    ],
+    "method": "slow_cooker",
+    "total": 330,
+    "fill": {
+     "FILL": "Move to the slow cooker, cover and cook on low for 5 hours."
+    },
+    "passive": "about 5 hours in the slow cooker"
+   }
+  ]
+ },
+ {
+  "family": "Black Bean Soup",
+  "aliases": [
+   "black bean soup"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 15,
+   "total": 40,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "mexican"
+  },
+  "base": [
+   [
+    "black beans",
+    480,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "garlic",
+    2,
+    "req"
+   ],
+   [
+    "ground cumin",
+    4,
+    "req"
+   ],
+   [
+    "vegetable stock",
+    750,
+    "sub",
+    "stock"
+   ],
+   [
+    "olive oil",
+    15,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "sour cream",
+    60,
+    "opt"
+   ],
+   [
+    "limes",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Fry the chopped {onions} and {garlic} in the {olive oil} for 5 minutes.",
+   "Add the {ground cumin}, the drained {black beans} and the {vegetable stock}.",
+   "FILL",
+   "Mash some of the beans to thicken the soup.",
+   [
+    "Squeeze in the juice of the {limes}.",
+    "limes"
+   ],
+   [
+    "Top with the {sour cream}.",
+    "sour cream"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Black Bean Soup",
+    "aliases": [
+     "mexican black bean soup"
+    ],
+    "fill": {
+     "FILL": "Simmer for 20 minutes."
+    }
+   },
+   {
+    "name": "Slow Cooker Black Bean Soup",
+    "aliases": [
+     "crock pot black bean soup"
+    ],
+    "method": "slow_cooker",
+    "total": 380,
+    "fill": {
+     "FILL": "Move to the slow cooker and cook on low for 6 hours."
+    },
+    "passive": "about 6 hours in the slow cooker"
+   }
+  ]
+ },
+ {
+  "family": "Pressure Cooker Risotto",
+  "aliases": [
+   "instant pot risotto"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 10,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "pressure_cooker",
+   "scalable": true,
+   "cuisine": "italian"
+  },
+  "base": [
+   [
+    "arborio rice",
+    250,
+    "sub",
+    "pudding_rice"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "vegetable stock",
+    750,
+    "sub",
+    "stock"
+   ],
+   [
+    "butter",
+    30,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "parmesan",
+    50,
+    "sub",
+    "hard_cheese"
+   ],
+   [
+    "mushrooms",
+    200,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Set the pressure cooker to saute and melt the {butter}.",
+   "Cook the chopped {onions} for 3 minutes.",
+   [
+    "Add the sliced {mushrooms} and cook for 3 minutes.",
+    "mushrooms"
+   ],
+   "Stir in the {arborio rice} for 1 minute.",
+   "Pour in the {vegetable stock}, lock the lid and pressure cook on high for 6 minutes.",
+   "Release the pressure and stir in the grated {parmesan}."
+  ],
+  "variants": [
+   {
+    "name": "Pressure Cooker Risotto",
+    "aliases": [
+     "instant pot mushroom risotto",
+     "pressure cooker mushroom risotto"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Stuffed Sweet Potatoes",
+  "aliases": [
+   "stuffed sweet potatoes"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 45,
+   "taste": "savory",
+   "meals": [
+    "main"
+   ],
+   "method": "air_fryer",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "sweet potatoes",
+    2,
+    "req"
+   ],
+   [
+    "black beans",
+    240,
+    "sub",
+    "canned_beans"
+   ],
+   [
+    "sweetcorn",
+    100,
+    "opt"
+   ],
+   [
+    "sour cream",
+    60,
+    "sub",
+    "creamy_dairy"
+   ],
+   [
+    "cilantro",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Prick the {sweet potatoes} and air-fry at 200C for 40 minutes until soft.",
+   "Warm the drained {black beans}.",
+   [
+    "Add the {sweetcorn}.",
+    "sweetcorn"
+   ],
+   "Split them open and fill with the beans.",
+   "Top with the {sour cream}.",
+   [
+    "Scatter with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Air Fryer Stuffed Sweet Potatoes",
+    "aliases": [
+     "air fryer sweet potatoes",
+     "loaded sweet potatoes"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Apple Pie",
+  "aliases": [
+   "apple pie"
+  ],
+  "defaults": {
+   "servings": 8,
+   "active": 40,
+   "total": 110,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    300,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    180,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "apples",
+    6,
+    "req"
+   ],
+   [
+    "sugar",
+    100,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "ground cinnamon",
+    4,
+    "req"
+   ],
+   [
+    "eggs",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Rub the cold {butter} into the {all-purpose flour}, add 5 tablespoons of cold water and form two discs of pastry.",
+   "Chill the pastry for 30 minutes.",
+   "Slice the {apples} and toss with the {sugar} and the {ground cinnamon}.",
+   "Line a pie dish with one disc, fill with the apples and cover with the other.",
+   [
+    "Brush the top with beaten {eggs}.",
+    "eggs"
+   ],
+   "Bake at 190C for 50 minutes until golden."
+  ],
+  "variants": [
+   {
+    "name": "Apple Pie",
+    "aliases": [
+     "classic apple pie",
+     "homemade apple pie"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Pumpkin Pie",
+  "aliases": [
+   "pumpkin pie"
+  ],
+  "defaults": {
+   "servings": 8,
+   "active": 30,
+   "total": 240,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american",
+   "passive": "about 2 hours to cool and set"
+  },
+  "base": [
+   [
+    "pumpkin",
+    500,
+    "req"
+   ],
+   [
+    "all-purpose flour",
+    200,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    110,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "brown sugar",
+    120,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "heavy cream",
+    200,
+    "req"
+   ],
+   [
+    "ground cinnamon",
+    3,
+    "req"
+   ],
+   [
+    "ground nutmeg",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Rub the cold {butter} into the {all-purpose flour}, add a little cold water, roll out and line a pie dish.",
+   "Steam the diced {pumpkin} for 15 minutes and mash it smooth.",
+   "Whisk the pumpkin with the {eggs}, the {brown sugar}, the {heavy cream} and the {ground cinnamon}.",
+   [
+    "Add the {ground nutmeg}.",
+    "ground nutmeg"
+   ],
+   "Pour into the pastry and bake at 180C for 50 minutes.",
+   "Cool for 2 hours until set."
+  ],
+  "variants": [
+   {
+    "name": "Pumpkin Pie",
+    "aliases": [
+     "homemade pumpkin pie"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Shortbread",
+  "aliases": [
+   "shortbread"
+  ],
+  "defaults": {
+   "servings": 16,
+   "active": 15,
+   "total": 50,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "british"
+  },
+  "base": [
+   [
+    "butter",
+    225,
+    "req"
+   ],
+   [
+    "sugar",
+    100,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "all-purpose flour",
+    300,
+    "sub",
+    "flour"
+   ]
+  ],
+  "steps": [
+   "Beat the soft {butter} with the {sugar}.",
+   "Work in the {all-purpose flour} to a smooth dough.",
+   "Press into a tin, prick with a fork and chill for 15 minutes.",
+   "Bake at 160C for 25 minutes until pale gold.",
+   "Cut into fingers while warm."
+  ],
+  "variants": [
+   {
+    "name": "Shortbread",
+    "aliases": [
+     "shortbread cookies",
+     "butter shortbread"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Meringue",
+  "aliases": [
+   "meringue",
+   "meringues"
+  ],
+  "defaults": {
+   "servings": 6,
+   "active": 20,
+   "total": 150,
+   "taste": "sweet",
+   "meals": [
+    "dessert"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "french",
+   "passive": "about 2 hours drying in a low oven"
+  },
+  "base": [
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "sugar",
+    170,
+    "sub",
+    "dry_sugar"
+   ]
+  ],
+  "steps": [
+   "Separate the {eggs} and keep only the whites.",
+   "Whisk the whites to stiff peaks, then add the {sugar} a spoon at a time until glossy.",
+   "FILL"
+  ],
+  "variants": [
+   {
+    "name": "Meringues",
+    "aliases": [
+     "meringue kisses"
+    ],
+    "fill": {
+     "FILL": [
+      "Spoon small mounds onto baking paper.",
+      "Bake at 100C for 1 hour 30 minutes and cool in the oven."
+     ]
+    }
+   },
+   {
+    "name": "Pavlova",
+    "aliases": [
+     "berry pavlova"
+    ],
+    "extra": [
+     [
+      "heavy cream",
+      250,
+      "req"
+     ],
+     [
+      "mixed berries",
+      200,
+      "sub",
+      "berries"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Spread into a 20 cm circle on baking paper.",
+      "Bake at 120C for 1 hour 30 minutes and cool in the oven.",
+      "Whip the {heavy cream} and spread it on top.",
+      "Pile on the {mixed berries}."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Coconut Macaroons",
+  "aliases": [
+   "macaroons",
+   "coconut macaroons"
+  ],
+  "defaults": {
+   "servings": 12,
+   "active": 10,
+   "total": 35,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "shredded coconut",
+    200,
+    "req"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "sugar",
+    100,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "dark chocolate",
+    60,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Whisk the whites of the {eggs} with the {sugar} until foamy.",
+   "Fold in the {shredded coconut}.",
+   "Shape into 12 small mounds on baking paper.",
+   "Bake at 170C for 20 minutes until golden.",
+   [
+    "Dip the bottoms in the melted {dark chocolate}.",
+    "dark chocolate"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Coconut Macaroons",
+    "aliases": [
+     "coconut macaroon cookies"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Cupcakes",
+  "aliases": [
+   "cupcakes"
+  ],
+  "defaults": {
+   "servings": 12,
+   "active": 25,
+   "total": 60,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "all-purpose flour",
+    180,
+    "sub",
+    "flour"
+   ],
+   [
+    "sugar",
+    150,
+    "sub",
+    "dry_sugar"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "butter",
+    120,
+    "sub",
+    "baking_fat"
+   ],
+   [
+    "milk",
+    100,
+    "sub",
+    "milk"
+   ],
+   [
+    "baking powder",
+    8,
+    "sub",
+    "leavening"
+   ],
+   [
+    "powdered sugar",
+    200,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Beat the soft {butter} with the {sugar}, then beat in the {eggs}.",
+   "FILL",
+   "Fold in the {all-purpose flour}, the {baking powder} and the {milk}.",
+   "Divide between 12 paper cases and bake at 180C for 20 minutes.",
+   "Cool completely.",
+   "FILL2"
+  ],
+  "variants": [
+   {
+    "name": "Vanilla Cupcakes",
+    "aliases": [
+     "vanilla cupcakes with frosting"
+    ],
+    "extra": [
+     [
+      "vanilla extract",
+      5,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {vanilla extract}.",
+     "FILL2": [
+      [
+       "Mix the {powdered sugar} with a few drops of water and spread it on top.",
+       "powdered sugar"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Chocolate Cupcakes",
+    "aliases": [
+     "chocolate cupcakes with frosting"
+    ],
+    "extra": [
+     [
+      "cocoa powder",
+      30,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Sift in the {cocoa powder}.",
+     "FILL2": [
+      [
+       "Mix the {powdered sugar} with a few drops of water and spread it on top.",
+       "powdered sugar"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Baked Oatmeal",
+  "aliases": [
+   "baked oatmeal",
+   "baked oats"
+  ],
+  "defaults": {
+   "servings": 4,
+   "active": 10,
+   "total": 45,
+   "taste": "sweet",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "rolled oats",
+    200,
+    "req"
+   ],
+   [
+    "milk",
+    400,
+    "sub",
+    "milk"
+   ],
+   [
+    "eggs",
+    1,
+    "req"
+   ],
+   [
+    "maple syrup",
+    40,
+    "sub",
+    "liquid_sweetener"
+   ],
+   [
+    "baking powder",
+    5,
+    "sub",
+    "leavening"
+   ],
+   [
+    "ground cinnamon",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Mix the {rolled oats} and the {baking powder} in a baking dish.",
+   [
+    "Stir in the {ground cinnamon}.",
+    "ground cinnamon"
+   ],
+   "FILL",
+   "Whisk the {milk}, the {eggs} and the {maple syrup} and pour over.",
+   "Bake at 190C for 35 minutes until set."
+  ],
+  "variants": [
+   {
+    "name": "Berry Baked Oatmeal",
+    "aliases": [
+     "blueberry baked oats"
+    ],
+    "extra": [
+     [
+      "mixed berries",
+      150,
+      "sub",
+      "berries"
+     ]
+    ],
+    "fill": {
+     "FILL": "Scatter over the {mixed berries}."
+    }
+   },
+   {
+    "name": "Banana Baked Oatmeal",
+    "aliases": [
+     "banana baked oats"
+    ],
+    "extra": [
+     [
+      "bananas",
+      2,
+      "req"
+     ],
+     [
+      "walnuts",
+      40,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Slice the {bananas} over the oats.",
+      [
+       "Add the chopped {walnuts}.",
+       "walnuts"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Dutch Baby",
+  "aliases": [
+   "dutch baby",
+   "german pancake"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 30,
+   "taste": "sweet",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "oven",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "eggs",
+    3,
+    "req"
+   ],
+   [
+    "milk",
+    150,
+    "sub",
+    "milk"
+   ],
+   [
+    "all-purpose flour",
+    70,
+    "sub",
+    "flour"
+   ],
+   [
+    "butter",
+    30,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "lemons",
+    1,
+    "opt"
+   ],
+   [
+    "powdered sugar",
+    15,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Heat the oven to 220C with an ovenproof pan inside.",
+   "Blend the {eggs}, the {milk} and the {all-purpose flour} until smooth.",
+   "Melt the {butter} in the hot pan, pour in the batter and bake for 18 minutes until puffed.",
+   [
+    "Squeeze over the juice of the {lemons}.",
+    "lemons"
+   ],
+   [
+    "Dust with the {powdered sugar}.",
+    "powdered sugar"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Dutch Baby",
+    "aliases": [
+     "dutch baby pancake",
+     "puffed pancake"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Breakfast Hash",
+  "aliases": [
+   "breakfast hash",
+   "hash"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 15,
+   "total": 30,
+   "taste": "savory",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "potatoes",
+    2,
+    "req"
+   ],
+   [
+    "onions",
+    1,
+    "req"
+   ],
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "vegetable oil",
+    20,
+    "sub",
+    "frying_oil"
+   ],
+   [
+    "paprika",
+    2,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Dice the {potatoes} and cook in boiling water for 5 minutes, then drain.",
+   "Fry them in the {vegetable oil} with the chopped {onions} for 10 minutes until crisp.",
+   "FILL",
+   [
+    "Season with the {paprika}.",
+    "paprika"
+   ],
+   "Make two hollows, crack in the {eggs}, cover and cook for 4 minutes."
+  ],
+  "variants": [
+   {
+    "name": "Bacon Breakfast Hash",
+    "aliases": [
+     "bacon hash",
+     "bacon and potato hash"
+    ],
+    "extra": [
+     [
+      "bacon",
+      100,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the chopped {bacon} and fry for 4 minutes."
+    }
+   },
+   {
+    "name": "Vegetable Breakfast Hash",
+    "aliases": [
+     "veggie hash",
+     "veggie breakfast hash"
+    ],
+    "extra": [
+     [
+      "bell peppers",
+      1,
+      "sub",
+      "stir_fry_veg"
+     ],
+     [
+      "spinach",
+      50,
+      "opt"
+     ]
+    ],
+    "fill": {
+     "FILL": [
+      "Add the diced {bell peppers} and fry for 4 minutes.",
+      [
+       "Stir in the {spinach} until wilted.",
+       "spinach"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "family": "Poached Eggs",
+  "aliases": [
+   "poached eggs"
+  ],
+  "defaults": {
+   "servings": 1,
+   "active": 10,
+   "total": 10,
+   "taste": "savory",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "international"
+  },
+  "base": [
+   [
+    "eggs",
+    2,
+    "req"
+   ],
+   [
+    "bread",
+    2,
+    "req"
+   ],
+   [
+    "white vinegar",
+    15,
+    "opt"
+   ],
+   [
+    "butter",
+    10,
+    "opt"
+   ],
+   [
+    "avocados",
+    1,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Bring a pan of water to a gentle simmer.",
+   [
+    "Add the {white vinegar}.",
+    "white vinegar"
+   ],
+   "Toast the {bread}.",
+   [
+    "Spread the toast with the {butter}.",
+    "butter"
+   ],
+   [
+    "Top the toast with the mashed {avocados}.",
+    "avocados"
+   ],
+   "Crack the {eggs} into the water one at a time and poach for 3 minutes.",
+   "Lift out with a slotted spoon and set them on the toast."
+  ],
+  "variants": [
+   {
+    "name": "Poached Eggs on Toast",
+    "aliases": [
+     "poached egg toast",
+     "poached eggs and toast"
+    ]
+   }
+  ]
+ },
+ {
+  "family": "Breakfast Tacos",
+  "aliases": [
+   "breakfast tacos"
+  ],
+  "defaults": {
+   "servings": 2,
+   "active": 10,
+   "total": 15,
+   "taste": "savory",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "mexican"
+  },
+  "base": [
+   [
+    "eggs",
+    4,
+    "req"
+   ],
+   [
+    "corn tortillas",
+    4,
+    "sub",
+    "tortillas"
+   ],
+   [
+    "butter",
+    10,
+    "sub",
+    "cooking_fat"
+   ],
+   [
+    "cheddar cheese",
+    40,
+    "opt"
+   ],
+   [
+    "hot sauce",
+    10,
+    "opt"
+   ],
+   [
+    "cilantro",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Warm the {corn tortillas} in a dry pan.",
+   "Melt the {butter} and gently scramble the beaten {eggs}.",
+   "FILL",
+   "Spoon the eggs into the tortillas.",
+   [
+    "Top with the grated {cheddar cheese}.",
+    "cheddar cheese"
+   ],
+   [
+    "Add a few drops of {hot sauce}.",
+    "hot sauce"
+   ],
+   [
+    "Scatter with the {cilantro}.",
+    "cilantro"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Egg Breakfast Tacos",
+    "aliases": [
+     "scrambled egg tacos"
+    ]
+   },
+   {
+    "name": "Potato Breakfast Tacos",
+    "aliases": [
+     "potato and egg tacos"
+    ],
+    "extra": [
+     [
+      "potatoes",
+      1,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Dice the {potatoes}, fry them until crisp and mix with the eggs."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Congee",
+  "aliases": [
+   "congee",
+   "rice porridge",
+   "jook"
+  ],
+  "defaults": {
+   "servings": 3,
+   "active": 10,
+   "total": 70,
+   "taste": "savory",
+   "meals": [
+    "breakfast",
+    "main"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "chinese"
+  },
+  "base": [
+   [
+    "rice",
+    150,
+    "sub",
+    "rice_side"
+   ],
+   [
+    "ginger",
+    15,
+    "req"
+   ],
+   [
+    "chicken stock",
+    1500,
+    "sub",
+    "stock"
+   ],
+   [
+    "spring onions",
+    2,
+    "opt"
+   ],
+   [
+    "soy sauce",
+    10,
+    "opt"
+   ],
+   [
+    "sesame oil",
+    5,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "Rinse the {rice} and put it in a pot with the {chicken stock} and the sliced {ginger}.",
+   "FILL",
+   "Simmer gently, stirring now and then, for 1 hour until creamy.",
+   [
+    "Top with sliced {spring onions}.",
+    "spring onions"
+   ],
+   [
+    "Season with the {soy sauce}.",
+    "soy sauce"
+   ],
+   [
+    "Drizzle with the {sesame oil}.",
+    "sesame oil"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Plain Congee",
+    "aliases": [
+     "ginger congee"
+    ]
+   },
+   {
+    "name": "Chicken Congee",
+    "aliases": [
+     "chicken rice porridge",
+     "chicken jook"
+    ],
+    "extra": [
+     [
+      "chicken thighs",
+      200,
+      "sub",
+      "chicken"
+     ]
+    ],
+    "fill": {
+     "FILL": "Add the {chicken thighs} whole; take them out after 30 minutes, shred and return them."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Smoothie Bowl",
+  "aliases": [
+   "smoothie bowl"
+  ],
+  "defaults": {
+   "servings": 1,
+   "active": 10,
+   "total": 10,
+   "taste": "sweet",
+   "meals": [
+    "breakfast"
+   ],
+   "method": "no_cook",
+   "scalable": true,
+   "cuisine": "american"
+  },
+  "base": [
+   [
+    "frozen bananas",
+    1,
+    "req"
+   ],
+   [
+    "plain yogurt",
+    100,
+    "sub",
+    "creamy_dairy"
+   ],
+   [
+    "rolled oats",
+    20,
+    "opt"
+   ],
+   [
+    "chia seeds",
+    10,
+    "opt"
+   ]
+  ],
+  "steps": [
+   "FILL",
+   "Blend with the {plain yogurt} until thick and smooth.",
+   "Pour into a bowl.",
+   [
+    "Top with the {rolled oats}.",
+    "rolled oats"
+   ],
+   [
+    "Sprinkle with the {chia seeds}.",
+    "chia seeds"
+   ]
+  ],
+  "variants": [
+   {
+    "name": "Berry Smoothie Bowl",
+    "aliases": [
+     "mixed berry smoothie bowl"
+    ],
+    "extra": [
+     [
+      "mixed berries",
+      150,
+      "sub",
+      "berries"
+     ]
+    ],
+    "fill": {
+     "FILL": "Put the {frozen bananas} and the {mixed berries} in a blender."
+    }
+   },
+   {
+    "name": "Mango Smoothie Bowl",
+    "aliases": [
+     "tropical smoothie bowl"
+    ],
+    "extra": [
+     [
+      "mangoes",
+      1,
+      "req"
+     ]
+    ],
+    "fill": {
+     "FILL": "Put the {frozen bananas} and the chopped {mangoes} in a blender."
+    }
+   }
+  ]
+ },
+ {
+  "family": "Chocolate Truffles",
+  "aliases": [
+   "truffles",
+   "chocolate truffles"
+  ],
+  "defaults": {
+   "servings": 10,
+   "active": 25,
+   "total": 145,
+   "taste": "sweet",
+   "meals": [
+    "dessert",
+    "snack"
+   ],
+   "method": "stovetop",
+   "scalable": true,
+   "cuisine": "international",
+   "passive": "about 2 hours in the fridge"
+  },
+  "base": [
+   [
+    "dark chocolate",
+    200,
+    "req"
+   ],
+   [
+    "heavy cream",
+    120,
+    "req"
+   ],
+   [
+    "cocoa powder",
+    20,
+    "req"
+   ]
+  ],
+  "steps": [
+   "Bring the {heavy cream} just to a simmer and pour it over the chopped {dark chocolate}.",
+   "Stir until smooth.",
+   "Chill for 2 hours until firm.",
+   "Roll into small balls and coat in the {cocoa powder}."
+  ],
+  "variants": [
+   {
+    "name": "Chocolate Truffles",
+    "aliases": [
+     "dark chocolate truffles",
+     "ganache truffles"
+    ]
+   }
+  ]
+ }
+]
