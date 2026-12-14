@@ -39,6 +39,26 @@ def _generate_vllm(model, conversations, adapter, max_new_tokens, tp, gpu_mem, m
     # KITCHEN_ATTENTION_BACKEND (e.g. TRITON_ATTN or FLASH_ATTN) forces vLLM's attention backend. Used for the judge:
     # for Gemma-3 vLLM may pick FlashInfer, whose kernels are JIT-compiled with nvcc and fail when nvcc is too old.
     attn = os.environ.get("KITCHEN_ATTENTION_BACKEND")
+    # One vLLM engine per process: it reserves most of the GPU, so a second LLM(...) in the same process (e.g. the
+    # three passes of 01b_llm_augment.py) would fail with "Engine core initialization failed". Reuse it instead.
+    key = (model, tp, gpu_mem, max_len, dtype, bool(adapter), lora_rank if adapter else None, attn)
+    llm = _ENGINES.get(key)
+    if llm is None:
+        if _ENGINES:
+            raise RuntimeError(f"a vLLM engine for {next(iter(_ENGINES))[0]} is already loaded in this process; "
+                               f"load {model} in a separate process")
+        llm = _ENGINES[key] = _make_llm(LLM, model, tp, gpu_mem, max_len, dtype, attn, kw)
+    sp = SamplingParams(temperature=temperature, max_tokens=max_new_tokens, seed=0 if temperature > 0 else None)
+    outs = llm.chat(list(conversations), sp, lora_request=lora_req, use_tqdm=True,
+                    chat_template_kwargs={"enable_thinking": enable_thinking})
+    return [o.outputs[0].text for o in outs]
+
+
+_ENGINES: dict = {}
+
+
+def _make_llm(LLM, model, tp, gpu_mem, max_len, dtype, attn, kw):
+    import os
     if attn:
         try:
             llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
@@ -50,10 +70,7 @@ def _generate_vllm(model, conversations, adapter, max_new_tokens, tp, gpu_mem, m
     else:
         llm = LLM(model=model, tensor_parallel_size=tp, gpu_memory_utilization=gpu_mem, max_model_len=max_len,
                   dtype=dtype, seed=0, **kw)
-    sp = SamplingParams(temperature=temperature, max_tokens=max_new_tokens, seed=0 if temperature > 0 else None)
-    outs = llm.chat(list(conversations), sp, lora_request=lora_req, use_tqdm=True,
-                    chat_template_kwargs={"enable_thinking": enable_thinking})
-    return [o.outputs[0].text for o in outs]
+    return llm
 
 
 def _generate_hf(model, conversations, adapter, max_new_tokens, batch_size, enable_thinking, load_in_4bit, dtype,
